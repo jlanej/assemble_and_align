@@ -1,0 +1,38 @@
+{
+ "paftools|SNV": {
+  "n_total": 44576,
+  "n_unstable": 20765,
+  "n_fragile": 8910,
+  "n_cmrg_loci": 11,
+  "n_unstable_in_cmrg": 1221,
+  "frac_unstable_in_cmrg": 0.2596767333049766,
+  "frac_unstable_outside_cmrg": 0.49014395345337813,
+  "n_unstable_in_hard": 4475,
+  "frac_unstable_in_hard": 0.34746486528457177,
+  "frac_of_unstable_calls_in_hard_or_cmrg": 0.24204189742354923
+ },
+ "paftools|INDEL": {
+  "n_total": 10727,
+  "n_unstable": 4013,
+  "n_fragile": 1349,
+  "n_cmrg_loci": 11,
+  "n_unstable_in_cmrg": 243,
+  "frac_unstable_in_cmrg": 0.21754700089525514,
+  "frac_unstable_outside_cmrg": 0.3922996878251821,
+  "n_unstable_in_hard": 906,
+  "frac_unstable_in_hard": 0.26980345443716497,
+  "frac_of_unstable_calls_in_hard_or_cmrg": 0.24694742088213306
+ },
+ "paftools|SV": {
+  "n_total": 864,
+  "n_unstable": 652,
+  "n_fragile": 299,
+  "n_cmrg_loci": 10,
+  "n_unstable_in_cmrg": 30,
+  "frac_unstable_in_cmrg": 0.6122448979591837,
+  "frac_unstable_outside_cmrg": 0.7631901840490798,
+  "n_unstable_in_hard": 94,
+  "frac_unstable_in_hard": 0.6714285714285714,
+  "frac_of_unstable_calls_in_hard_or_cmrg": 0.16717791411042945
+ }
+}

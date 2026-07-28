@@ -1,0 +1,2365 @@
+{
+ "track": "alignment",
+ "generated_claims": 45,
+ "claims": [
+  {
+   "id": "alignment-001",
+   "stage": "alignment",
+   "claim": "Minimap2 preset choice sets a hard divergence ceiling for alignment extension: asm5, asm10, and asm20 terminate extension at approximately 5%, 10%, and 20% sequence divergence respectively, so choosing too permissive a preset for a highly diverged locus truncates alignments before long indels or high-divergence regions are resolved.",
+   "quantitative": "asm5/asm10/asm20 terminate extension at 5%, 10%, 20% divergence respectively",
+   "mechanism": "Preset-specific divergence thresholds are hard-coded into the extension heuristic, so regions exceeding the assumed divergence for the chosen preset are truncated rather than aligned through.",
+   "failure_mode": "preset_divergence_mismatch_truncation",
+   "detection_signal": "Alignment truncation/soft-clipping at loci whose true divergence exceeds the preset threshold; corroborated by AnchorWave showing minimap2 recalled only ~21% of long deletions (1,144-33,730bp) versus AnchorWave's ~95%.",
+   "tool_coverage": "minimap2 asm5/asm10/asm20 presets",
+   "calibrated": "na",
+   "residual_gap": "Quantitative recall loss tied specifically to preset mismatch (vs. tool choice generally) is only indirectly evidenced via the AnchorWave comparison.",
+   "parameter_implicated": "asm5, asm10, asm20 (preset divergence threshold)",
+   "sources": [
+    {
+     "doi": "10.1073/pnas.2113075119",
+     "pmid": "34934012",
+     "title": "AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",
+     "year": 2022,
+     "venue": "Proc Natl Acad Sci U S A",
+     "first_author": "Song"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-002",
+   "stage": "alignment",
+   "claim": "Minimap2's z-drop parameter directly controls sensitivity to complex/dense-variation regions: dipcall pipelines increased z-drop to -z200000,10000 (from smaller defaults) specifically to enable calling of complex variants in the MHC region, and a related run used -z 10000,50 with -r 100,1k for inversion breakpoint alignment.",
+   "quantitative": "-z200000,10000 (MHC dipcall); -z 10000,50 with -r 100,1k (inversion breakpoint alignment)",
+   "mechanism": "Increasing the z-drop threshold prevents premature termination of chain/alignment extension in highly divergent or complex regions, permitting longer sensitive alignments needed to resolve complex variants and large rearrangements.",
+   "failure_mode": "premature_alignment_termination_zdrop",
+   "detection_signal": "Failure to call known complex variants in MHC/inversion-rich loci under default z-drop; recovery of these calls after raising -z",
+   "tool_coverage": "minimap2 (dipcall pipeline)",
+   "calibrated": "na",
+   "residual_gap": "No quantitative recall-improvement numbers were given for the z-drop change itself (only the parameter values used).",
+   "parameter_implicated": "-z (z-drop), -r (bandwidth)",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-020-18564-9",
+     "pmid": "32963235",
+     "title": "A diploid assembly-based benchmark for variants in the major histocompatibility complex.",
+     "year": 2020,
+     "venue": "Nat Commun",
+     "first_author": "Chin"
+    },
+    {
+     "doi": "10.1101/gr.277334.122",
+     "pmid": "37164484",
+     "title": "Gaps and complex structurally variant loci in phased genome assemblies.",
+     "year": 2023,
+     "venue": "Genome Res",
+     "first_author": "Porubsky"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "alignment-003",
+   "stage": "alignment",
+   "claim": "Minimap2's default minimizer downsampling (discarding the top 0.02% highest-frequency minimizers) reduces recall in segmental duplications relative to disabling downsampling, and even disabling it does not close the gap to a specialized PSV-aware tool: default recall was 0.743, disabling downsampling raised recall to 0.763 (at 5x memory cost), while DuploMap achieved 0.906 recall at 0.9954 precision without that memory penalty.",
+   "quantitative": "Default discards top 0.02% high-frequency minimizers; recall 0.743 (default) vs 0.763 (downsampling disabled, 5x memory) vs 0.906/0.9954 (DuploMap)",
+   "mechanism": "Discarding high-frequency minimizers removes seeds needed to disambiguate paralogous locations in segmental duplications, and simply keeping all minimizers only partially recovers the missing seeds.",
+   "failure_mode": "minimizer_downsampling_paralog_ambiguity",
+   "detection_signal": "Low recall (MQ\u226520) specifically in segmental-duplication regions compared to genome-wide performance",
+   "tool_coverage": "minimap2 minimizer downsampling parameter; DuploMap post-processing",
+   "calibrated": "no",
+   "residual_gap": "Recall/precision figures are specific to the segmental-duplication benchmark in this study; generalization to other repeat classes not established here.",
+   "parameter_implicated": "minimizer downsampling threshold (top 0.02% discarded; set to 0 to disable)",
+   "sources": [
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-004",
+   "stage": "alignment",
+   "claim": "Minimap2's MAPQ score is an empirical, uncalibrated heuristic \u2014 computed as mapQ = 40 \u00d7 (1 \u2212 f2/f1) \u00d7 min{1, m/10} \u00d7 log(f1) from primary/secondary chain scores and anchor count \u2014 that approximates but does not guarantee correct-mapping probability, and Winnowmap2 reuses this same uncalibrated heuristic internally when validating minimal confidently alignable substrings (MCASs, default MAPQ cutoff 5).",
+   "quantitative": "mapQ = 40*(1-f2/f1)*min{1,m/10}*log(f1); Winnowmap2 default MCAS mapQ cutoff = 5",
+   "mechanism": "MAPQ is derived heuristically from relative chaining scores rather than a statistically calibrated probability model, so tools building on it (e.g., Winnowmap2's MCAS growth) inherit its lack of formal calibration.",
+   "failure_mode": "uncalibrated_mapping_quality_heuristic",
+   "detection_signal": "Kart assigns mapping quality 60 to alignments with 4.1% wrong-mapping rate in simulated benchmarks, illustrating overconfidence; minimap2/NGMLR are comparatively better calibrated but not formally validated.",
+   "tool_coverage": "minimap2 MAPQ heuristic; Winnowmap2 MCAS/mapQ threshold",
+   "calibrated": "no",
+   "residual_gap": "No formal probability-calibration curve (e.g., reliability diagram) is presented for minimap2 or Winnowmap2 MAPQ in these sources; comparison to Kart is the only concrete miscalibration example given.",
+   "parameter_implicated": "MAPQ threshold (Winnowmap2 default cutoff = 5)",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/bty191",
+     "pmid": null,
+     "title": "Minimap2: pairwise alignment for nucleotide sequences",
+     "year": 2018,
+     "venue": "Bioinformatics",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1038/s41592-022-01457-8",
+     "pmid": "35365778",
+     "title": "Long-read mapping to repetitive reference sequences using Winnowmap2.",
+     "year": 2022,
+     "venue": "Nat Methods",
+     "first_author": "Jain"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-005",
+   "stage": "alignment",
+   "claim": "Aligner choice for the same reads produces large, inconsistent effects on downstream long-read SV calling: switching from minimap2 to VACmap raised Sniffles2 recall in 30x ONT data from 0.13 to 0.62 in repeat-flanking loci (0.19 to 0.58 for heterozygous calls) but dropped F1 from 0.49 to 0.12 due to a roughly 15-fold increase in raw inversion calls (e.g., Severus 105\u21921,533 inversions in HG002 PacBio data) driven mainly by false positives.",
+   "quantitative": "Sniffles2 recall 0.13\u21920.62 (repeat-flanking) and 0.19\u21920.58 (heterozygous); Sniffles2 F1 0.49\u21920.12; Severus F1 0.53\u21920.23; Severus inversion calls 105 (minimap2) \u21921,533 (VACmap)",
+   "mechanism": "VACmap's alignment/chaining approach captures more split-read/breakpoint signals in repetitive regions than minimap2, increasing sensitivity but also generating many spurious breakpoint signals that inflate false positives.",
+   "failure_mode": "aligner_swap_recall_precision_tradeoff",
+   "detection_signal": "Large jump in raw SV call counts and recall paired with collapsing F1/precision after switching aligner on identical read sets",
+   "tool_coverage": "minimap2 vs VACmap (feeding Severus, Sniffles2, cuteSV2, SVIM, SVision-pro)",
+   "calibrated": "na",
+   "residual_gap": "Mechanistic attribution (which specific chaining/z-drop parameter in VACmap drives the false-positive inflation) is not detailed at the parameter level.",
+   "parameter_implicated": "VACmap high-error-rate mode (-mode H) vs minimap2 default",
+   "sources": [
+    {
+     "doi": "10.1101/2025.11.28.691176",
+     "pmid": "41377520",
+     "title": "Benchmark for simple and complex genome inversions.",
+     "year": 2025,
+     "venue": "bioRxiv",
+     "first_author": "Cheng"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-006",
+   "stage": "alignment",
+   "claim": "Assembly-to-reference alignment filtering thresholds used to build confident truth regions (discarding alignments with mapping quality <5 or aligned segment <50kb, requiring single-alignment coverage >50kb with MAPQ\u22655 not overlapped by another alignment >10kb with MAPQ\u22655, and excluding variant clusters of \u226510 calls within 250bp with density \u22651 per 50bp) directly determine which genomic regions are eligible for benchmark truth-set inclusion versus excluded as likely misalignment/SV artifacts.",
+   "quantitative": "MAPQ<5 or segment<50kb discarded; confident region requires >50kb single alignment MAPQ\u22655, not overlapped by >10kb MAPQ\u22655 alignment; variant clusters \u226510 calls/250bp at density \u22651/50bp excluded",
+   "mechanism": "Regions with ambiguous/overlapping long alignments or dense variant clusters are prone to misalignment or unresolved SVs, so thresholded filtering removes them to avoid contaminating truth calls with alignment artifacts.",
+   "failure_mode": "alignment_ambiguity_truth_region_exclusion",
+   "detection_signal": "Regions failing MAPQ/length/cluster-density thresholds are flagged and excluded from confident benchmark regions",
+   "tool_coverage": "Assembly-to-reference alignment filtering pipeline (synthetic-diploid benchmark)",
+   "calibrated": "na",
+   "residual_gap": "Does not quantify what fraction of the genome these filters remove or how sensitive downstream benchmark accuracy is to threshold choice.",
+   "parameter_implicated": "MAPQ<5 threshold; 50kb/10kb alignment-length thresholds; cluster \u226510 variants/250bp at density \u22651/50bp",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-018-0054-7",
+     "pmid": "30013044",
+     "title": "A synthetic-diploid benchmark for accurate variant-calling evaluation.",
+     "year": 2018,
+     "venue": "Nat Methods",
+     "first_author": "Li"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-007",
+   "stage": "alignment",
+   "claim": "Linear gap-cost chaining/alignment (e.g., BLASR's SDP) systematically underperforms concave gap-cost models (minimap2, ngmlr, lra's exact CG-SDP) for detecting structural variants from long-read alignments, because linear cost misrepresents true indel-length distributions and reduces SV-detection sensitivity, and this same limitation underlies why standard affine-gap aligners recall only ~21% (minimap2) or 0% (GSAlign, LAST, MUMmer4) of long TE deletions (1,144-33,730bp) that a two-piece affine/concave approach (AnchorWave) recalls at ~95%.",
+   "quantitative": "AnchorWave recall ~95% of long deletions (1,144-33,730bp, n=84,271 synthetic); minimap2 ~21%; GSAlign/LAST/MUMmer4 0%",
+   "mechanism": "Affine/linear gap cost does not model differing indel-length distributions and terminates or misaligns extension before long indels; concave/two-piece gap-cost functions (WFA-based in AnchorWave, or CG-SDP chaining in lra) better match true indel-size distributions and preserve sensitivity to long SVs.",
+   "failure_mode": "gap_cost_model_mismatch_long_indel_recall",
+   "detection_signal": "Near-zero recall of long synthetic TE deletions/PAVs under standard affine-gap aligners versus near-complete recall under concave/two-piece models",
+   "tool_coverage": "minimap2 (affine/concave hybrid), GSAlign, LAST, MUMmer4 (affine), lra (exact CG-SDP), AnchorWave (two-piece affine/WFA)",
+   "calibrated": "na",
+   "residual_gap": "lra's own quantitative recall numbers relative to minimap2/AnchorWave on the same TE-deletion benchmark are not given, only the qualitative mechanism.",
+   "parameter_implicated": "gap penalty function (linear/affine vs concave/two-piece affine)",
+   "sources": [
+    {
+     "doi": "10.1371/journal.pcbi.1009078",
+     "pmid": "34153026",
+     "title": "lra: A long read aligner for sequences and contigs.",
+     "year": 2021,
+     "venue": "PLoS Comput Biol",
+     "first_author": "Ren"
+    },
+    {
+     "doi": "10.1073/pnas.2113075119",
+     "pmid": "34934012",
+     "title": "AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",
+     "year": 2022,
+     "venue": "Proc Natl Acad Sci U S A",
+     "first_author": "Song"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-008",
+   "stage": "alignment",
+   "claim": "Small nearby polymorphisms (SNVs/indels) can cause aligners such as minimap2 to shift an SV breakpoint so the polymorphism is absorbed into the unaligned insertion sequence, eliminating a mismatch score penalty and producing a locally optimal but biologically inconsistent, ancestry-dependent SV breakpoint representation depending on which sample carries the nearby SNP.",
+   "quantitative": null,
+   "mechanism": "Alignment scoring rewards matches and penalizes mismatches/indels; shifting the insertion breakpoint to place a mismatching base inside the unaligned insertion removes the score penalty, so the locally optimal alignment differs by sample genotype at the nearby polymorphism, introducing ancestral bias into breakpoint placement.",
+   "failure_mode": "polymorphism_induced_breakpoint_shift_bias",
+   "detection_signal": "Systematic breakpoint-placement differences correlated with nearby SNP/indel genotype and with sample ancestry, rather than true structural difference",
+   "tool_coverage": "minimap2 and similar seed-and-extend/score-optimizing aligners",
+   "calibrated": "na",
+   "residual_gap": "No quantitative frequency estimate of how often this breakpoint-shift mechanism occurs genome-wide is given in this finding.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "alignment-009",
+   "stage": "alignment",
+   "claim": "Pangenome graph construction method determines what variation is representable at all: minigraph's default 50 bp SV-inclusion threshold yields only 109 Mb of non-reference nodes versus 523 Mb (PGGB) and 552 Mb (Cactus) in a bovine super-pangenome, and minigraph detects no SNPs at all in a 4.8 kbp HLA-E locus where PGGB finds 2-3.",
+   "quantitative": "minigraph default SV threshold 50 bp; non-reference nodes: minigraph 109 Mb, PGGB 523 Mb, Cactus 552 Mb; graph sizes 427k-198M nodes, 2.6-3.0 Gb; HLA-E 4.8 kbp: PGGB 2 SNPs (H2) / 3 SNPs (H10), minigraph 0, Minigraph-Cactus 3 variations",
+   "mechanism": "minigraph's incremental minimizer-chaining construction only augments the graph with variants above a size threshold, so sub-threshold base-level variation is absorbed into reference-backbone nodes and becomes invisible to graph-derived variant calls.",
+   "failure_mode": "graph_construction_variant_size_censoring",
+   "detection_signal": "Comparison of node/variant counts and per-locus variant yield between minigraph, Minigraph-Cactus and PGGB graphs built from identical haplotypes",
+   "tool_coverage": "minigraph, Minigraph-Cactus, PGGB, Bifrost, mdbg",
+   "calibrated": "na",
+   "residual_gap": "No principled way to choose a size threshold per locus; a locus needing base-level resolution (HLA, paralog discrimination) is silently censored by an SV-scale graph.",
+   "parameter_implicated": "minigraph SV inclusion threshold (50 bp default)",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    },
+    {
+     "doi": "10.1186/s13059-023-03098-2",
+     "pmid": "38037131",
+     "title": "Comparing methods for constructing and representing human pangenome graphs.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Andreace"
+    },
+    {
+     "doi": "10.1038/s41587-023-01793-w",
+     "pmid": "37165083",
+     "title": "Pangenome graph construction from genome alignments with Minigraph-Cactus.",
+     "year": 2023,
+     "venue": "Nat Biotechnol",
+     "first_author": "Hickey"
+    },
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference.",
+     "year": 2023,
+     "venue": "Nature",
+     "first_author": "Liao"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-010",
+   "stage": "alignment",
+   "claim": "Pangenome graph builders are not deterministic or reference-neutral: PGGB produces different graph topologies from identical input when haplotype order is shuffled (instability traced to the final smoothing step, not the all-vs-all alignment), and minigraph's linear reference backbone leaves a measurable reference bias with bulk edit rate 0.494% versus 0.010% for both PGGB and Cactus.",
+   "quantitative": "PGGB topology varies with haplotype input order (H10, 3 repeat + shuffled runs); bulk edit rate minigraph 0.494% vs PGGB 0.010% vs Cactus 0.010%; linear ARS-UCD1.2 alone 0.527% bulk / 3.56% centro-telomeric",
+   "mechanism": "PGGB's smoothxg step makes order-dependent local decisions on partial-order alignment, while minigraph anchors every path to a single reference sequence, so divergence from that reference accumulates as edit distance rather than as graph structure.",
+   "failure_mode": "graph_construction_nondeterminism_and_reference_backbone_bias",
+   "detection_signal": "Re-running the builder on shuffled haplotype order and diffing topology; per-assembly bulk edit rate against the graph",
+   "tool_coverage": "PGGB/smoothxg, minigraph, Cactus, nf-core/pangenome",
+   "calibrated": "na",
+   "residual_gap": "No published bound on how much a shuffled-order topology change alters downstream variant calls; no per-locus determinism report is emitted by any builder.",
+   "parameter_implicated": "PGGB haplotype input order; smoothxg smoothing stage",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-023-03098-2",
+     "pmid": "38037131",
+     "title": "Comparing methods for constructing and representing human pangenome graphs.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Andreace"
+    },
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-011",
+   "stage": "alignment",
+   "claim": "Graph aligners return a single best path chosen by heuristics with explicit effort caps rather than a posterior over paths: GraphAligner bounds work in tangled subgraphs with a 'tangle effort' parameter and selects primary alignments by greedy longest-to-shortest non-overlapping selection (discarding secondaries by default), and its seeding parameters must be retuned per graph type (k=19,w=30,n=5 for de Bruijn graphs vs k=15,w=20,n=10 for variation graphs) or alignment quality degrades.",
+   "quantitative": "GraphAligner default DBG seeding k=19, w=30, n=5 (tuned for k=63 DBG); recommended variation-graph parameters k=15, w=20, n=10; 500 kb segment alignment failures from exceeding tangle effort were more common in PGGB and Cactus graphs than minigraph (query coverage bulk PGGB 98.4%, Cactus 98.6%, minigraph 93.8%; centro/telomeric 98.0%/93.9%/65.8%)",
+   "mechanism": "Bounding traversal effort in cyclic or tangled graph regions guarantees termination but silently abandons the correct path; greedy non-overlapping primary selection discards the alternative placements that would be needed to express placement uncertainty.",
+   "failure_mode": "graph_traversal_effort_cap_and_greedy_primary_selection",
+   "detection_signal": "Alignment failure or truncated query coverage concentrated in tangled/centromeric subgraphs; secondary alignments suppressed by default",
+   "tool_coverage": "GraphAligner, minigraph, vg giraffe, Minichain/GraphChainer/PanAligner",
+   "calibrated": "no",
+   "residual_gap": "No calibrated per-base or per-path confidence is emitted; the effort cap means an unaligned segment is indistinguishable from a genuinely novel one.",
+   "parameter_implicated": "GraphAligner tangle effort; seeding k/w/n; --secondary=no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02157-2",
+     "pmid": "32972461",
+     "title": "GraphAligner: rapid and versatile sequence-to-graph alignment.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Rautiainen"
+    },
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    },
+    {
+     "doi": "10.1186/s13059-025-03606-6",
+     "pmid": "40405275",
+     "title": "A survey of sequence-to-graph mapping algorithms in the pangenome era.",
+     "year": 2025,
+     "venue": "Genome Biol",
+     "first_author": "Cui"
+    },
+    {
+     "doi": "10.1186/s13059-020-02168-z",
+     "pmid": "33066802",
+     "title": "The design and construction of reference pangenome graphs with minigraph.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Li"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-012",
+   "stage": "alignment",
+   "claim": "Sequence-to-graph mapping reduces but does not eliminate reference bias, and can trade mapping confidence for alignment rate: vg Giraffe on CHM13- and GRCh38-based pangenomes aligned 78.9% and 78.1% of short reads perfectly versus 68.7% for BWA-MEM on GRCh38, yet the fraction of reads with mapping quality >0 fell from ~94.9% to 94.1% because more duplicated sequence is now competing for each read.",
+   "quantitative": "Perfect alignment: 78.9% (CHM13-pangenome), 78.1% (GRCh38-pangenome) vs 68.7% (BWA-MEM/GRCh38); MAPQ>0 fraction 94.9% -> 94.1%; Giraffe >10x faster than vg map (human), 28x faster on divergent yeast pangenome; ~80 GB memory for full GBWT 1000GP graph",
+   "mechanism": "Adding true paralogous and allelic sequence to the graph gives reads a correct place to go (raising perfect-alignment rate) but also creates additional near-equal-scoring placements, which the MAPQ heuristic reports as reduced confidence.",
+   "failure_mode": "graph_ambiguity_confidence_tradeoff",
+   "detection_signal": "Joint monitoring of perfect-alignment rate and MAPQ>0 / MAPQ60 fraction when switching linear -> graph reference",
+   "tool_coverage": "vg giraffe (GBWT haplotype-sampled), vg map, BWA-MEM baseline",
+   "calibrated": "partial",
+   "residual_gap": "The MAPQ drop is not calibrated to actual error probability, so it cannot be used to decide when graph mapping has made a locus worse rather than better.",
+   "parameter_implicated": "Giraffe haplotype sampling (default subpath k=4, 64 synthetic haplotypes); allele-frequency filter 1% (1000GP) / 10% (HPRC)",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-023-01793-w",
+     "pmid": "37165083",
+     "title": "Pangenome graph construction from genome alignments with Minigraph-Cactus.",
+     "year": 2023,
+     "venue": "Nat Biotechnol",
+     "first_author": "Hickey"
+    },
+    {
+     "doi": "10.1126/science.abg8871",
+     "pmid": "34914532",
+     "title": "Pangenomics enables genotyping of known structural variants in 5202 diverse genomes.",
+     "year": 2021,
+     "venue": "Science",
+     "first_author": "Siren"
+    },
+    {
+     "doi": "10.1038/s41592-024-02407-2",
+     "pmid": "39261641",
+     "title": "Personalized pangenome references.",
+     "year": 2024,
+     "venue": "Nat Methods",
+     "first_author": "Siren"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-013",
+   "stage": "alignment",
+   "claim": "Personalized/haplotype-sampled pangenome references measurably improve small-variant accuracy but degrade on exactly the loci that matter clinically: Giraffe-DeepVariant with the v1.1 diploid graph reduced errors 35% versus BWA-MEM/GRCh38 and 74% versus a GATK best-practice pipeline, while vg call F1 fell from 0.888 genome-wide to 0.8683 on the GIAB challenging medically relevant genes.",
+   "quantitative": "Error reduction 35% (vs BWA-MEM/GRCh38) and 74% (vs GATK best practice) at 40x NovaSeq; coverage effect 39.7% error reduction 20x->30x, 7.8% 30x->40x; PanGenie SV F1 0.7780 (v1.0 filtered graph) -> 0.8926 (v1.1 diploid); vg call F1 0.888 genome-wide vs 0.8683 on CMRG",
+   "mechanism": "Haplotype sampling removes rare-allele graph complexity that misleads the aligner, but the paralog-rich medically relevant genes retain competing near-identical paths regardless of which haplotypes are sampled.",
+   "failure_mode": "residual_CMRG_deficit_under_graph_reference",
+   "detection_signal": "Stratified F1 on CMRG versus genome-wide benchmark for the same graph and caller",
+   "tool_coverage": "vg giraffe + DeepVariant, vg call, PanGenie, Minigraph-Cactus v1.0/v1.1 graphs",
+   "calibrated": "no",
+   "residual_gap": "Graph choice (v1.0 vs v1.1, filter threshold, number of sampled haplotypes) changes F1 by up to 0.11 with no a-priori rule for picking it per locus.",
+   "parameter_implicated": "graph version v1.0 vs v1.1 diploid; vg clip single-top-level-chain filter; frequency filter 1%/10%; haplotype count 64/90",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-024-02407-2",
+     "pmid": "39261641",
+     "title": "Personalized pangenome references.",
+     "year": 2024,
+     "venue": "Nat Methods",
+     "first_author": "Siren"
+    },
+    {
+     "doi": "10.1038/s41587-023-01793-w",
+     "pmid": "37165083",
+     "title": "Pangenome graph construction from genome alignments with Minigraph-Cactus.",
+     "year": 2023,
+     "venue": "Nat Biotechnol",
+     "first_author": "Hickey"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-014",
+   "stage": "alignment",
+   "claim": "Reference-free multiple-genome alignment (Progressive Cactus) removes the reference-bias penalty that reference-anchored aligners pay, raising non-reference genome coverage from 49.2% (MULTIZ) to 79% for zebra finch and 64.9% to 69.4% for chicken, but its representation structurally cannot express gene-tree/species-tree discordance or the temporal order of duplications on one branch.",
+   "quantitative": "Zebra finch coverage: Cactus 79% vs MULTIZ 49.2% (average increase 367 Mb); chicken: 69.4% vs 64.9% (average increase 47 Mb); induced pairwise human-dog agreement with chains-and-nets: 82% of Cactus pairs found in chains-and-nets, 78% conversely, Jaccard 0.855; LASTZ HSP depth capped at 1,500, regions covered by >50 alignments soft-masked",
+   "mechanism": "Progressive decomposition with ancestral reconstruction avoids projecting all genomes through one coordinate system, but the resulting alignment is still a single set of homology statements with no branch-level ambiguity representation, and repeat control relies on hard depth caps and coverage masking.",
+   "failure_mode": "reference_free_alignment_representation_limits",
+   "detection_signal": "Disagreement between Cactus-induced pairwise alignments and independently computed chain/net alignments on the same genome pair",
+   "tool_coverage": "Progressive Cactus (abPOA base aligner, LASTZ seeding), MULTIZ, chains-and-nets (axtChain/chainNet), halLiftover/HAL",
+   "calibrated": "na",
+   "residual_gap": "Only 78-82% base-level agreement with an independent pairwise pipeline on the same input, with no way to tell which pipeline is right at a given base.",
+   "parameter_implicated": "LASTZ --queryhsplimit=keep,nowarn:1500; coverage masking >50 alignments; abPOA gap states short-open 400 / short-extend 30 / long-open 1200 / long-extend 1",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-020-2871-y",
+     "pmid": null,
+     "title": "Progressive Cactus is a multiple-genome aligner for the thousand-genome era",
+     "year": 2020,
+     "venue": "Nature",
+     "first_author": "Armstrong"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btt128",
+     "pmid": null,
+     "title": "HAL: a hierarchical format for storing and analyzing multiple genome alignments",
+     "year": 2013,
+     "venue": "Bioinformatics",
+     "first_author": "Hickey"
+    },
+    {
+     "doi": "10.1073/pnas.1932072100",
+     "pmid": null,
+     "title": "Evolution's cauldron: Duplication, deletion, and rearrangement in the mouse and human genomes",
+     "year": 2003,
+     "venue": "PNAS",
+     "first_author": "Kent"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-015",
+   "stage": "alignment",
+   "claim": "Decomposing a pangenome graph into VCF is itself a lossy alignment step that no current tool performs correctly: superbubble-based enumeration on the HPRC Minigraph-Cactus graph recovers 1,896,587 SNPs that vcfwave misses (23.8% of them common, minor allele count >=5 of 90) while vcfwave reports 239,375 SNPs inconsistent with the graph, and 3.5 million variants (11.7%) have a reference allele absent from GRCh38 entirely.",
+   "quantitative": "1,896,587 SNPs missed by vcfwave (23.8% common, MAC>=5/90); 239,375 vcfwave-specific SNPs inconsistent with the graph; 3.5M variants (11.7%) with non-GRCh38 reference allele; 129.3 Mb non-GRCh38 sequence; 21,109 non-GRCh38 variants both common and large; 23,694 superbubbles with >=20 alt alleles hold 11.1% of variant edges; 95,632 with >=10 alt alleles hold 65.9% of non-GRCh38 variants",
+   "mechanism": "vcfwave realigns each bubble's alleles pairwise against the linear reference, so variation inside an insertion that has no GRCh38 counterpart has no coordinate to be written to and is dropped, while the realignment itself invents variants the graph does not support.",
+   "failure_mode": "graph_to_VCF_decomposition_loss",
+   "detection_signal": "Cross-comparison of superbubble/reference-tree enumeration against vcfwave output on the same graph; count of variants whose REF allele is off-GRCh38",
+   "tool_coverage": "vcfwave, vg deconstruct, BubbleGun, superbubble/reference-tree enumeration",
+   "calibrated": "na",
+   "residual_gap": "Interlocking (42.1%) and overlapping (42.7%) triallelic superbubbles cannot be decomposed by any published hierarchical or realignment method; a 66 kb HLA-Y-containing insertion carrying 98 variants and 24 unique alleles has no representable coordinates.",
+   "parameter_implicated": "vcfwave realignment; superbubble vs reference-tree enumeration",
+   "sources": [
+    {
+     "doi": "10.1101/2025.08.04.668502",
+     "pmid": "40799530",
+     "title": "Defining and cataloging variants in pangenome graphs.",
+     "year": 2025,
+     "venue": "bioRxiv",
+     "first_author": "Nowbandegani"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-016",
+   "stage": "alignment",
+   "claim": "Segmental duplications with \u226510 kb length and \u226598% sequence identity collectively cover a large fraction of the human genome and overlap more than 800 protein-coding genes, and near-identical paralogs reduce long-read mapping quality because aligners cannot distinguish between multiple equally high-scoring alignment locations.",
+   "quantitative": "SDs length\u226510kb/similarity\u226598% overlap >800 protein-coding genes; SDs length>5kb/similarity\u226597% cover 86 Mb (hg19) and 101 Mb (hg38); 74.9%/69.0%/63.1% of reads overlapping SDs had MQ\u226410/\u226420/\u226430 respectively; only 40.7% of reads fully within SDs >99.5% similarity had MQ\u226410; 70.6% of MQ<10 reads overlapped \u22655 PSVs",
+   "mechanism": "Long-read aligners assign mapping quality from best-vs-second-best alignment score; near-identical repeated sequence produces multiple high-scoring locations, so standard alignment (e.g., minimap2) yields ambiguous/low MAPQ in these regions unless paralogous-sequence-variant (PSV)-aware realignment is used.",
+   "failure_mode": "Paralog/segmental-duplication mismapping (low MAPQ ambiguity)",
+   "detection_signal": "Fraction of reads with MAPQ below threshold (10/20/30) stratified by SD overlap and identity; PSV count per low-MAPQ read",
+   "tool_coverage": "minimap2 (standard) vs PSV-aware sensitive aligner",
+   "calibrated": "no",
+   "residual_gap": "Does not quantify recall/precision recovery from the PSV-aware method itself, only the baseline ambiguity distribution.",
+   "parameter_implicated": "MAPQ threshold (10/20/30); SD length/identity cutoffs (\u226510kb/\u226598%, >5kb/\u226597%)",
+   "sources": [
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-017",
+   "stage": "alignment",
+   "claim": "Mapping haploid CHM13 reads to GRCh38 identified 908 putative collapsed-duplication regions totaling 20.8 Mbp via heterozygous-variant clustering, of which 73.6% intersect known segmental duplications and 203 loci (8.04 Mbp) were confirmed as missing gene copies affecting 308 gene features including 14 fully hidden protein-coding genes.",
+   "quantitative": "368,574 heterozygous SNVs total; 908 regions/20.8 Mbp; 668/908 (73.6%) SD-associated; 542/908 (59.7%) centromere-associated; 203 loci/8.04 Mbp confirmed; 308 gene features; 14/48 protein-coding genes fully hidden",
+   "mechanism": "Collapsed segmental duplications in GRCh38 cause reads from paralogous copies to pile onto a single locus, producing spurious heterozygous paralog-specific variants (PSVs) and hiding entire additional gene copies from the reference.",
+   "failure_mode": "Collapsed-duplication-induced spurious heterozygosity and hidden gene copies",
+   "detection_signal": "Clustering of heterozygous variants from haploid-sample read mapping (self-inconsistent heterozygosity signals collapse)",
+   "tool_coverage": "Read mapping + heterozygous variant clustering analysis (CHM13 reads vs GRCh38)",
+   "calibrated": "na",
+   "residual_gap": "Does not report false-positive/false-negative rates of the detection method itself for identifying collapse regions.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation.",
+     "year": 2022,
+     "venue": "Science",
+     "first_author": "Aganezov"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-018",
+   "stage": "alignment",
+   "claim": "Replacing GRCh38 with the T2T-CHM13 reference (via masking false duplications and adding decoy sequence for collapsed regions, or via direct lift-over) substantially reduces paralog-driven mismapping and downstream variant-calling errors, though effects are region-dependent and can occasionally reduce recall.",
+   "quantitative": "78% fewer multi-mapped reads at falsely duplicated regions (MAPQ=0: 358,644 vs 103,392, p=7.396e-07) but 20% increase in MAPQ=0 reads at collapsed regions after adding decoys (111,685 vs 192,280); one pseudogene F-measure dropped from 0.941 to 0.318 after adding decoys; T2T-CHM13 lift-over reduced GATK errors by 45.4% (1,514 errors) vs GRCh37 and 35.2% (730 errors) vs GRCh38 in CMRG regions, and DeepVariant errors by 19.4%/20.0%; 771 kbp of chr21 false duplications drove a 1.37% mapping-accuracy gain vs 0.08% on chr20 (which has none)",
+   "mechanism": "Masking extra false reference copies removes ambiguous alignment targets so reads map uniquely, while adding decoys for truly collapsed regions restores correct (lower) mapping quality reflecting real paralog ambiguity; net effect depends on whether the region's underlying issue is false duplication (helped by masking) or true unresolved segmental duplication (can worsen recall).",
+   "failure_mode": "Reference false-duplication / collapse artifacts corrected by reference substitution or masking+decoy",
+   "detection_signal": "MAPQ=0 read counts before/after remapping; per-region F-measure changes; variant-caller error-count changes in CMRG regions",
+   "tool_coverage": "FixItFelix masking+decoy pipeline; levioSAM2 lift-over; GATK and DeepVariant as downstream callers",
+   "calibrated": "na",
+   "residual_gap": "Per-region variability (six of 12 regions reached F-measure 1.0, others 0.97-0.99, two lower, one pseudogene dropped to 0.318) shows the fix is not uniformly beneficial and true segmental duplications remaining in some regions limit improvement.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1186/s13059-023-02863-7",
+     "pmid": "36810122",
+     "title": "FixItFelix: improving genomic analysis by fixing reference errors.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Behera"
+    },
+    {
+     "doi": "10.1038/s41592-023-02069-6",
+     "pmid": "38036856",
+     "title": "Improved sequence mapping using a complete reference genome and lift-over.",
+     "year": 2023,
+     "venue": "Nat Methods",
+     "first_author": "Chen"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-019",
+   "stage": "alignment",
+   "claim": "Reference build and alt-contig inclusion strongly change apparent 'dark' (unalignable) genome content: aligning short reads to GRCh38+alt increases dark nucleotides more than 3-fold compared to aligning to GRCh37, and results in 36,794 dark regions spanning >15 million nt across 6054 gene bodies, with 527 gene bodies (8.7%) entirely dark.",
+   "quantitative": ">3-fold increase in dark nucleotides (GRCh38+alt vs GRCh37); 36,794 dark regions, >15,000,000 nt, 6054 gene bodies; 527 gene bodies (8.7%) 100% dark; 2855 dark CDS regions (>460,000 nt) across 748 genes, 117 (15.6%) 100% dark in CDS",
+   "mechanism": "Inclusion of alt contigs increases multi-mapping across primary and alternate sequences, inflating apparent dark/camouflaged regions; gene bodies overlapping duplicated or low-complexity GRCh38 regions cannot be uniquely resolved by short reads.",
+   "failure_mode": "Reference-build-dependent dark-region inflation",
+   "detection_signal": "Short-read mapping/depth analysis stratified by reference build (GRCh37 vs GRCh38+alt)",
+   "tool_coverage": "short-read WGS mapping and depth-based dark-region detection",
+   "calibrated": "na",
+   "residual_gap": "Does not isolate the specific contribution of alt-contig inclusion alone versus other GRCh38 sequence changes to the 3-fold increase.",
+   "parameter_implicated": "GRCh38+alt vs GRCh37 reference build",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-019-1707-2",
+     "pmid": "31104630",
+     "title": "Systematic analysis of dark and camouflaged genes reveals disease-relevant genes hiding in plain sight.",
+     "year": 2019,
+     "venue": "Genome Biol",
+     "first_author": "Ebbert"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-020",
+   "stage": "alignment",
+   "claim": "GRCh38 assembly errors on chromosome 21 caused false gene duplications affecting 11 genes overall (1.2 Mb), including 3 medically relevant genes (CBS, CRYAA, KCNE1), and masking these falsely duplicated regions restored Illumina-bwamem-GATK variant-calling sensitivity from 8% to 100%.",
+   "quantitative": "11 genes impacted, 3 medically relevant; 1.2 Mbp falsely duplicated across 74 genes; sensitivity 8% -> 100% after masking",
+   "mechanism": "Reads from the true gene copy mismap to an erroneously duplicated distant paralog (e.g., CBSL, CRYAA2, KCNE1B) created by incorrect GRCh38 assembly, causing near-complete loss of coverage/variant calls at the true locus; masking the false copy with N's removes the competing alignment target.",
+   "failure_mode": "False segmental duplication causing near-total variant-recall loss",
+   "detection_signal": "Comparison of variant-calling sensitivity before/after reference masking of falsely duplicated regions",
+   "tool_coverage": "Illumina-bwamem-GATK short-read variant calling pipeline; T2T-CHM13 assembly correction",
+   "calibrated": "na",
+   "residual_gap": "Sensitivity figures given only for one pipeline (bwamem-GATK); unclear whether other callers show comparable recovery magnitude.",
+   "parameter_implicated": "reference masking of false duplication regions (N-masking)",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes.",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": null,
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-021",
+   "stage": "variant_representation",
+   "claim": "SV breakpoint representation is systematically non-unique in segmental duplications and tandem repeats: 29-46% of PacBio-unique calls overlap tandem repeats and 15-56% overlap segmental duplications, and lra-based SV calls show an average breakpoint shift of 53bp (vs 46bp overall average) with only 31-64% of calls having perfectly matching breakpoints, so per-locus resolvability models should treat repeat-overlap fraction as a primary predictor of breakpoint uncertainty.",
+   "quantitative": "29-46% of unique PacBio variants overlap tandem repeats; 15-56% overlap segmental duplications; lra average shift 53bp vs 46bp overall average; 31-64% perfect breakpoints for lra",
+   "mechanism": "In tandem repeats and SDs, gap/indel placement is non-unique across alignments, causing calls representing the same true variant to be recorded with different breakpoints/lengths depending on aligner/caller gap-placement choices.",
+   "failure_mode": "breakpoint_placement_ambiguity",
+   "detection_signal": "high fraction of caller-unique/discordant SVs overlapping tandem-repeat/SD annotation tracks; measured breakpoint shifting distance vs curated truth",
+   "tool_coverage": "lra aligner + SV callers, evaluated against curated truth set",
+   "calibrated": "no",
+   "residual_gap": "Breakpoint shift is reported only for lra vs an overall average across aligner/caller combinations; per-aligner breakdown for all combinations is not given.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1371/journal.pcbi.1009078",
+     "pmid": "34153026",
+     "title": "lra: A long read aligner for sequences and contigs.",
+     "year": 2021,
+     "venue": "PLoS Comput Biol",
+     "first_author": "Ren"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-022",
+   "stage": "variant_representation",
+   "claim": "Stringent Truvari sequence/size-match thresholds (pctsize/pctovl = 1.0, exact breakpoint and sequence match) collapse F1 to under 5% for most alignment-based long-read SV callers, while assembly-derived callers (Dipcall, SVIM-asm, PAV) and pbsv retain >69% F1 under the same exact-match criterion, indicating assembly-based representation yields much more parameter-robust breakpoints than signature-clustering callers like cuteSV/Sniffles.",
+   "quantitative": "F1 <5% for most alignment-based tools at P=O=1.0; pbsv and 3 assembly-based tools maintain >69% F1 at P=O=1",
+   "mechanism": "Signature-clustering callers infer breakpoints from discordant read alignments and tolerate imprecision, whereas contig-alignment-derived callers inherit breakpoint precision directly from the assembly-to-reference alignment.",
+   "failure_mode": "caller_class_breakpoint_precision_gap",
+   "detection_signal": "F1 score trajectory as Truvari pctsize/pctovl parameters are tightened toward 1.0",
+   "tool_coverage": "Truvari benchmarking of alignment-based (cuteSV, Sniffles, etc.) vs assembly-based (Dipcall, SVIM-asm, PAV, pbsv) callers",
+   "calibrated": "no",
+   "residual_gap": null,
+   "parameter_implicated": "Truvari pctsize/pctovl=1.0 (exact breakpoint/sequence match)",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-024-46614-z",
+     "pmid": "38503752",
+     "title": "Tradeoffs in alignment and assembly-based methods for structural variant detection with long-read sequencing data.",
+     "year": 2024,
+     "venue": "Nat Commun",
+     "first_author": "Liu"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-023",
+   "stage": "variant_representation",
+   "claim": "Breakpoint offset between phased haplotypes of the same SV is roughly 2-6x more prevalent inside segmental duplications than outside them (17-21% of insertions/deletions disagree within SDs in a merged callset vs 3.1-5.9% outside SDs), and offset magnitude outside SDs is itself substantial, with insertions varying by median 2.2bp (18% offset \u226550bp) and deletions by median 4.9bp (33% offset \u226550bp).",
+   "quantitative": "Merged callset: 5.9% insertions/3.1% deletions disagree outside SDs vs 17%/21% within SDs; outside-SD insertion median offset 2.2bp (18% \u226550bp); deletion median offset 4.9bp (33% \u226550bp)",
+   "mechanism": "Alignment scoring allows multiple equally-scoring breakpoint placements in homologous flanking sequence, and left-alignment conventions are applied inconsistently across haplotypes/samples.",
+   "failure_mode": "haplotype_breakpoint_offset",
+   "detection_signal": "pairwise comparison of SV breakpoint coordinates across phased haplotypes stratified by SD overlap",
+   "tool_coverage": "pairwise haplotype SV comparison (2016 haplotype pairs) and merged multi-sample callset",
+   "calibrated": "na",
+   "residual_gap": null,
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-024",
+   "stage": "variant_representation",
+   "claim": "Assembly-to-reference alignment choice materially changes SV validation outcomes: in a converse discordance analysis, 48 of 50 TT-Mars false-positive calls had matched SVs in minimap2-based dipcall alignment but 45 of 50 lacked matched SVs in TT-Mars's own lra-based alignment, showing that gap-penalty/algorithm differences between minimap2 and lra directly drive apparent true/false-positive status for the same variant.",
+   "quantitative": "48/50 calls matched in minimap2-based alignment; 45/50 lacked match in lra-based alignment",
+   "mechanism": "Different aligners (minimap2 vs lra) with different gap penalties produce different alignments/breakpoints for the same repetitive-region variant, causing spurious alignment gaps that alter call-based validation depending on which aligner underlies the comparison.",
+   "failure_mode": "aligner-dependent_validation_discordance",
+   "detection_signal": "cross-checking discordant TT-Mars/dipcall+truvari calls against both minimap2- and lra-based assembly alignments",
+   "tool_coverage": "TT-Mars (lra-based) vs dipcall+truvari (minimap2-based)",
+   "calibrated": "na",
+   "residual_gap": null,
+   "parameter_implicated": "aligner choice (minimap2 vs lra) and associated gap penalty",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-022-02666-2",
+     "pmid": "35524317",
+     "title": "TT-Mars: structural variants assessment based on haplotype-resolved assemblies.",
+     "year": 2022,
+     "venue": "Genome Biol",
+     "first_author": "Yang"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-025",
+   "stage": "variant_representation",
+   "claim": "Tandem-repeat SV loci are strongly enriched for merge-tool discordance, with 44% of 20,207 tandem-repeat loci with SVs (9056 loci) showing different SV counts across at least one merging tool, and over-merging rates ranging from 47.4% of loci (Truvari, avg 1.8 missing alleles/locus) to 99.3% (SURVIVOR, avg 7.1 missing alleles/locus), demonstrating that merge-tool stringency directly trades off allelic diversity preservation against redundancy reduction.",
+   "quantitative": "9056/20,207 (44%) tandem-repeat loci show discordant SV counts; over-merging: Truvari 47.4% (1.8/locus), Jasmine 76.5% (4.4/locus), Naive 79.6% (5.4/locus), SURVIVOR 99.3% (7.1/locus); redundant-allele-remaining: Truvari 37.5% (3398 loci), Jasmine 23.3% (2118 loci), Naive 22.7% (2058 loci), SURVIVOR 0.1% (13 loci)",
+   "mechanism": "Tandem repeat regions produce alignment/representation ambiguity analogous to slipped-strand mispairing variability in copy number/motif placement, causing SV mergers to disagree on whether alleles are redundant or distinct; more permissive matching thresholds over-collapse true allelic diversity while stricter ones leave redundant alleles unmerged.",
+   "failure_mode": "merge_tool_stringency_tradeoff",
+   "detection_signal": "per-locus allele count comparison across merging tools (Truvari, Jasmine, Naive, SURVIVOR) stratified by tandem-repeat overlap",
+   "tool_coverage": "Truvari, Jasmine, Naive merging, SURVIVOR",
+   "calibrated": "na",
+   "residual_gap": null,
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1186/s13059-022-02840-6",
+     "pmid": "36575487",
+     "title": "Truvari: refined structural variant comparison preserves allelic diversity.",
+     "year": 2022,
+     "venue": "Genome Biol",
+     "first_author": "English"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-026",
+   "stage": "variant_representation",
+   "claim": "Liftover of pathogenic/likely-pathogenic ClinVar variants fails at a low but clinically non-negligible rate (0.2-0.4%) between reference builds, and P/LP variants are disproportionately represented among the variants that fail conversion, so any clinical liftover pipeline should flag rather than silently drop failed variants.",
+   "quantitative": "GRCh38->T2T-CHM13: 99.6% (138,319/138,927) of P/LP ClinVar variants lifted successfully; GRCh37->GRCh38 (ClinVar): P/LP frequency among failed conversions was 23.47% overall (177/754; CrossMap 19.21%, NCBI Remap 22.48%, UCSC liftOver 7.14%) versus 8.93% (indels/dup) baseline representation; 210/113,368 ClinVar variants lifted ambiguously to GRCh38 across nine genomic regions",
+   "mechanism": "Liftover failures concentrate in indels/duplications, structurally complex or paralogous regions, and build-specific gaps, and pathogenic variants are enriched in such loci (e.g., segmental duplications, disease genes with complex structure), so chain-file coordinate mapping disproportionately fails or produces ambiguous mappings for exactly the variants most consequential to report.",
+   "failure_mode": "differential_failure_of_clinically_significant_variants",
+   "detection_signal": "compare per-variant liftover success/failure flag against ClinVar clinical significance annotation; flag enrichment of P/LP among failures via odds ratio",
+   "tool_coverage": "UCSC liftOver, CrossMap, NCBI Remap (GRCh37->GRCh38 ClinVar liftover); T2T-CHM13 liftover pipeline (GRCh38->CHM13)",
+   "calibrated": "no",
+   "residual_gap": "Failure rates and P/LP enrichment are reported for different build pairs (GRCh37->GRCh38 vs GRCh38->CHM13) and different tools; absolute failure percentages are not directly comparable across studies and no unified P/LP enrichment odds ratio is given for CHM13 liftover.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.3390/genes14101875",
+     "pmid": "37895222",
+     "title": "Evaluation of Liftover Tools for the Conversion of Genome Reference Consortium Human Build 37 to Build 38 Using ClinVar Variants.",
+     "year": 2023,
+     "venue": "Genes (Basel)",
+     "first_author": "Park"
+    },
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation.",
+     "year": 2022,
+     "venue": "Science",
+     "first_author": "Aganezov"
+    },
+    {
+     "doi": "10.1101/gr.213611.116",
+     "pmid": "28396521",
+     "title": "Evaluation of GRCh38 and de novo haploid genome assemblies demonstrates the enduring quality of the reference assembly.",
+     "year": 2017,
+     "venue": "Genome Res",
+     "first_author": "Schneider"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-027",
+   "stage": "variant_representation",
+   "claim": "Liftover accuracy is bimodal at the block level: ungapped genomic blocks (96.2% of hg19 length) convert almost perfectly, while gapped blocks (regions of assembly discordance between builds) convert rarely and, when they do convert, are usually placed at the wrong location.",
+   "quantitative": "Ungapped: 100.0% of blocks converted, 99.7% to the correct region; gapped-in-both: only 12.8% lifted at all, and only 0.2% to the correct region; gapped-in-hg19: only 2.2% lifted at all, and 0.0% to the correct region; gapped-in-hg19 blocks represent 17.5% of block count but only 0.3% of genome length, and gapped-in-both is 3.5% of genome length",
+   "mechanism": "Gapped regions reflect true assembly discordance (insertions/deletions/rearrangements) between hg19 and hg38, so the chain file's coordinate-projection model has no valid one-to-one mapping in these intervals, whereas ungapped blocks are well-aligned and map essentially deterministically.",
+   "failure_mode": "gapped_region_liftover_failure",
+   "detection_signal": "classify target interval by chain-file gap category (ungapped/gapped-in-source/gapped-in-target/gapped-in-both) before liftover and treat gapped-category calls as low-confidence",
+   "tool_coverage": "UCSC chain-file-based liftover tools (liftOver, CrossMap, segment_liftover)",
+   "calibrated": "na",
+   "residual_gap": "The gap-category classification is specific to the hg19-hg38 chain file used in this benchmark; the same proportions may not generalize to other build pairs (e.g., GRCh38-to-CHM13) without a comparable chain-gap analysis.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1093/nargab/lqaa054",
+     "pmid": "33575605",
+     "title": "Benchmark study comparing liftover tools for genome conversion of epigenome sequencing data.",
+     "year": 2020,
+     "venue": "NAR Genom Bioinform",
+     "first_author": "Luu"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-028",
+   "stage": "variant_representation",
+   "claim": "Liftover can silently corrupt variant/allele interpretation without any coordinate-mapping failure being flagged, via three distinct mechanisms: hidden strand inversion at ungapped positions, coordinate shifts in inverted between-build regions, and allele-state changes at gene-conversion-prone loci -- so coordinate-only liftover validation is insufficient to guarantee correct downstream interpretation.",
+   "quantitative": "Strand change occurred in 0.41% of ungapped hg19/hg38 regions despite correct coordinate liftover; 11 Mb (0.37% of genome) is inverted between GRCh37 and GRCh38, and triple-liftOver flagged 208,930/80,978,435 (0.258%) of 1000 Genomes phase 3 biallelic SNVs as inverted, with a resulting 1-bp coordinate shift relative to the TOPMed imputation server's internal conversion in these regions; a SMN1-specific SNV at T2T-CHM13 chr5:71,411,916 (G) maps to GRCh38 chr5:70,955,164 (A), changing its apparent SMN1/SMN2 classification after liftover",
+   "mechanism": "Reference sequence revisions between builds change strand orientation for some ungapped blocks and create inverted between-builds-inverted-sequence (BBIS) regions; liftOver's chain-based coordinate mapping in these inverted regions can differ by small offsets (e.g., 1 bp) from tools that convert internally, and at gene-conversion-prone paralogous loci the allele present at the lifted coordinate can differ from the true allele, altering variant classification even when the coordinate transfer itself is reported successful.",
+   "failure_mode": "hidden_strand_or_allele_discordance_post_liftover",
+   "detection_signal": "triple-liftOver: convert flanking bases before/after focal SNV and check for reversed neighbor-base order; also check allele complementation against target-build reference allele to confirm true inversion (99.99% of triple-liftOver-flagged sites, 208,903/208,930, confirmed by allele complementation, with 27 discordant cases attributed to assembly annotation errors)",
+   "tool_coverage": "liftOver, triple-liftOver heuristic, TOPMed imputation server internal conversion",
+   "calibrated": "no",
+   "residual_gap": "Triple-liftOver's 100% sensitivity for strand-flip detection was validated against server-flagged non-palindromic SNVs on only three Illumina GWAS arrays (733, 410, 1,325 SNVs); generalizability to other variant sets, indels, or other build pairs (e.g., CHM13) is not established.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1093/nargab/lqaa054",
+     "pmid": "33575605",
+     "title": "Benchmark study comparing liftover tools for genome conversion of epigenome sequencing data.",
+     "year": 2020,
+     "venue": "NAR Genom Bioinform",
+     "first_author": "Luu"
+    },
+    {
+     "doi": "10.1016/j.xhgg.2022.100159",
+     "pmid": "36465187",
+     "title": "Inverted genomic regions between reference genome builds in humans impact imputation accuracy and decrease the power of association testing.",
+     "year": 2022,
+     "venue": "HGG Adv",
+     "first_author": "Sheng"
+    },
+    {
+     "doi": "10.1186/s13073-025-01448-2",
+     "pmid": "40119448",
+     "title": "Long-read sequencing identifies copy-specific markers of SMN gene conversion in spinal muscular atrophy.",
+     "year": 2025,
+     "venue": "Genome Med",
+     "first_author": "Zwartkruis"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "alignment-029",
+   "stage": "variant_representation",
+   "claim": "Different SV callers (pbsv vs Sniffles) applied to identical aligned long reads produce substantially different callset sizes, with Sniffles showing far larger variance across aligner/data-type combinations than pbsv, indicating caller-specific sensitivity to alignment representation rather than true biological signal.",
+   "quantitative": "pbsv callsets ranged 21,439-22,325 SVs (2.6-3.3% difference between aligners, 0.7-1.5% between data types); Sniffles callsets ranged 16,689-27,001 SVs; average pbsv difference was 624 (same aligner/different data type) vs 2,290 (same data/different aligner).",
+   "mechanism": "Variant callers apply different heuristics for consolidating/fragmenting gapped alignments into discrete SV calls, so callset size differences reflect caller-specific sensitivity to alignment representation differences.",
+   "failure_mode": "caller_aligner_interaction_variance",
+   "detection_signal": "Run the same caller across multiple aligners and the same aligner across multiple callers; large asymmetric variance flags caller-specific instability.",
+   "tool_coverage": "pbsv, Sniffles, lra, pbmm2/minimap2, ngmlr",
+   "calibrated": "na",
+   "residual_gap": "Underlying true SV count for the sample not established, so absolute accuracy of either caller cannot be judged from variance alone.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1371/journal.pcbi.1009078",
+     "pmid": "34153026",
+     "title": "lra: A long read aligner for sequences and contigs.",
+     "year": 2021,
+     "venue": "PLoS Comput Biol",
+     "first_author": "Ren"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "alignment-030",
+   "stage": "variant_representation",
+   "claim": "Read-based long-read SV callers (pbsv, Sniffles, SVIM) place SV breakpoints far less consistently across samples than assembly-based callers (PAV, DipCall, SVIM-asm), so pipeline choice alone can create apparent population-level breakpoint 'variation' that is actually calling noise.",
+   "quantitative": "Read-based callers: 15%-36% of insertions and 15%-52% of deletions placed at different locations across samples (excluding SDs); assembly-based callers: only 3%-6% of insertions and 2%-3% of deletions differ.",
+   "mechanism": "Assembly-based calling from contiguous haplotype sequences yields more consistent breakpoint placement than per-read alignment-based calling, which is subject to additional per-read noise and reference bias.",
+   "failure_mode": "breakpoint_placement_inconsistency",
+   "detection_signal": "Compare breakpoint coordinates for the same putative SV called independently across multiple samples/individuals; high positional variance under a read-based caller vs low variance under an assembly-based caller flags this artifact.",
+   "tool_coverage": "pbsv, Sniffles, SVIM vs PAV, DipCall, SVIM-asm",
+   "calibrated": "na",
+   "residual_gap": "Does not quantify how much of this variance propagates into downstream association-study false signals.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-031",
+   "stage": "variant_representation",
+   "claim": "Merely randomizing the input FASTQ/BAM read order (with no change to the underlying reads) changes long-read SV calls produced by pbsv, Sniffles, and SVIM, with pbsv showing the largest order-sensitivity, reaching a Jaccard distance of 0.713 at full sequencing depth (~145x).",
+   "quantitative": "pbsv/Minimap2 Jaccard distance 0.713 at full depth (~145X), 0.098 at 40X, 0.244 at 60X; Sniffles and SVIM only reached 0.025 and 0.031 at full depth respectively; example VCF-level differences: C. elegans pbsv total=227, Sniffles=34, SVIM=321; A. thaliana pbsv=264, Sniffles=58, SVIM=601.",
+   "mechanism": "Read order affects how BAM sorting and downstream SV-signature clustering algorithms (e.g., hierarchical agglomerative clustering, bin-merging) resolve ties among reads sharing identical leftmost mapping coordinates, producing different call sets from the same reads.",
+   "failure_mode": "input_order_nondeterminism",
+   "detection_signal": "Permute FASTQ/BAM read order and re-run the same caller/aligner combination; nonzero Jaccard distance between resulting call sets indicates order-sensitivity independent of biological truth.",
+   "tool_coverage": null,
+   "calibrated": "na",
+   "residual_gap": "Benchmark truth datasets for SVs are limited, so it is unclear how much published caller accuracy is inflated/deflated by fixed input order in standard benchmarks.",
+   "parameter_implicated": "read/BAM sort order; sequencing depth",
+   "sources": [
+    {
+     "doi": "10.7717/peerj.17101",
+     "pmid": "38500526",
+     "title": "The impact of FASTQ and alignment read order on structural variant calling from long-read sequencing data.",
+     "year": 2024,
+     "venue": "PeerJ",
+     "first_author": "Lesack"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-032",
+   "stage": "assembly_qc",
+   "claim": "Assembler choice and diploid-aware polishing strategy are the dominant drivers of downstream small-variant F1 accuracy, with unpolished haploid ONT (Shasta) assemblies giving INDEL F1=0.1203/SNP F1=0.4928, improving to INDEL F1=0.9565/SNP F1=0.9976 after PacBio-HiFi-based polishing, and to INDEL F1=0.9733/SNP F1=0.9988 for trio-hifiasm.",
+   "quantitative": "Unpolished Shasta: INDEL F1=0.1203, SNP F1=0.4928; ONT-polished: INDEL F1=0.3611, SNP F1=0.9825; HiFi-polished: INDEL F1=0.9565, SNP F1=0.9976; trio-hifiasm: INDEL F1=0.9733, SNP F1=0.9988",
+   "mechanism": "Assembly consensus errors, especially homopolymer-driven ONT errors, manifest as spurious small-variant calls when assemblies are aligned to reference; diploid-aware polishing with phased long reads corrects most of these errors.",
+   "failure_mode": "consensus_error_propagation_to_variant_calls",
+   "detection_signal": "dipcall+hap.py F1 (SNP/INDEL) against truth set; low F1 flags under-polished/low-QV assembly input",
+   "tool_coverage": "dipcall + hap.py benchmarking of PEPPER-Margin-DeepVariant-polished assemblies",
+   "calibrated": "no",
+   "residual_gap": "F1 improvement conflates assembler (Shasta vs hifiasm) with polishing technology; contribution of each factor separately not isolated in this finding",
+   "parameter_implicated": "polishing technology (ONT vs PacBio-HiFi) / trio-hifiasm assembly mode",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-021-01299-w",
+     "pmid": "34725481",
+     "title": "Haplotype-aware variant calling with PEPPER-Margin-DeepVariant enables high accuracy in nanopore long-reads.",
+     "year": 2021,
+     "venue": "Nat Methods",
+     "first_author": "Shafin"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-033",
+   "stage": "assembly_qc",
+   "claim": "Contig N50 of an input assembly is a quantitatively predictive parameter for SyRI rearrangement-calling accuracy: assemblies with N50>470kb achieve >0.9 sensitivity in over 90% of cases and N50>674kb achieve >0.9 precision in over 90% of cases when only one genome is fragmented, but when both genomes are fragmented at N50 470-500kb average sensitivity/precision drop to 0.56/0.65.",
+   "quantitative": ">90% of assemblies with N50>470kb had sensitivity>0.9; >90% with N50>674kb had precision>0.9; single-fragmented lowest bin (470-500kb): sensitivity 0.92/precision 0.90; both-fragmented lowest bin: sensitivity 0.56/precision 0.65",
+   "mechanism": "Lower contig N50 increases pseudo-chromosome reconstruction errors via homology-based scaffolding (RaGOO), degrading breakpoint placement and rearrangement-call accuracy, with compounding degradation when both compared genomes are fragmented.",
+   "failure_mode": "fragmentation_driven_rearrangement_miscall",
+   "detection_signal": "N50 threshold vs SyRI sensitivity/precision curve; can be used directly in a per-locus resolvability model",
+   "tool_coverage": "SyRI applied to RaGOO-scaffolded assemblies of varying N50",
+   "calibrated": "no",
+   "residual_gap": "Thresholds derived from one plant/reference dataset context; generalizability to other genome sizes/repeat content not established",
+   "parameter_implicated": "contig N50 threshold (470kb, 674kb) as scaffolding-quality cutoff for SyRI reliability",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-019-1911-0",
+     "pmid": "31842948",
+     "title": "SyRI: finding genomic rearrangements and local sequence differences from whole-genome assemblies.",
+     "year": 2019,
+     "venue": "Genome Biol",
+     "first_author": "Goel"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-034",
+   "stage": "clinical",
+   "claim": "Reference-genome false duplications cause near-total variant-recall loss in medically relevant genes: GRCh38 chromosome 21 assembly errors falsely duplicated 1.2 Mb across 74 genes and impacted 11 genes including the medically relevant CBS, CRYAA and KCNE1, and masking the falsely duplicated copies restored Illumina/BWA-MEM/GATK sensitivity from 8% to 100%.",
+   "quantitative": "1.2 Mb falsely duplicated across 74 genes; 11 genes impacted, 3 medically relevant (CBS, CRYAA, KCNE1); variant recall 8% -> 100% after masking; 771 kb of chr21 false duplication drove a 1.37% mapping-accuracy gain vs 0.08% on chr20 (no false duplications)",
+   "mechanism": "A falsely duplicated reference region splits reads from a single true locus across two near-identical copies, halving effective coverage and driving MAPQ to zero so that callers filter or fail to genotype real variants.",
+   "failure_mode": "reference_false_duplication_recall_collapse",
+   "detection_signal": "MAPQ=0 pileup and halved coverage over a gene body whose paralog has no independent evidence of existence; CMRG recall discrepancy between GRCh37 and GRCh38",
+   "tool_coverage": "FixItFelix (masking + decoy), CMRG benchmark, T2T-CHM13 substitution",
+   "calibrated": "na",
+   "residual_gap": "Masking is curated per known defect, not detected de novo; adding decoys for collapsed regions increased MAPQ=0 reads by 20% at those regions and dropped one pseudogene F-measure from 0.941 to 0.318.",
+   "parameter_implicated": "reference masking (N-masking of false duplications); decoy addition",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes.",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": null,
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1186/s13059-023-02863-7",
+     "pmid": "36810122",
+     "title": "FixItFelix: improving genomic analysis by fixing reference errors.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Behera"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-035",
+   "stage": "clinical",
+   "claim": "Reference collapse of a paralog produces a specific, detectable artifact signature that even machine-learning callers mishandle: a 15 kb region collapsed in GRCh37/38 but resolved in T2T-CHM13 accumulated coverage up to 296x and alternate-allele fractions up to 0.8, at which DeepVariant suppressed calls rather than emitting them.",
+   "quantitative": "15 kb collapsed region; depth up to 296x; alternate allele fraction up to 0.8 suppressed by DeepVariant; T2T-CHM13 lift-over reduced GATK errors 45.4% (1,514 errors) vs GRCh37 and 35.2% (730 errors) vs GRCh38 in CMRG regions, and DeepVariant errors 19.4%/20.0%; CHM13-vs-GRCh38 analysis found 908 putative collapsed regions totalling 20.8 Mb, 73.6% intersecting known segmental duplications, with 203 loci (8.04 Mb) confirmed as missing gene copies affecting 308 gene features including 14 fully hidden protein-coding genes",
+   "mechanism": "Reads from two true copies pile onto the single reference copy, so the locus presents as high-depth with an intermediate allele fraction \u2014 a pattern trained callers associate with artifacts, causing them to suppress genuine variants.",
+   "failure_mode": "collapsed_paralog_depth_inflation",
+   "detection_signal": "Local coverage exceeding several times genome-wide median together with clustered intermediate-frequency alternate alleles; heterozygous-variant clustering in a known-haploid sample",
+   "tool_coverage": "T2T-CHM13 + lift-over, FixItFelix, CHM13 collapsed-duplication catalogue",
+   "calibrated": "no",
+   "residual_gap": "Depth-and-AF signatures are diagnostic but no caller emits a calibrated probability that a locus is collapsed rather than genuinely heterozygous.",
+   "parameter_implicated": "reference build (GRCh37/GRCh38 vs T2T-CHM13); caller depth/AF filters",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-023-02069-6",
+     "pmid": "38036856",
+     "title": "Improved sequence mapping using a complete reference genome and lift-over.",
+     "year": 2023,
+     "venue": "Nat Methods",
+     "first_author": "Chen"
+    },
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation.",
+     "year": 2022,
+     "venue": "Science",
+     "first_author": "Aganezov"
+    },
+    {
+     "doi": "10.1186/s13059-023-02863-7",
+     "pmid": "36810122",
+     "title": "FixItFelix: improving genomic analysis by fixing reference errors.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Behera"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-036",
+   "stage": "clinical",
+   "claim": "Paralog camouflage removes clinically actionable genes from short-read analysis entirely, with SMN1 at 94.6% dark coding sequence and its paralog at 88.0%, and 76 genes having >=5% dark CDS associated with 326 distinct HGMD diseases; masking all but one duplicate copy and re-aligning rescued approximately 4,214 exonic variants (Ti/Tv 2.26) across 10,933 ADSP samples.",
+   "quantitative": "SMN1 94.6% dark CDS; paralog 88.0%; HSPA1A 53.0%, HSPA1B 51.5%, CR1 26.0%; NEB ~9.5% (2,424 of 25,577 CDS nt); 76 genes with >=5% dark CDS across 326 HGMD diseases; 36,794 dark regions / >15 Mb / 6,054 gene bodies with 527 (8.7%) fully dark; 2,855 dark CDS regions (>460 kb) across 748 genes, 117 (15.6%) fully dark in CDS; ~4,214 exonic variants rescued (Ti/Tv 2.26; 3,343 at stricter QD filter, Ti/Tv 2.35); GRCh38+alt tripled dark nucleotides vs GRCh37",
+   "mechanism": "Near-identical duplicate exons give every read two equally good placements, so aligners emit MAPQ 0 and standard callers discard the evidence; because this is a deterministic property of the reference sequence, the dropout is reproducible across cohorts and platforms rather than sample-specific.",
+   "failure_mode": "paralog_camouflage_MAPQ_dropout",
+   "detection_signal": "Fraction of coding bases below a MAPQ threshold, which is stable across datasets \u2014 unlike depth-based dark regions, which vary by library",
+   "tool_coverage": "Dark/camouflaged gene catalogue with masked-realignment rescue, DuploMap, ParascopyVC, Paraphase, Cyrius/Gauchian",
+   "calibrated": "na",
+   "residual_gap": "Rescue requires increased-ploidy calling and cannot assign a variant to a specific paralog copy; camouflage is worse in exome than genome data, and the CR1 frameshift example would need ~70,000 cases/controls for 80% power at RR=3.3.",
+   "parameter_implicated": "MAPQ threshold; GRCh38+alt vs GRCh37 reference build; ploidy setting during rescue calling",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-019-1707-2",
+     "pmid": "31104630",
+     "title": "Systematic analysis of dark and camouflaged genes reveals disease-relevant genes hiding in plain sight.",
+     "year": 2019,
+     "venue": "Genome Biol",
+     "first_author": "Ebbert"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-037",
+   "stage": "clinical",
+   "claim": "Gene/pseudogene mismapping produces documented false-negative and false-positive pathogenic calls in Mendelian disease genes: standard BWA-GATK short-read analysis missed the pathogenic GBA p.L483P in two samples, wrongly called p.A495P in two others, and missed p.L483R in one, all attributable to misalignment against GBAP1 across the exon 9-11 homology region.",
+   "quantitative": "2 samples with missed p.L483P; 2 with wrongly called p.A495P; 1 false-negative p.L483R; non-pathogenic GBA CNVs 11.3% in African-ancestry vs 1.1% European-ancestry samples (copy-number gains 10.8% vs 0.6%, P<2.2e-16; median copy gain 3 vs 1) across 10,623 samples; a prior targeted short-read study found 0 reciprocal recombinants in 3,402 patients while an exome+qPCR study found gains in 1.2% of Parkinson cases vs 0.7% of controls",
+   "mechanism": "Reads carrying the variant align preferentially to the pseudogene copy (or pseudogene reads align to the gene), so the true allele is either absent from the pileup or replaced by a pseudogene-derived allele reported as a different variant.",
+   "failure_mode": "gene_pseudogene_allele_swap",
+   "detection_signal": "Discordance between a paralog-aware caller (Gauchian, Paraphase, Cyrius) and a standard BWA-GATK pipeline at the same position; ancestry-stratified CNV frequency anomalies",
+   "tool_coverage": "Gauchian (GBA/GBAP1), Paraphase (SMN1/SMN2), Cyrius/BCyrius (CYP2D6/2D7), ParascopyVC, DuploMap, ONT/HiFi long reads",
+   "calibrated": "na",
+   "residual_gap": "Ancestry-differential structural variation at these loci (roughly 10-fold higher GBA CNV rate in African-ancestry samples) means error rates measured on European-ancestry cohorts understate clinical risk elsewhere.",
+   "parameter_implicated": "aligner/caller (BWA-GATK vs paralog-aware caller)",
+   "sources": [
+    {
+     "doi": "10.1038/s42003-022-03610-7",
+     "pmid": "35794204",
+     "title": "Comprehensive short and long read sequencing analysis for the Gaucher and Parkinson's disease-associated GBA gene.",
+     "year": 2022,
+     "venue": "Commun Biol",
+     "first_author": "Toffoli"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-038",
+   "stage": "clinical",
+   "claim": "A single frequent African-origin variant (NM_000535.5:c.2182_2184delACTinsG) classified as pathogenic in ClinVar was shown by paralog-specific PCR to originate from the PMS2CL pseudogene rather than PMS2, and has been independently reported as misclassified in a second population, making short-read pseudogene mismapping a documented source of Lynch-syndrome misdiagnosis with racially inequitable impact.",
+   "quantitative": "One recurrent variant (NM_000535.5:c.2182_2184delACTinsG) reclassified from PMS2 to PMS2CL; independently reported as misclassified in Brazilian patients",
+   "mechanism": "PMS2 3' exons are highly homologous to the PMS2CL pseudogene, so short reads carrying pseudogene-specific sequence align to PMS2 and the pseudogene allele is reported as a PMS2 loss-of-function variant.",
+   "failure_mode": "pseudogene_variant_misattribution_to_gene",
+   "detection_signal": "Disagreement between gene-specific long-range PCR / direct cDNA sequencing and short-read NGS at PMS2 3' exons",
+   "tool_coverage": "Gene-specific long-range PCR, direct cDNA sequencing, reflex workflows for PMS2 3' exons; no short-read pipeline resolves it",
+   "calibrated": "na",
+   "residual_gap": "The variant was classified as pathogenic in ClinVar despite the reassignment, so the artifact persists in the database clinical laboratories consult; ancestry-enriched variants of this kind concentrate harm in under-represented populations.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1002/humu.23978",
+     "pmid": "31916644",
+     "title": "Reclassification of a frequent African-origin variant from PMS2 to the pseudogene PMS2CL.",
+     "year": 2020,
+     "venue": "Hum Mutat",
+     "first_author": "Chong",
+     "retrieval": "abstract/metadata only (paywalled full text)"
+    },
+    {
+     "doi": "10.1007/s10689-024-00411-1",
+     "pmid": "38900223",
+     "title": "Misclassification of a frequent variant from PMS2CL pseudogene as a PMS2 loss of function variant in Brazilian patients.",
+     "year": 2024,
+     "venue": "Fam Cancer",
+     "first_author": "Segura",
+     "retrieval": "abstract/metadata only (paywalled full text)"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-039",
+   "stage": "clinical",
+   "claim": "Pharmacogenomic star-allele calling from short reads is tool-dependent by clinically meaningful margins at the paralog-rich CYP2D6/CYP2D7 locus: on 144 identical truth samples Cyrius reached 96.5% concordance versus Aldy 86.8% and Stargazer 84%, and concordance in structural-variant-carrying samples diverged further (Cyrius 94.4%, Aldy 87%, Stargazer 75.9%), with CPIC phenotype concordance 97.9% / 89.6% / 90.3%.",
+   "quantitative": "144 truth samples (138 GeT-RM + 8 PacBio): Cyrius 96.5% (99.3% retrained), Aldy 86.8%, Stargazer 84%; SV-carrying samples Cyrius 94.4%->100%, Aldy 87%, Stargazer 75.9% (13/23 discordant); phenotype concordance 97.9%/99.3% vs 89.6% vs 90.3%; on 360 simulated minor star alleles Cyrius v1.1.1 86.1% correct with 7.2% incorrect function assignment, Aldy 92.2%/6.1%, StellarPGx 88.1%/10.3%, BCyrius 100%; on 70 real GeT-RM WGS samples Cyrius 97.0%, BCyrius 97.1%, StellarPGx 94.3%, Aldy 88.6%; Cyrius no-call rate 1.9% (48/2,504 in 1000 Genomes); Cyrius uses 117 differentiating bases",
+   "mechanism": "CYP2D6 shares 94-95% identity with CYP2D7 and undergoes deletion, duplication and gene conversion, so each tool's private set of discriminating positions and its copy-number model determine which hybrid alleles it can resolve, and disagreements propagate directly into metabolizer-phenotype assignment.",
+   "failure_mode": "star_allele_calling_tool_divergence",
+   "detection_signal": "Cross-tool diplotype disagreement on the same BAM; Mendelian inconsistency in trios (11 of 572 inconsistent, 8 of 11 from two identical copies wrongly split across haplotypes)",
+   "tool_coverage": "Cyrius/BCyrius, Aldy, Stargazer, StellarPGx, PacBio HiFi full-gene sequencing",
+   "calibrated": "no",
+   "residual_gap": "Tool star-allele databases go stale (Cyrius's was not updated after mid-2021, causing 7.2% incorrect function assignment), and the GeT-RM consensus truth itself was wrong for 3 of 144 samples where the WGS calls were correct.",
+   "parameter_implicated": "genotyping tool choice; star-allele database version; sequencing depth (SV-carrying haplotypes misclassified at 23.7x)",
+   "sources": [
+    {
+     "doi": "10.1038/s41397-020-00205-5",
+     "pmid": "33462347",
+     "title": "Cyrius: accurate CYP2D6 genotyping using whole-genome sequencing data.",
+     "year": 2021,
+     "venue": "Pharmacogenomics J",
+     "first_author": "Chen"
+    },
+    {
+     "doi": "10.1002/prp2.70065",
+     "pmid": "39901590",
+     "title": "BCyrius: An Upgraded Version of Cyrius for Accurate CYP2D6 Genotyping From Short-Read Sequencing Data.",
+     "year": 2025,
+     "venue": "Pharmacol Res Perspect",
+     "first_author": "Halman"
+    },
+    {
+     "doi": "10.1038/s41436-018-0054-0",
+     "pmid": "29875422",
+     "title": "Stargazer: a software tool for calling star alleles from next-generation sequencing data using CYP2D6 as a model.",
+     "year": 2018,
+     "venue": "Genet Med",
+     "first_author": "Lee"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-040",
+   "stage": "clinical",
+   "claim": "Assembly/alignment-based de novo SV calling in trios has a false-discovery problem large enough to dominate the signal: an average 32.6 candidate de novo SVs per trio fell to 8.5 after quality filtering and 0.81 after visual curation, and of 18 orthogonally tested candidates only 4 were confirmed de novo while 5 were false positives and 6 were inherited.",
+   "quantitative": "32.6 candidates/trio -> 8.5 after filtering -> 0.81 after IGV curation; of 18 tested (0.43/trio): 4 confirmed de novo, 5 false positive, 6 inherited, 3 true positive with failed parental sequencing; in an ASD cohort only 15 of 65 stringently filtered (>=3 phased reads) long-read de novo SV candidates were orthogonally confirmed (3 long-read-only, 6 short-read-only, 6 both), moving the observed rate from 12% (9/76) to 14% (11/76); a 14-genome in-house background panel removed 91% of unique candidate SVs",
+   "mechanism": "A de novo call requires simultaneous presence in the child and absence in both parents, so any locus where alignment or representation is unstable generates an apparent de novo event whenever child and parent reads are placed or represented differently.",
+   "failure_mode": "false_positive_de_novo_from_representation_instability",
+   "detection_signal": "Orthogonal PCR/Sanger validation rate; inherited-after-all rate; concordance between long-read and short-read de novo call sets on the same trio",
+   "tool_coverage": "Trio SV pipelines with IGV curation, PCR/Sanger and long-read validation, population SV background filtering",
+   "calibrated": "no",
+   "residual_gap": "No caller emits a probability that a de novo call is a representation artifact; the fact that a 14-genome panel removes 91% of candidates implies most survivors of standard filters are recurrent artifacts rather than real events.",
+   "parameter_implicated": "read-support threshold (>=3 phased reads); population background panel size",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279414.124",
+     "pmid": "40138663",
+     "title": "Unraveling undiagnosed rare disease cases by HiFi long-read genome sequencing.",
+     "year": 2025,
+     "venue": "Genome Res",
+     "first_author": "Steyaert"
+    },
+    {
+     "doi": "10.1016/j.xgen.2026.101186",
+     "pmid": "41806827",
+     "title": "Long-read genome sequencing improves detection and functional interpretation of structural and repeat variants in autism.",
+     "year": 2026,
+     "venue": "Cell Genom",
+     "first_author": "Mortazavi"
+    },
+    {
+     "doi": "10.1101/gr.279510.124",
+     "pmid": "39472022",
+     "title": "A national long-read sequencing study on chromosomal rearrangements uncovers hidden complexities.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Eisfeldt"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-041",
+   "stage": "clinical",
+   "claim": "Alignment and representation failure, not sequencing chemistry, accounts for a defined share of undetected clinical variants: 13.8% (17,561) of pathogenic variants identified by one high-throughput clinical laboratory were hard to detect by short reads, and highly accurate long reads fully mapped 152 of the 193 genes (78.8%) that short reads could not fully characterise.",
+   "quantitative": "13.8% (17,561) of pathogenic variants challenging for short reads; long reads fully mapped 152/193 (78.8%) genes; GIAB v4.2.1 covers >=90% of the gene body for 110 of 159 difficult genes vs 19/159 for v3.3.2; 7,691 exons in 1,168 genes carry paralogous homology, of which 193 genes are disease-associated; in LCR regions overlapping 380 protein-coding genes ParascopyVC reached F1 0.948 (precision 0.991, recall 0.909) vs DeepVariant 0.918, GATK 0.880, FreeBayes 0.883, while HiFi DeepVariant reached precision 0.9985/recall 0.991; only 25% of 389 targeted medically relevant genes have any pathogenic ClinVar variant",
+   "mechanism": "Variants of 15-49 bp, small CNVs, complex variants and variants in low-complexity or segmentally duplicated regions evade detection because short reads cannot be placed unambiguously, which both hides variants and keeps the affected genes out of benchmarks and variant databases.",
+   "failure_mode": "systematic_undercalling_in_alignment_hard_genes",
+   "detection_signal": "Fraction of gene body inside a benchmark high-confidence region; absence of ClinVar entries for a gene with established disease association (ascertainment artifact)",
+   "tool_coverage": "CMRG benchmark, GIAB v4.2.1, HiFi/ONT long reads, ParascopyVC, DuploMap",
+   "calibrated": "na",
+   "residual_gap": "The 75% of medically relevant genes with no pathogenic ClinVar variant cannot be distinguished between 'no pathogenic variation exists' and 'never assessable', so absence of evidence is structurally confounded with alignment difficulty.",
+   "parameter_implicated": "read technology; benchmark version (v3.3.2 vs v4.2.1)",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": null,
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btad268",
+     "pmid": "37387146",
+     "title": "A multilocus approach for accurate variant calling in low-copy repeats using whole-genome sequencing.",
+     "year": 2023,
+     "venue": "Bioinformatics",
+     "first_author": "Prodanov"
+    },
+    {
+     "doi": "10.1101/2024.03.14.24304179",
+     "pmid": "38562723",
+     "title": "Closing the gap: Solving complex medically relevant genes at scale.",
+     "year": 2024,
+     "venue": "medRxiv",
+     "first_author": "Mahmoud"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes.",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-042",
+   "stage": "clinical",
+   "claim": "Long-read genomes recover most but not all clinically hard variants, leaving a residual systematically-undetectable class that is a representation rather than a placement failure: on 100 samples carrying 145 known hard-to-detect pathogenic variants, 30x HiFi automatically detected 120 (83%), 14 (10%) were visually apparent but never automatically called, and 11 (7%) remained systematically undetected including AG-rich repeat expansions.",
+   "quantitative": "120/145 (83%) automatically detected; 14 (10%) visually apparent only; 11 (7%) systematically undetected (AG-rich repeat expansions named); ~90% detection for SVs, SNVs/indels in homologous sequence, and STR expansions; 90% of automatically called variants still detected at 15x coverage",
+   "mechanism": "Long reads span paralogous sequence and fix the placement problem, but the residual failures are genotyping and representation failures \u2014 motif compositions and repeat structures where the caller cannot express or resolve the allele even with correct read placement.",
+   "failure_mode": "residual_caller_representation_failure_with_correct_placement",
+   "detection_signal": "Variants visible on manual pileup inspection but absent from the automated callset \u2014 a 10% gap that is purely algorithmic",
+   "tool_coverage": "HiFi 30x with standard SV/SNV/STR callers, tandem-repeat genotypers",
+   "calibrated": "no",
+   "residual_gap": "The call-but-not-detected gap is the clearest evidence that the limiting step is representation rather than alignment or chemistry, and no tool flags these loci prospectively.",
+   "parameter_implicated": "sequencing coverage (30x vs 15x)",
+   "sources": [
+    {
+     "doi": "10.1016/j.ajhg.2024.12.013",
+     "pmid": "39809270",
+     "title": "HiFi long-read genomes for difficult-to-detect, clinically relevant variants.",
+     "year": 2025,
+     "venue": "Am J Hum Genet",
+     "first_author": "Hops"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-043",
+   "stage": "clinical",
+   "claim": "Reference and representation artifacts contaminate the population databases used to filter clinical candidates: an 82 bp deletion at chr22:50,716,010 near the Phelan-McDermid region was called in 13 of 15 samples including control HG002 but appears in only one gnomAD-SV individual, and 5 of the top 10 loss-of-function genes across all three references are mucin-family genes whose LoF calls concentrate in a 48 bp exon-2 tandem repeat.",
+   "quantitative": "82 bp deletion in 13/15 (86.7%) samples (9 het, 4 hom) versus 1 individual in gnomAD-SV, against a syndrome prevalence of 2.5-10 per million births; MUC4 LoF variants 143 (GRCh37) / 172 (GRCh38) / 245 (T2T-CHM13); total LoF 12,628 / 12,829 / 17,446; orthogonal validation of novel T2T-CHM13 LoF calls confirmed only 15/130 (11.5%), 16/139 (11.5%) and 21/143 (14.7%) in three individuals; LoF variants at AF>90% fell from 194 (GRCh37) to 83 (GRCh38) to 24 (T2T-CHM13); a PSV-driven artifact (rs1060836) sits in gnomAD at AF 0.16 with a 7-fold homozygote deficit",
+   "mechanism": "Short reads cannot align uniquely across variable tandem repeats, so repeat-length differences are emitted as frameshifting indels; because population databases are built with the same pipelines, the artifact is either fixed in the database (making a real variant look common) or absent from it (making an artifact look pathogenically rare).",
+   "failure_mode": "database_contamination_by_representation_artifact",
+   "detection_signal": "Variant common in local cohort but near-absent in the population database (or vice versa); LoF calls concentrated in a known VNTR exon; reference allele itself being the LoF allele; Hardy-Weinberg homozygote deficit",
+   "tool_coverage": "gnomAD-SV, ClinVar, orthogonal long-read/assembly validation, T2T-CHM13 reference comparison",
+   "calibrated": "no",
+   "residual_gap": "Only 11.5-14.7% of novel T2T-CHM13 LoF calls survive orthogonal validation, so switching references imports a new artifact set as it retires the old one.",
+   "parameter_implicated": "reference build (GRCh37 / GRCh38 / T2T-CHM13)",
+   "sources": [
+    {
+     "doi": "10.1101/2024.03.14.24304179",
+     "pmid": "38562723",
+     "title": "Closing the gap: Solving complex medically relevant genes at scale.",
+     "year": 2024,
+     "venue": "medRxiv",
+     "first_author": "Mahmoud"
+    },
+    {
+     "doi": "10.1101/gr.279320.124",
+     "pmid": "40957660",
+     "title": "T2T-CHM13 improves read mapping and detection of clinically relevant genetic variation in the Swedish population.",
+     "year": 2025,
+     "venue": "Genome Res",
+     "first_author": "Schmitz"
+    },
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-044",
+   "stage": "clinical",
+   "claim": "Cryptic gene-pseudogene inversions and homology-driven mismapping create missing second hits in recessive disease: a recurrent NAHR-mediated SORD/SORD2P inversion replacing SORD exons 1-4 with SORD2P exons 1-5 is the third most common pathogenic SORD allele yet was invisible to short-read WGS, found in 3 index cases plus 9 of 38 screened carriers (5 of 8 with elevated sorbitol), alongside two pathogenic SNVs detectable only by long reads.",
+   "quantitative": "3 index cases plus 9 new carriers of 38 screened; 5/8 (62.5%) of those with elevated sorbitol; third most common pathogenic SORD allele after c.757delG and c.458C>A; 2 pathogenic SNVs (c.142G>T p.Asp48Tyr, c.1021G>T p.Gly341Ter) missed by short-read NGS; SMN1-to-SMN2 gene conversion evidence in 42% (22/52) of phased SMA patient haplotypes, with up to 40% of SMA patients phenotypically discordant with SMN2 copy number",
+   "mechanism": "An inversion between two homologous copies leaves read pairs and split reads mapping within the paralogous block, producing no unique breakpoint signature on the linear reference, so the allele is neither called as an SV nor visible as an SNV.",
+   "failure_mode": "cryptic_paralog_inversion_missing_second_hit",
+   "detection_signal": "Single heterozygous pathogenic variant in a recessive gene with an unexplained biochemical phenotype (elevated sorbitol) \u2014 a missing-second-hit pattern that should trigger paralog-aware reanalysis",
+   "tool_coverage": "Long-read WGS with paralog-aware phasing, Paraphase (SMN), targeted long-read assembly",
+   "calibrated": "na",
+   "residual_gap": "No short-read-detectable signature exists, so these alleles cannot be recovered retrospectively from existing short-read cohorts; SMN gene-conversion breakpoints vary in position with sometimes more than one per haplotype.",
+   "parameter_implicated": null,
+   "sources": [
+    {
+     "doi": "10.1101/2025.10.01.25336578",
+     "pmid": "41282915",
+     "title": "Gene-Pseudogene Inversions as a Hidden Source of Missing Heritability.",
+     "year": 2025,
+     "venue": "medRxiv",
+     "first_author": "Quartesan"
+    },
+    {
+     "doi": "10.1186/s13073-025-01448-2",
+     "pmid": "40119448",
+     "title": "Long-read sequencing identifies copy-specific markers of SMN gene conversion in spinal muscular atrophy.",
+     "year": 2025,
+     "venue": "Genome Med",
+     "first_author": "Zwartkruis"
+    },
+    {
+     "doi": "10.1016/j.tig.2026.05.009",
+     "pmid": "42276860",
+     "title": "The SMN locus in the T2T era: Structure, gene conversion, and clinical implications.",
+     "year": 2026,
+     "venue": "Trends Genet",
+     "first_author": "Gommers",
+     "retrieval": "abstract/metadata only (paywalled full text)"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "alignment-045",
+   "stage": "clinical",
+   "claim": "Long-read reanalysis converts previously undiagnosed cases into diagnoses at 5-50% depending on cohort, with the gain attributable to structural variants, repeat expansions and phasing rather than to base-level sequencing accuracy \u2014 while only 7% of clinical laboratories have migrated even to GRCh38.",
+   "quantitative": "Additional yields reported: 7.3% (7/96) exclusively long-read-identifiable in an NDD/MCA cohort; 13% novel diagnoses across 232 individuals/93 families plus 4.3% further candidate SVs; 7-17% increased yield of long-read over short-read genomes in two ~100-patient cohorts; 23.5% (8/34 families) not detectable by short-read exome; 18% (antithrombin deficiency, 11 families), 44% (muscular dystrophy, 9 families), 50% (tuberous sclerosis, 26 patients), 100% (hereditary spastic paraplegia, 5 families); 11.8% (11/93) of 'unsolved' vs 4.8% (1/21) of 'unsolvable' families solved in one HiFi cohort; only 7% (2/28) of clinical laboratories had migrated to GRCh38 and 58% had no plan to",
+   "mechanism": "The recovered diagnoses concentrate in variant classes whose failure mode is placement and representation \u2014 structural variants in paralogous regions, repeat expansions, and compound heterozygotes requiring phase \u2014 so the yield gain measures the size of the alignment/representation deficit in prior testing.",
+   "failure_mode": "diagnostic_yield_deficit_from_alignment_representation",
+   "detection_signal": "Reanalysis yield stratified by variant class; proportion of new diagnoses that are SV/repeat/phasing rather than SNV",
+   "tool_coverage": "HiFi/ONT long-read genomes, long-read reanalysis pipelines, optical genome mapping, T2T-CHM13 reference migration",
+   "calibrated": "na",
+   "residual_gap": "Yields range from 4.8% to 100% across cohorts with no per-locus or per-patient model predicting who benefits, and the clinical field remains largely on GRCh37 so even documented reference fixes are not deployed.",
+   "parameter_implicated": "reference build migration (GRCh37 -> GRCh38 -> T2T-CHM13); read technology",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279970.124",
+     "pmid": "39900460",
+     "title": "The additional diagnostic yield of long-read sequencing in undiagnosed rare diseases.",
+     "year": 2025,
+     "venue": "Genome Res",
+     "first_author": "Del Gobbo"
+    },
+    {
+     "doi": "10.1101/gr.279414.124",
+     "pmid": "40138663",
+     "title": "Unraveling undiagnosed rare disease cases by HiFi long-read genome sequencing.",
+     "year": 2025,
+     "venue": "Genome Res",
+     "first_author": "Steyaert"
+    },
+    {
+     "doi": "10.1101/gr.279227.124",
+     "pmid": "39299904",
+     "title": "Long-read genome sequencing and variant reanalysis increase diagnostic yield in neurodevelopmental disorders.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Hiatt",
+     "retrieval": "abstract/metadata only (paywalled full text)"
+    },
+    {
+     "doi": "10.3390/genes14101875",
+     "pmid": "37895222",
+     "title": "Evaluation of Liftover Tools for the Conversion of Genome Reference Consortium Human Build 37 to Build 38 Using ClinVar Variants.",
+     "year": 2023,
+     "venue": "Genes (Basel)",
+     "first_author": "Park"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  }
+ ],
+ "tools_table": [
+  {
+   "tool": "minimap2 (asm5/asm10/asm20)",
+   "version_or_year": "2018; presets used at v2.15-2.26 in retrieved studies",
+   "purpose": "Seed-chain-align pairwise assembly-to-reference and long-read alignment; de facto default for dipcall/PAV/SVIM-asm pipelines",
+   "signal_used": "Minimizer anchors, colinear chaining score f(i)=max{f(j)+alpha(j,i)-beta(j,i)}, two-piece affine gap cost, z-drop break, primary/secondary chain selection at 50% query overlap",
+   "errors_detected": "Detects nothing per se; it PRODUCES the alignment. Reports an empirical mapQ and can break alignments at z-drop; filters anchors causing simultaneous >10bp insertion and deletion",
+   "known_limits": "mapQ = 40*(1-f2/f1)*min{1,m/10}*log(f1) is an empirical heuristic, not a probability; asm5/asm10/asm20 impose hard 5%/10%/20% divergence extension ceilings; chaining heuristic h=50 is not guaranteed optimal; local misalignment from misplaced anchors explicitly stated as an unfixed limitation; default minimizer downsampling discards the top 0.02% most frequent minimizers, costing recall in segmental duplications",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/bty191",
+     "pmid": null,
+     "title": "Minimap2: pairwise alignment for nucleotide sequences",
+     "year": 2018,
+     "venue": "Bioinformatics",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1073/pnas.2113075119",
+     "pmid": "34934012",
+     "title": "AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",
+     "year": 2022,
+     "venue": "Proc Natl Acad Sci U S A",
+     "first_author": "Song"
+    },
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    }
+   ]
+  },
+  {
+   "tool": "MUMmer4 / nucmer4",
+   "version_or_year": "2018",
+   "purpose": "Suffix-array maximal-exact-match whole-genome alignment",
+   "signal_used": "Maximal unique matches (default 20 bp), clustering and extension; 48-bit suffix array",
+   "errors_detected": "None; produces alignments",
+   "known_limits": "Default unique-seed requirement finds no seed in repeats longer than the seed, aligning 3-5% fewer reads than BWA-MEM/Bowtie2 and reaching only 84.4% correct / 10.9% missed / 4.6% incorrect on simulated human reads; low indel precision at high divergence; slowest of the compared engines (3,898 min, 57 GB on NA12878-vs-hg38)",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1371/journal.pcbi.1005944",
+     "pmid": "29373581",
+     "title": "MUMmer4: A fast and versatile genome alignment system.",
+     "year": 2018,
+     "venue": "PLoS Comput Biol",
+     "first_author": "Marcais"
+    },
+    {
+     "doi": "10.1186/s12864-020-6569-1",
+     "pmid": "32093618",
+     "title": "GSAlign: an efficient sequence alignment tool for intra-species genomes.",
+     "year": 2020,
+     "venue": "BMC Genomics",
+     "first_author": "Lin"
+    }
+   ]
+  },
+  {
+   "tool": "AnchorWave",
+   "version_or_year": "2022",
+   "purpose": "Collinear-block anchored whole-genome alignment for diverged genomes with large indels",
+   "signal_used": "Anchored collinear blocks (gene/CDS anchors) then base-level alignment with a two-piece affine gap model",
+   "errors_detected": "Recovers long TE-scale deletions that affine-gap aligners miss",
+   "known_limits": "Recall ~95% of 1,144-33,730 bp deletions versus ~21% for minimap2 and 0% for GSAlign/LAST/MUMmer4, but slightly lower precision than minimap2; requires anchor annotation",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1073/pnas.2113075119",
+     "pmid": "34934012",
+     "title": "AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",
+     "year": 2022,
+     "venue": "Proc Natl Acad Sci U S A",
+     "first_author": "Song"
+    }
+   ]
+  },
+  {
+   "tool": "GSAlign",
+   "version_or_year": "2020",
+   "purpose": "BWT-index intra-species genome alignment",
+   "signal_used": "Burrows-Wheeler index seeding with sparse dynamic programming",
+   "errors_detected": "None; produces alignments",
+   "known_limits": "Fails entirely on long TE deletions (0% recall for 1.1-33.7 kb deletions); local-alignment fragmentation differs 1.7-12x from other tools on the same input; real-data precision/recall much worse than synthetic",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-020-6569-1",
+     "pmid": "32093618",
+     "title": "GSAlign: an efficient sequence alignment tool for intra-species genomes.",
+     "year": 2020,
+     "venue": "BMC Genomics",
+     "first_author": "Lin"
+    },
+    {
+     "doi": "10.1073/pnas.2113075119",
+     "pmid": "34934012",
+     "title": "AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",
+     "year": 2022,
+     "venue": "Proc Natl Acad Sci U S A",
+     "first_author": "Song"
+    }
+   ]
+  },
+  {
+   "tool": "Winnowmap2",
+   "version_or_year": "2022",
+   "purpose": "Long-read mapping to repetitive reference sequence using weighted minimizers and minimal confidently alignable substrings",
+   "signal_used": "Weighted minimizer sampling, MCAS-based split alignment; reuses minimap2's mapQ",
+   "errors_detected": "Improves placement in satellite/centromeric repeats",
+   "known_limits": "Reuses minimap2's uncalibrated mapQ heuristic internally (default MCAS mapQ cutoff 5); showed lower recall and precision than minimap2 in segmental duplications in one comparison",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01457-8",
+     "pmid": "35365778",
+     "title": "Long-read mapping to repetitive reference sequences using Winnowmap2.",
+     "year": 2022,
+     "venue": "Nat Methods",
+     "first_author": "Jain"
+    },
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    }
+   ]
+  },
+  {
+   "tool": "lra",
+   "version_or_year": "2021",
+   "purpose": "Long-read and contig aligner with concave-cost sparse dynamic programming",
+   "signal_used": "Exact concave-gap CG-SDP chaining",
+   "errors_detected": "Improves SV breakpoint consistency vs affine-gap alignment; higher Truvari F1 with Sniffles on ONT (0.942 vs 0.910)",
+   "known_limits": "Average breakpoint shift still 53 bp with only 31-64% of calls at perfectly matching breakpoints; validation outcome flips depending on whether lra or minimap2 alignment is used as the substrate (48/50 vs 45/50 in a converse-discordance test)",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1371/journal.pcbi.1009078",
+     "pmid": "34153026",
+     "title": "lra: A long read aligner for sequences and contigs.",
+     "year": 2021,
+     "venue": "PLoS Comput Biol",
+     "first_author": "Ren"
+    },
+    {
+     "doi": "10.1186/s13059-022-02666-2",
+     "pmid": "35524317",
+     "title": "TT-Mars: structural variants assessment based on haplotype-resolved assemblies.",
+     "year": 2022,
+     "venue": "Genome Biol",
+     "first_author": "Yang"
+    }
+   ]
+  },
+  {
+   "tool": "WFA / BiWFA",
+   "version_or_year": "2021 / 2023",
+   "purpose": "Exact gap-affine pairwise alignment in O(ns) time (BiWFA in O(s) space)",
+   "signal_used": "Wavefront expansion over alignment score",
+   "errors_detected": "None; exact optimal alignment under the given gap model",
+   "known_limits": "Runtime and memory scale with alignment score s, so divergence directly drives cost; optimality is only with respect to the chosen gap-cost model, which is itself the modelling assumption in dispute",
+   "calibrated": "na",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btaa777",
+     "pmid": "32915952",
+     "title": "Fast gap-affine pairwise alignment using the wavefront algorithm.",
+     "year": 2021,
+     "venue": "Bioinformatics",
+     "first_author": "Marco-Sola"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btad074",
+     "pmid": "36749013",
+     "title": "Optimal gap-affine alignment in O(s) space.",
+     "year": 2023,
+     "venue": "Bioinformatics",
+     "first_author": "Marco-Sola"
+    }
+   ]
+  },
+  {
+   "tool": "Progressive Cactus + HAL/halLiftover",
+   "version_or_year": "2020 (Cactus); 2013 (HAL)",
+   "purpose": "Reference-free multiple-genome alignment and coordinate liftover across a phylogeny",
+   "signal_used": "LASTZ seeding, progressive decomposition with ancestral reconstruction, abPOA base alignment with an added long-gap state; HAL graph indexed on all genomes",
+   "errors_detected": "Reveals reference bias in reference-anchored aligners (zebra finch coverage 79% vs MULTIZ 49.2%)",
+   "known_limits": "Cannot represent gene-tree/species-tree discordance or duplication order on a branch; only 78-82% base-level agreement with an independent chains-and-nets pipeline on the same human-dog pair (Jaccard 0.855); repeat control relies on hard caps (LASTZ HSP depth 1,500; soft-masking regions with >50 alignments)",
+   "calibrated": "na",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-020-2871-y",
+     "pmid": null,
+     "title": "Progressive Cactus is a multiple-genome aligner for the thousand-genome era",
+     "year": 2020,
+     "venue": "Nature",
+     "first_author": "Armstrong"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btt128",
+     "pmid": null,
+     "title": "HAL: a hierarchical format for storing and analyzing multiple genome alignments",
+     "year": 2013,
+     "venue": "Bioinformatics",
+     "first_author": "Hickey"
+    }
+   ]
+  },
+  {
+   "tool": "LASTZ + axtChain/chainNet",
+   "version_or_year": "2003 (chain/net formulation)",
+   "purpose": "Pairwise genome alignment with hierarchical chain/net orthology assignment",
+   "signal_used": "Gapped local alignments chained under a gap model, then netted to separate orthologous from paralogous alignment",
+   "errors_detected": "Explicitly designed to discriminate orthologous from paralogous alignments, which naive local alignment does not",
+   "known_limits": "Net hierarchy assigns one best chain per reference interval, so paralogous alternatives are demoted rather than scored; disagrees with Cactus on 18-22% of aligned bases",
+   "calibrated": "na",
+   "sources": [
+    {
+     "doi": "10.1073/pnas.1932072100",
+     "pmid": null,
+     "title": "Evolution's cauldron: Duplication, deletion, and rearrangement in the mouse and human genomes",
+     "year": 2003,
+     "venue": "PNAS",
+     "first_author": "Kent"
+    },
+    {
+     "doi": "10.1038/s41586-020-2871-y",
+     "pmid": null,
+     "title": "Progressive Cactus is a multiple-genome aligner for the thousand-genome era",
+     "year": 2020,
+     "venue": "Nature",
+     "first_author": "Armstrong"
+    }
+   ]
+  },
+  {
+   "tool": "minigraph",
+   "version_or_year": "2020",
+   "purpose": "Incremental reference pangenome graph construction and sequence-to-graph mapping",
+   "signal_used": "Generalized minimizer seeding and graph chaining with a modified gap cost (max gap 100,000 vs minimap2's 5,000; a=0.05*log2)",
+   "errors_detected": "Consistent cross-sample SV representation relative to per-sample call-then-merge",
+   "known_limits": "Default 50 bp SV inclusion threshold censors all smaller variation (0 SNPs called in a 4.8 kbp HLA-E locus); linear reference backbone leaves bulk edit rate 0.494% vs 0.010% for PGGB/Cactus; finds correct loci more often than GraphAligner but assigns wrong graph paths; no mitochondrial sequence mapped; default VCF decomposition omits many SV alleles (21,770 recovered, +13.5%, only after path-line realignment); 2.7% of dipcall SVs missed and 6.0% of its own SVs missed by dipcall on the same synthetic diploid",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02168-z",
+     "pmid": "33066802",
+     "title": "The design and construction of reference pangenome graphs with minigraph.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    },
+    {
+     "doi": "10.1186/s13059-023-03098-2",
+     "pmid": "38037131",
+     "title": "Comparing methods for constructing and representing human pangenome graphs.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Andreace"
+    }
+   ]
+  },
+  {
+   "tool": "Minigraph-Cactus",
+   "version_or_year": "2023",
+   "purpose": "Base-level pangenome graph from minigraph SV backbone plus Cactus base alignment; HPRC production graph",
+   "signal_used": "minigraph chaining then Cactus/abPOA base alignment; contig-length-dependent assignment filters (75% for <=100 kb, 50% for 100 kb-1 Mb, 25% for >1 Mb)",
+   "errors_detected": "CMRG F1 0.9830 (CHM13 graph) / 0.9823 (GRCh38 graph) vs 0.9777 Dragen and 0.9756 BWA-MEM DeepVariant",
+   "known_limits": "Does not left-align breakpoints, giving offsets larger than all linear-reference calls for 69% of insertions and 41% of deletions (reduced to 7.3%/9.4% after the v1.1 fix plus left-alignment); variable breakpoints intersect coding sequence of 26 genes on average (vs 5 for PGGB); cannot align satellite/centromeric arrays (10 kb clipping threshold); errored on a 104-haplotype dataset",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-023-01793-w",
+     "pmid": "37165083",
+     "title": "Pangenome graph construction from genome alignments with Minigraph-Cactus.",
+     "year": 2023,
+     "venue": "Nat Biotechnol",
+     "first_author": "Hickey"
+    },
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    },
+    {
+     "doi": "10.1186/s13059-023-03098-2",
+     "pmid": "38037131",
+     "title": "Comparing methods for constructing and representing human pangenome graphs.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Andreace"
+    }
+   ]
+  },
+  {
+   "tool": "PGGB (incl. wfmash/seqwish/smoothxg)",
+   "version_or_year": "2023-2024",
+   "purpose": "Reference-free all-vs-all base-level pangenome graph construction",
+   "signal_used": "All-pairs approximate mapping (MashMap-lineage) plus WFA base alignment, graph induction, then POA smoothing",
+   "errors_detected": "Lowest reference bias of the graph builders (bulk edit rate 0.010%); highest small-variant F-score vs assembly truth (0.96 vs Cactus 0.93; 0.93 vs 0.89 in tandem repeats)",
+   "known_limits": "Non-deterministic \u2014 topology changes when haplotype input order is shuffled, traced to the smoothing step; did not finish on 104 haplotypes after two weeks; whole-genome mode links 19 chromosomes into one giant component holding 83% of bases, mostly alignment artifact; can represent a net insertion as delete-and-reinsert rather than parsimoniously",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-023-03098-2",
+     "pmid": "38037131",
+     "title": "Comparing methods for constructing and representing human pangenome graphs.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Andreace"
+    },
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    },
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btae609",
+     "pmid": null,
+     "title": "Cluster-efficient pangenome graph construction with nf-core/pangenome",
+     "year": 2024,
+     "venue": "Bioinformatics",
+     "first_author": "Heumos"
+    }
+   ]
+  },
+  {
+   "tool": "GraphAligner",
+   "version_or_year": "2020",
+   "purpose": "Sequence-to-graph long-read alignment (bit-parallel, banded)",
+   "signal_used": "Per-node minimizer seeding, bit-parallel banded extension with a 'tangle effort' cap; greedy longest-to-shortest non-overlapping primary selection",
+   "errors_detected": "None; produces alignments. 96.6% correctly mapped on a chr22 variation graph vs vg 93.8%, ~10x faster",
+   "known_limits": "Tangle-effort cap abandons correct paths in complex subgraphs (500 kb segment failures more common in PGGB/Cactus graphs); secondaries discarded by default so placement ambiguity is not expressible; seeding parameters must be retuned per graph type (k=19/w=30/n=5 for de Bruijn vs k=15/w=20/n=10 for variation graphs); maps to wrong genomic loci more often than minigraph despite base-level alignment",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02157-2",
+     "pmid": "32972461",
+     "title": "GraphAligner: rapid and versatile sequence-to-graph alignment.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Rautiainen"
+    },
+    {
+     "doi": "10.1186/s13059-023-02969-y",
+     "pmid": "37217946",
+     "title": "Graph construction method impacts variation representation and analyses in a bovine super-pangenome.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Leonard"
+    },
+    {
+     "doi": "10.1186/s13059-020-02168-z",
+     "pmid": "33066802",
+     "title": "The design and construction of reference pangenome graphs with minigraph.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1186/s13059-025-03606-6",
+     "pmid": "40405275",
+     "title": "A survey of sequence-to-graph mapping algorithms in the pangenome era.",
+     "year": 2025,
+     "venue": "Genome Biol",
+     "first_author": "Cui"
+    }
+   ]
+  },
+  {
+   "tool": "vg giraffe (+ haplotype sampling / personalized pangenome)",
+   "version_or_year": "2021; personalized references 2024",
+   "purpose": "Fast haplotype-aware short- and long-read mapping to pangenome graphs",
+   "signal_used": "GBWT-indexed haplotype paths, gapless extension before dynamic programming, k-node subpath haplotype sampling (default k=4)",
+   "errors_detected": "Less reference-allele bias than BWA-MEM, increasing with indel length; 35% error reduction vs BWA-MEM/GRCh38 and 74% vs GATK best practice with the v1.1 diploid graph",
+   "known_limits": "MAPQ>0 fraction falls from ~94.9% to 94.1% when moving to the pangenome; CMRG F1 0.8683 vs 0.888 genome-wide; needs allele-frequency filtering (1% for 1000GP, 10% for HPRC) to perform best, discarding rare alleles; MapQ60 fraction used as a proxy for confidence is not a calibrated probability",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1126/science.abg8871",
+     "pmid": "34914532",
+     "title": "Pangenomics enables genotyping of known structural variants in 5202 diverse genomes.",
+     "year": 2021,
+     "venue": "Science",
+     "first_author": "Siren"
+    },
+    {
+     "doi": "10.1038/s41592-024-02407-2",
+     "pmid": "39261641",
+     "title": "Personalized pangenome references.",
+     "year": 2024,
+     "venue": "Nat Methods",
+     "first_author": "Siren"
+    },
+    {
+     "doi": "10.1038/s41587-023-01793-w",
+     "pmid": "37165083",
+     "title": "Pangenome graph construction from genome alignments with Minigraph-Cactus.",
+     "year": 2023,
+     "venue": "Nat Biotechnol",
+     "first_author": "Hickey"
+    }
+   ]
+  },
+  {
+   "tool": "dipcall",
+   "version_or_year": "2018 (Syndip benchmark)",
+   "purpose": "Diploid-assembly-to-reference small-variant and SV calling; defines the confident-region BED",
+   "signal_used": "minimap2 haplotype alignments; confident regions require >50 kb single alignment at MAPQ>=5 not overlapped by another >10 kb MAPQ>=5 alignment",
+   "errors_detected": "Excludes variant clusters (>=10 calls in 250 bp at density >=1/50 bp) as likely misalignment; exposes that GIAB/PlatGen understate SNP false-positive rates 5-10 fold",
+   "known_limits": "The confident-region definition is a set of hard thresholds, so region eligibility is a binary rather than a graded resolvability estimate; 2.7% of its SVs missed by minigraph and 6.0% conversely; z-drop must be raised to -z200000,10000 for MHC complex variants",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-018-0054-7",
+     "pmid": "30013044",
+     "title": "A synthetic-diploid benchmark for accurate variant-calling evaluation.",
+     "year": 2018,
+     "venue": "Nat Methods",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1186/s13059-020-02168-z",
+     "pmid": "33066802",
+     "title": "The design and construction of reference pangenome graphs with minigraph.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Li"
+    },
+    {
+     "doi": "10.1038/s41467-020-18564-9",
+     "pmid": "32963235",
+     "title": "A diploid assembly-based benchmark for variants in the major histocompatibility complex.",
+     "year": 2020,
+     "venue": "Nat Commun",
+     "first_author": "Chin"
+    }
+   ]
+  },
+  {
+   "tool": "SVIM-asm",
+   "version_or_year": "2021",
+   "purpose": "SV calling from haploid/diploid assembly-to-reference alignments",
+   "signal_used": "Alignment CIGAR and split-alignment signatures from assembly contigs",
+   "errors_detected": "Truvari F1 93.2%/93.7% on two independent HG002 assemblies vs dipcall 91.7%/92.5%; genotype-aware F1 84.4%/91.0% vs 83.2%/87.6%",
+   "known_limits": "Accuracy differs by 0.5-6.6 F1 points purely from which HG002 assembly is used; haploid mode loses recall relative to diploid (0.57 vs 0.81); adopting PAV's alignment parameters reversed the usual SVIM-asm-vs-PAV ranking (99.70% vs 99.66% support), showing the ranking is a parameter artifact",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btaa1034",
+     "pmid": "33346817",
+     "title": "SVIM-asm: structural variant detection from haploid and diploid genome assemblies.",
+     "year": 2021,
+     "venue": "Bioinformatics",
+     "first_author": "Heller"
+    },
+    {
+     "doi": "10.1038/s41467-026-68807-4",
+     "pmid": "41617692",
+     "title": "Phased-assembly-driven pangenome graphs for structural variant genotyping and complex trait mapping in dairy cattle.",
+     "year": 2026,
+     "venue": "Nat Commun",
+     "first_author": "Yang"
+    },
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes.",
+     "year": 2025,
+     "venue": "Nature",
+     "first_author": "Logsdon"
+    }
+   ]
+  },
+  {
+   "tool": "PAV",
+   "version_or_year": "2021 (HGSVC); benchmarked 2026",
+   "purpose": "Phased-assembly variant calling",
+   "signal_used": "Per-haplotype assembly alignment with explicit z-drop/gap parameters (-x asm20 -m 10000 -z 10000,50 -r 50000 --end-bonus=100 -O 5,56 -E 4,1 -B 5)",
+   "errors_detected": "Most breakpoint-consistent caller class: only 3-6% of insertions and 2-3% of deletions placed differently across samples, vs 15-52% for read-based callers; highest genotype concordance (0.94) and F1 (0.81) against a pangenome baseline",
+   "known_limits": "Haploid mode collapses F1 to 0.67 and recall to 0.55; recovers only ~half of gold-standard calls when only one haplotype is assembled; FDR against HG002 benchmark ~4%, and 5-7% for SVs in the HGSVC callset",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1101/gr.278203.123",
+     "pmid": "38176712",
+     "title": "Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.",
+     "year": 2024,
+     "venue": "Genome Res",
+     "first_author": "Audano"
+    },
+    {
+     "doi": "10.1038/s41467-026-68807-4",
+     "pmid": "41617692",
+     "title": "Phased-assembly-driven pangenome graphs for structural variant genotyping and complex trait mapping in dairy cattle.",
+     "year": 2026,
+     "venue": "Nat Commun",
+     "first_author": "Yang"
+    },
+    {
+     "doi": "10.1126/science.abf7117",
+     "pmid": null,
+     "title": "Haplotype-resolved diverse human genomes and integrated analysis of structural variation",
+     "year": 2021,
+     "venue": "Science",
+     "first_author": "Ebert"
+    }
+   ]
+  },
+  {
+   "tool": "SyRI",
+   "version_or_year": "2019",
+   "purpose": "Rearrangement and local-variant identification from whole-genome assembly alignments",
+   "signal_used": "Hierarchical decomposition of alignment blocks into syntenic and rearranged sets",
+   "errors_detected": "Identifies transpositions, translocations and distal duplications that read-based callers systematically miss; 108/117 (92.3%) predicted translocations experimentally confirmed",
+   "known_limits": "Accuracy is a steep function of input contiguity \u2014 >0.9 sensitivity in >90% of cases only when N50>470 kb (precision at N50>674 kb), collapsing to 0.56 sensitivity / 0.65 precision when both genomes are fragmented at N50 470-500 kb; recovers only ~50-55% of gold-standard calls from a single-haplotype assembly",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-019-1911-0",
+     "pmid": "31842948",
+     "title": "SyRI: finding genomic rearrangements and local sequence differences from whole-genome assemblies.",
+     "year": 2019,
+     "venue": "Genome Biol",
+     "first_author": "Goel"
+    }
+   ]
+  },
+  {
+   "tool": "Truvari",
+   "version_or_year": "2022",
+   "purpose": "SV comparison, benchmarking and multi-sample collapse preserving allelic diversity",
+   "signal_used": "Reference distance, size similarity and sequence similarity thresholds (single-sample defaults 70% seq/size, refdist 500 bp, 0% reciprocal overlap; collapse defaults 95%)",
+   "errors_detected": "Best allelic-diversity preservation of the merge tools \u2014 loses only 1 true positive on the CMRG SV set where others lose 5-41",
+   "known_limits": "Measured accuracy is a strong function of its own parameters: at pctsize/pctovl=1.0 most alignment-based callers fall below 5% F1; still over-merges at 47.4% of tandem-repeat loci (1.8 missing alleles/locus) and leaves redundant alleles at 37.5%; over-merging inflates allele frequency 1.7-3.6 fold across tools",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-022-02840-6",
+     "pmid": "36575487",
+     "title": "Truvari: refined structural variant comparison preserves allelic diversity.",
+     "year": 2022,
+     "venue": "Genome Biol",
+     "first_author": "English"
+    },
+    {
+     "doi": "10.1038/s41467-024-46614-z",
+     "pmid": "38503752",
+     "title": "Tradeoffs in alignment and assembly-based methods for structural variant detection with long-read sequencing data.",
+     "year": 2024,
+     "venue": "Nat Commun",
+     "first_author": "Liu"
+    }
+   ]
+  },
+  {
+   "tool": "vcfdist",
+   "version_or_year": "2023 (small variants); 2024 (joint small+SV)",
+   "purpose": "Alignment-based, representation-agnostic phased variant benchmarking",
+   "signal_used": "Realignment to a common representation with partial credit rather than exact matching",
+   "errors_detected": "Quantifies how much of measured error is representation artifact: vcfeval reports 90.6% higher SNP, 128% higher INDEL and 321% higher SV error rates than vcfdist",
+   "known_limits": "Substitutes its own alignment/gap parameterization for the caller's, so it relocates rather than removes the representation choice; the 2^5=32 local-phasing ambiguity for a 5-way fragmented heterozygous variant remains intrinsic",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-023-43876-x",
+     "pmid": "38071244",
+     "title": "vcfdist: accurately benchmarking phased small variant calls in human genomes.",
+     "year": 2023,
+     "venue": "Nat Commun",
+     "first_author": "Dunn"
+    },
+    {
+     "doi": "10.1186/s13059-024-03394-5",
+     "pmid": "39358801",
+     "title": "Jointly benchmarking small and structural variant calls with vcfdist.",
+     "year": 2024,
+     "venue": "Genome Biol",
+     "first_author": "Dunn"
+    }
+   ]
+  },
+  {
+   "tool": "TT-Mars",
+   "version_or_year": "2022",
+   "purpose": "Assembly-content-based SV validation rather than breakpoint matching",
+   "signal_used": "Whether the assembly locally contains the asserted sequence change, using lra alignments",
+   "errors_detected": "Adds 141 Mb of confident sequence beyond the GIAB high-confidence region, 99 Mb of it segmental duplication and 4 Mb VNTR",
+   "known_limits": "Its verdict depends on its own aligner: 48 of 50 of its false-positive calls had matching SVs under minimap2-based dipcall alignment while 45 of 50 lacked them under its own lra alignment",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-022-02666-2",
+     "pmid": "35524317",
+     "title": "TT-Mars: structural variants assessment based on haplotype-resolved assemblies.",
+     "year": 2022,
+     "venue": "Genome Biol",
+     "first_author": "Yang"
+    }
+   ]
+  },
+  {
+   "tool": "CMRG benchmark (GIAB) / Q100 HG002",
+   "version_or_year": "2022 (CMRG v1.00); Q100 diploid benchmark 2025",
+   "purpose": "Curated truth sets for challenging medically relevant genes and, in Q100, a complete diploid benchmark",
+   "signal_used": "Haplotype-resolved whole-genome assembly rather than mapping-based consensus",
+   "errors_detected": "Exposed GRCh38 chr21 false duplications where masking restored recall from 8% to 100%; reports >17,000 SNVs, 3,600 indels and 200 SVs per reference build across 273 of 395 challenging autosomal genes",
+   "known_limits": "122 of the 395 challenging genes remain uncharacterised; HLA-DRB (116,888 bp) and other loci excluded outright; benchmark region coverage still incomplete (v4.2.1 covers >=90% of gene body for 110 of 159 difficult genes); HG002 itself carries 85 high-confidence mosaic SNVs at 5-30% VAF; long-read base qualities above Q20 are miscalibrated while short-read qualities are well calibrated",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes.",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": null,
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol",
+     "first_author": "Wagner"
+    },
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics.",
+     "year": 2025,
+     "venue": "bioRxiv",
+     "first_author": "Hansen"
+    },
+    {
+     "doi": "10.1038/s41467-020-18564-9",
+     "pmid": "32963235",
+     "title": "A diploid assembly-based benchmark for variants in the major histocompatibility complex.",
+     "year": 2020,
+     "venue": "Nat Commun",
+     "first_author": "Chin"
+    }
+   ]
+  },
+  {
+   "tool": "Flagger / HMM-Flagger",
+   "version_or_year": "2026 (HMM-Flagger)",
+   "purpose": "Coverage-anomaly-based detection of assembly errors including false duplications and collapses",
+   "signal_used": "Read-coverage deviation modelled as hidden states (collapsed, duplicated, haploid, erroneous)",
+   "errors_detected": "Resolved NOTCH2NL configurations in 98% (454/462) of HPRC release-2 assemblies vs 73% in release 1, and prevented misclassification of false duplication as a valid structural configuration in two samples",
+   "known_limits": "Coverage-based, so it cannot flag a misassembly that preserves expected depth; operates on the assembly rather than predicting alignment failure at a locus a priori",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger.",
+     "year": 2026,
+     "venue": "bioRxiv",
+     "first_author": "Asri"
+    },
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference.",
+     "year": 2023,
+     "venue": "Nature",
+     "first_author": "Liao"
+    }
+   ]
+  },
+  {
+   "tool": "Merqury",
+   "version_or_year": "2020",
+   "purpose": "Reference-free k-mer QV, completeness and phasing assessment",
+   "signal_used": "Read-set k-mer spectra versus assembly k-mers; parental hap-mers for phasing",
+   "errors_detected": "QV and completeness per assembly and per haplotype; switch-rate and phase-block N50",
+   "known_limits": "Systematically overestimates PacBio-only assembly QV by up to 11.7 QV and underestimates ONT-inclusive QV by up to 1.4 QV relative to whole-genome-alignment-based measurement; a global QV says nothing about which loci will misalign",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies.",
+     "year": 2020,
+     "venue": "Genome Biol",
+     "first_author": "Rhie"
+    },
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics.",
+     "year": 2025,
+     "venue": "bioRxiv",
+     "first_author": "Hansen"
+    }
+   ]
+  },
+  {
+   "tool": "Cyrius / BCyrius / Aldy / Stargazer / StellarPGx",
+   "version_or_year": "2018-2025",
+   "purpose": "CYP2D6 star-allele (diplotype) calling from short-read WGS at a paralog-rich locus",
+   "signal_used": "Depth-based copy number plus paralog-discriminating positions (117 in Cyrius) and allelic-imbalance modelling",
+   "errors_detected": "Detects gene deletion, duplication and CYP2D6/2D7 hybrid alleles that standard alignment-based calling cannot",
+   "known_limits": "Concordance on identical truth data spans 84-96.5% (75.9-94.4% in SV-carrying samples), phenotype concordance 89.6-97.9%; incorrect function assignment 6.1-10.3% on simulated alleles; database staleness alone caused 7.2% function errors; 1.9% no-call rate; GeT-RM consensus truth itself wrong for 3 of 144 samples",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41397-020-00205-5",
+     "pmid": "33462347",
+     "title": "Cyrius: accurate CYP2D6 genotyping using whole-genome sequencing data.",
+     "year": 2021,
+     "venue": "Pharmacogenomics J",
+     "first_author": "Chen"
+    },
+    {
+     "doi": "10.1002/prp2.70065",
+     "pmid": "39901590",
+     "title": "BCyrius: An Upgraded Version of Cyrius for Accurate CYP2D6 Genotyping From Short-Read Sequencing Data.",
+     "year": 2025,
+     "venue": "Pharmacol Res Perspect",
+     "first_author": "Halman"
+    },
+    {
+     "doi": "10.1038/s41436-018-0054-0",
+     "pmid": "29875422",
+     "title": "Stargazer: a software tool for calling star alleles from next-generation sequencing data using CYP2D6 as a model.",
+     "year": 2018,
+     "venue": "Genet Med",
+     "first_author": "Lee"
+    }
+   ]
+  },
+  {
+   "tool": "Paralog-aware callers: DuploMap / ParascopyVC / Paraphase / Gauchian",
+   "version_or_year": "2020-2023",
+   "purpose": "Recover variant calls inside segmental duplications and specific paralogous loci (SMN, GBA)",
+   "signal_used": "Paralogous sequence variants (PSVs) to assign reads to a specific paralog copy; joint multilocus/increased-ploidy models",
+   "errors_detected": "DuploMap raised segmental-duplication recall from 0.743 (minimap2 default) to 0.906 at 0.9954 precision; ParascopyVC reached F1 0.948 in low-copy repeats vs DeepVariant 0.918 and GATK 0.880; Paraphase SMN1/SMN2 copy-number concordance 99.2%/100%; Gauchian recovered GBA pathogenic variants missed or miscalled by BWA-GATK",
+   "known_limits": "Locus-specific rather than genome-general; uninformative PSVs leave residual ambiguity and have propagated artifacts into dbSNP/gnomAD (rs1060836 at AF 0.16 with 7-fold homozygote deficit); only 11 of 193 disease-associated duplicated genes gained mappability from HiFi+DuploMap",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications.",
+     "year": 2020,
+     "venue": "Nucleic Acids Res",
+     "first_author": "Prodanov"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btad268",
+     "pmid": "37387146",
+     "title": "A multilocus approach for accurate variant calling in low-copy repeats using whole-genome sequencing.",
+     "year": 2023,
+     "venue": "Bioinformatics",
+     "first_author": "Prodanov"
+    },
+    {
+     "doi": "10.1016/j.ajhg.2023.01.001",
+     "pmid": "36669496",
+     "title": "Comprehensive SMN1 and SMN2 profiling for spinal muscular atrophy analysis using long-read PacBio HiFi sequencing.",
+     "year": 2023,
+     "venue": "Am J Hum Genet",
+     "first_author": "Chen"
+    },
+    {
+     "doi": "10.1038/s42003-022-03610-7",
+     "pmid": "35794204",
+     "title": "Comprehensive short and long read sequencing analysis for the Gaucher and Parkinson's disease-associated GBA gene.",
+     "year": 2022,
+     "venue": "Commun Biol",
+     "first_author": "Toffoli"
+    }
+   ]
+  },
+  {
+   "tool": "liftOver / CrossMap / NCBI Remap / segment_liftover",
+   "version_or_year": "2013-2023",
+   "purpose": "Coordinate conversion between reference builds",
+   "signal_used": "Precomputed chain files; segment_liftover additionally checks a width ratio (0.5-2.0)",
+   "errors_detected": "segment_liftover rejects width-inflated conversions that CrossMap accepts (a 20 bp interval inflated to 136,899 bp, dropping Pearson r to 0.22 versus 1.00)",
+   "known_limits": "Bimodal by block type \u2014 ungapped blocks convert with 99.7% positional correctness while gapped-in-both blocks lift at only 12.8% and land correctly 0.2% of the time; strand changes silently in 0.41% of ungapped regions; pathogenic/likely-pathogenic ClinVar variants are over-represented among failures (23.47% of failed conversions vs 8.93% baseline); a coordinate can convert successfully while the allele's SMN1/SMN2 identity changes",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/nargab/lqaa054",
+     "pmid": "33575605",
+     "title": "Benchmark study comparing liftover tools for genome conversion of epigenome sequencing data.",
+     "year": 2020,
+     "venue": "NAR Genom Bioinform",
+     "first_author": "Luu"
+    },
+    {
+     "doi": "10.3390/genes14101875",
+     "pmid": "37895222",
+     "title": "Evaluation of Liftover Tools for the Conversion of Genome Reference Consortium Human Build 37 to Build 38 Using ClinVar Variants.",
+     "year": 2023,
+     "venue": "Genes (Basel)",
+     "first_author": "Park"
+    },
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation.",
+     "year": 2022,
+     "venue": "Science",
+     "first_author": "Aganezov"
+    },
+    {
+     "doi": "10.1016/j.xhgg.2022.100159",
+     "pmid": "36465187",
+     "title": "Inverted genomic regions between reference genome builds in humans impact imputation accuracy and decrease the power of association testing.",
+     "year": 2022,
+     "venue": "HGG Adv",
+     "first_author": "Sheng"
+    },
+    {
+     "doi": "10.1186/s13073-025-01448-2",
+     "pmid": "40119448",
+     "title": "Long-read sequencing identifies copy-specific markers of SMN gene conversion in spinal muscular atrophy.",
+     "year": 2025,
+     "venue": "Genome Med",
+     "first_author": "Zwartkruis"
+    }
+   ]
+  },
+  {
+   "tool": "FixItFelix",
+   "version_or_year": "2023",
+   "purpose": "Modified GRCh38 with false duplications masked and decoys added for collapsed regions",
+   "signal_used": "Curated catalogue of known reference defects",
+   "errors_detected": "78% reduction in multi-mapped reads at falsely duplicated regions (MAPQ=0: 358,644 -> 103,392, p=7.4e-07)",
+   "known_limits": "Curated, not de novo \u2014 only fixes catalogued defects; adding decoys for collapsed regions increased MAPQ=0 reads there by 20% and dropped one pseudogene F-measure from 0.941 to 0.318",
+   "calibrated": "na",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-023-02863-7",
+     "pmid": "36810122",
+     "title": "FixItFelix: improving genomic analysis by fixing reference errors.",
+     "year": 2023,
+     "venue": "Genome Biol",
+     "first_author": "Behera"
+    }
+   ]
+  },
+  {
+   "tool": "sawfish",
+   "version_or_year": "2025",
+   "purpose": "Long-read SV discovery and genotyping with local haplotype assembly",
+   "signal_used": "Local haplotype modelling and breakpoint-level genotyping",
+   "errors_detected": "F1 0.993 on the 217-SV CMRG benchmark (2 FN, 1 FP) versus Sniffles2 0.964 and pbsv 0.971",
+   "known_limits": "Evaluated on one benchmark; local haplotype assembly still returns a single best haplotype pair without a calibrated per-breakpoint posterior",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btaf136",
+     "pmid": "40203061",
+     "title": "Sawfish: improving long-read structural variant discovery and genotyping with local haplotype modeling.",
+     "year": 2025,
+     "venue": "Bioinformatics",
+     "first_author": "Saunders"
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  "No assembly-to-reference aligner \u2014 linear (minimap2, MUMmer4, AnchorWave, GSAlign, lra, Winnowmap2) or graph (minigraph, Minigraph-Cactus, PGGB, GraphAligner, vg giraffe) \u2014 emits a calibrated per-base or per-breakpoint posterior over alternative placements; minimap2's mapQ is an explicit empirical formula (40*(1-f2/f1)*min{1,m/10}*log f1) and every other tool surveyed either reuses it or reports an equally heuristic score. What would a calibrated per-base alignment uncertainty look like, and against what ground truth would it be calibrated?",
+  "Given a locus and an assembly, can resolvability be predicted a priori? The retrieved evidence supplies candidate features \u2014 segmental-duplication length and identity, PSV informativeness, tandem-repeat content, TEMR/repeat-family identity of flanking sequence, contig N50, local coverage, phase-block continuity, MAPQ distribution \u2014 but no published model combines them into a per-locus probability that assembly-based calling will succeed.",
+  "How much of the caller-to-caller discordance measured on identical assemblies is representation (recoverable by better comparison semantics) versus genuine disagreement about the underlying sequence? vcfdist's 90.6-321% error-rate differences relative to vcfeval bound the representation component for small variants and SVs up to 1 kb, but no equivalent decomposition exists for larger and complex SVs.",
+  "Which of the observed parameter sensitivities are genuine accuracy trade-offs and which are artifacts of the evaluation? Switching minimap2 to VACmap raised Sniffles2 repeat-flanking recall from 0.13 to 0.62 while dropping F1 from 0.49 to 0.12; SVIM-asm adopting PAV's alignment parameters reversed the usual caller ranking. A designed factorial sweep over preset, z-drop, gap penalty and bandwidth against a fixed truth set has not been published.",
+  "Why does pbsv reach a Jaccard distance of 0.713 between runs that differ only in input read order at ~145x, and does an equivalent order-dependence exist in assembly-based callers and graph builders? PGGB's topology already changes with haplotype input order, but no study reports the downstream variant-level consequence of that non-determinism.",
+  "What fraction of the 75% of medically relevant genes with no pathogenic ClinVar variant is genuinely variant-free versus never assessable? Ascertainment and alignment difficulty are currently confounded, so absence of evidence cannot be distinguished from absence of access.",
+  "How should variation that has no linear-reference coordinate be represented and shared clinically? 3.5 million pangenome variants (11.7%) have a reference allele absent from GRCh38, 129.3 Mb of graph sequence is off-GRCh38, and interlocking (42.1%) or overlapping (42.7%) triallelic superbubbles resist decomposition by any published method \u2014 so a 66 kb HLA-Y insertion carrying 98 variants is unreportable in VCF.",
+  "Can collapsed and falsely duplicated reference regions be detected de novo rather than from a curated list? The depth-and-allele-fraction signature is diagnostic (296x coverage, AF up to 0.8 at one collapsed 15 kb region; 908 candidate collapses totalling 20.8 Mb from haploid CHM13 mapping) but no tool converts it into a calibrated per-locus collapse probability.",
+  "What is the true false-discovery rate of assembly-based de novo SV calls, and can representation instability be separated from real mutation? Orthogonal validation of curated candidates confirmed 4 of 18 in one cohort and 15 of 65 in another, with 6 of 18 turning out to be inherited \u2014 implying the dominant error source is representation difference between child and parents rather than sequencing.",
+  "Do improvements measured on HG002 transfer to non-European ancestries? GBA copy-number gains are 10.8% in African-ancestry versus 0.6% in European-ancestry samples, an SMA carrier-screening SNP marker sits on ~16-20% of African singleton SMN1 alleles, and the PMS2CL misattribution is an African-origin variant \u2014 so error rates benchmarked on one genome understate ancestry-specific clinical risk."
+ ],
+ "notes_on_retrieval": "Retrieval used the PubMed/PMC connector (search_articles, get_article_metadata, get_full_text_article) and fetch_article_fulltext by DOI. OpenAlex was unavailable: host.credentials.request('openalex') raised CredentialUnavailable, so no OpenAlex call was made and citation-graph expansion (backward/forward reference walking) could not be performed; source discovery therefore relied on ~115 PubMed keyword queries plus DOI-directed fetches, which biases the set toward PubMed-indexed genomics venues. Retrieved and text-mined: 72 papers via PMC full text plus 8 via DOI fetch (PDF text extracted with pypdfium2), yielding 936 extracted findings across 85 documents; 45 claims cite 56 distinct sources. Full text was obtained for minimap2, MUMmer4, GSAlign, AnchorWave, MashMap (Jain et al. 2018), WFA and BiWFA, lra, Winnowmap2, Progressive Cactus, HAL/halLiftover, the Kent chain/net paper, minigraph, Minigraph-Cactus, nf-core/pangenome (PGGB), GraphAligner, vg giraffe and personalized pangenomes, dipcall/Syndip, SVIM-asm, SyRI, PAV/HGSVC, Truvari, vcfdist (both papers), TT-Mars, CMRG, the Q100 diploid benchmark preprint, Merqury, HMM-Flagger, FixItFelix, T2T-CHM13 and its variant-analysis companion, the HPRC draft pangenome, liftover benchmarking, Cyrius/BCyrius/Stargazer, Paraphase/SMN, Gauchian/GBA, DuploMap, ParascopyVC, the dark/camouflaged gene catalogue, and multiple clinical long-read reanalysis cohorts. Could NOT retrieve full text: the wfmash/MashMap3 methods paper itself (the retrieved MashMap paper is the 2018 Jain et al. algorithm and PGGB's aligner is documented only via the nf-core/pangenome and comparison papers); unimap (no PubMed record, no DOI found via these connectors); the primary hapdiff publication (searches returned other assembly-based callers instead, so hapdiff is NOT represented in the tools table and no hapdiff-specific discordance number is recorded); and two paywalled clinical papers (10.1002/humu.23978 PMS2/PMS2CL reclassification; 10.1007/s10689-024-00411-1 PMS2CL misclassification in Brazilian patients) for which only PubMed abstract-level metadata was obtained \u2014 claim alignment-038 rests on those abstracts and is marked source_status verified but with abstract-only provenance recorded in the source registry. Numbers reported here were extracted from retrieved text by a structured extraction pass and then re-read against the source excerpts during claim synthesis; where a paper reported a range or several stratifications, the range is preserved rather than collapsed to a point estimate. Where two sources disagreed (e.g. GRCh38 gap/artificial-sequence totals, phasing switch-error percentages), both figures are carried in the quantitative field. Claims about assembly QC are deliberately few (2) because that ground is the assembly-track remit; only the QC signals with a documented quantitative link to downstream alignment or SV-calling accuracy are included. Author names and DOIs in both artifacts were re-fetched from PubMed metadata and programmatically cross-checked against every inline citation in the markdown (58 citations, 48 distinct DOIs, zero author/year/DOI mismatches at final check). One cited benchmark carries a published correction (10.1093/bib/bbad188 -> correction 10.1093/bib/bbad224)."
+}

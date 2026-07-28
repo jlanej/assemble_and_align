@@ -1,0 +1,222 @@
+{
+ "roadmap": {
+  "phases": [
+   {
+    "name": "Phase 0 \u2014 Data-in-hand builds (weeks 1-6)",
+    "duration": "6 weeks",
+    "builds": "(1) PosteriorPath dev build using existing Prototype-1 GRCh38->T2T-CHM13v2.0 hardness label (no new data). (2) EnsembleTriage dev build entirely on existing Prototype-2 96-locus/508,429-consensus-variant corpus, including the gating cross-reference of Prototype-1 risk scores vs Prototype-2 instability fractions. (3) ChainConf tag-schema/lineage skeleton (alignment->assembly-support->representation-reliability->clinical gate) with placeholder fields, so no future method output terminates unsurfaced. (4) Restricted-ECE and generalization-gap reporting harness applied retroactively to all existing prototype numbers.",
+    "dependencies": "None beyond existing artifacts (19,369-gene hardness label, 96-locus corpus).",
+    "milestones": [
+     {
+      "milestone": "EnsembleTriage gating rule reproduces held-out-setting metrics per stratum on existing corpus: paftools SNV AUC>=0.94/restricted-ECE<=0.02, and correctly flags MUMmer4 show-diff (AUC<0.5) for exclusion",
+      "go_no_go": "GO if paftools strata reproduce within 0.02 AUC of measured (0.957/0.949/0.939) and negative-control stratum is auto-excluded; NO-GO (redesign gating) if negative-control stratum is not flagged or reproduction misses by >0.03 AUC"
+     },
+     {
+      "milestone": "PosteriorPath dev-label AUC on the 19,369-gene set matches Prototype-1 baseline within noise",
+      "go_no_go": "GO if AUC 0.965-0.985 reproduced from re-run pipeline; NO-GO if outside CI 0.967-0.982, indicating implementation drift before any new claim is made"
+     },
+     {
+      "milestone": "Tag-lineage schema drafted and reviewed against all 34 taxonomy failure modes",
+      "go_no_go": "GO if every one of the 7 currently-unsurfaced modes has a defined tag field; NO-GO if any remain unmapped"
+     }
+    ]
+   },
+   {
+    "name": "Phase 1 \u2014 Base-level and support-state truth generation (months 2-6)",
+    "duration": "5 months",
+    "builds": "Simulated-read truth corpus with known origin coordinates (for PosteriorPath per-base calibration) at ~5-10M reads across easy/hard/segdup/VNTR strata; trio-based assembly truth subset (HG002/HPRC trios) for SupportGate mosaic/collapse labels; FamilyFlow partial truth from chrY ampliconic + T2T-CHM13/HG002 curated multi-copy families plus simulated multi-copy loci with ground-truth copy-of-origin.",
+    "dependencies": "Phase 0 harness (restricted-ECE, gap reporting) must exist to score these; requires read simulator and access to trio short-read/linked-read data (HPRC/GIAB trios).",
+    "milestones": [
+     {
+      "milestone": "PosteriorPath restricted-ECE (non-trivial-prediction subset) on simulated-read truth",
+      "go_no_go": "GO if restricted ECE <=0.053 (Prototype-1 benchmark) and Brier <=0.0114 with reported generalization gap in-sample vs held-out; NO-GO if restricted ECE exceeds 2x pooled-easy floor or gap is undisclosed"
+     },
+     {
+      "milestone": "SupportGate precision/recall of support-state segmentation against trio-inconsistency labels",
+      "go_no_go": "GO if AUC beats raw per-base QV and raw coverage-depth baselines by >=0.05 AUC on held-out trio loci; NO-GO if it fails to beat either baseline"
+     },
+     {
+      "milestone": "FamilyFlow per-contig assignment accuracy on named residual-hard families (chrY ampliconic, PCDH11X/Y, CNTNAP3, RGPD/NBPF/GOLGA) vs greedy-argmax baseline",
+      "go_no_go": "GO if global min-cost-flow beats greedy baseline by >=10 percentage points assignment accuracy on >=3 of the named families with independently known copy-of-origin; NO-GO otherwise"
+     }
+    ]
+   },
+   {
+    "name": "Phase 2 \u2014 Cross-cohort joint calibration and clinical gate (months 6-14)",
+    "duration": "8 months",
+    "builds": "ChainConf joint P_final propagation across a clinically-annotated validation cohort spanning easy_control through vntr_extreme/segdup_extreme strata; incorporation of orthogonal experimental validation (long-range PCR, optical mapping, Fiber-seq) for a confirmatory subset; full 34-failure-mode surfacing audit.",
+    "dependencies": "Requires Phase 1 truth sets (base-level, support-state, copy-of-origin) as component inputs; requires access to a clinically-annotated cohort (GIAB CMRG-adjacent samples plus new sequencing) and orthogonal wet-lab validation capacity.",
+    "milestones": [
+     {
+      "milestone": "P_final reliability diagram / restricted-ECE vs true clinical-variant-correctness, benchmarked against best single component (P_a AUC 0.975 / P_r AUC 0.957 ECE 0.008)",
+      "go_no_go": "GO if P_final restricted-ECE is no worse than the best single component's ECE in its calibrated regime and AUC is not below 0.975 anywhere in-domain; NO-GO if P_final underperforms any single component in its own regime"
+     },
+     {
+      "milestone": "Clinical utility: sensitivity at fixed FDR in medically relevant loci, and reportable-calls-lost per true-error-prevented",
+      "go_no_go": "GO if the gate achieves >=90% sensitivity at <=5% FDR in CMRG-overlapping loci while losing <=10% of currently-reportable calls; NO-GO if call loss exceeds 20% for the same FDR target"
+     }
+    ]
+   }
+  ],
+  "cheapest_high_value": "EnsembleTriage: it requires no new truth data (built entirely on the existing 96-locus/508,429-variant Prototype-2 corpus plus Prototype-1's risk scores as a pre-filter), it directly operationalizes the strongest existing result (paftools SNV AUC 0.957, ECE 0.008) while explicitly excluding the demonstrated failure case (MUMmer4 show-diff AUC 0.414), and it bounds cost using the already-measured 30.9x full-sweep vs 26.3x minimap2-only overhead figures -- a deployable, cost-bounded reliability score is a few months of engineering on data already in hand.",
+  "highest_risk": "FamilyFlow: the truth data it needs (independently known true copy-of-origin per contig for paralogous families) barely exists -- only partial, small-n curated coverage of chrY ampliconic families and similar loci -- so validation depends on generating trio-phased or simulated ground truth from scratch, and the residual-hard population it targets is already small (pooled HiFi30x+ONT-UL30x P(resolve)<0.5 = 9 loci), meaning even a successful method has a narrow, hard-to-generalize evidentiary base and a real chance the effort produces a method with untestable claims.",
+  "sequencing_recommendation": "Do EnsembleTriage and the Phase-0 harness first (weeks, existing data, high confidence payoff); run PosteriorPath's dev-label reproduction in parallel since it also uses existing data, but gate its calibration CLAIM on Phase-1 simulated-read truth before any deployment claim. Defer SupportGate and FamilyFlow until Phase 1 truth generation is funded, since both are blocked on truth data that does not exist today; do not let ChainConf's clinical gate proceed until at least PosteriorPath and EnsembleTriage have demonstrated per-stratum calibration, since ChainConf's success criterion (not underperforming any single component) is only checkable once those components are independently validated. Treat FamilyFlow as an optional, lower-priority track staffed only if trio/simulated copy-of-origin data becomes available cheaply, given its narrow addressable locus set and high truth-data cost."
+ },
+ "validation_plan": {
+  "truth_sets": [
+   {
+    "name": "GIAB HG002 Q100 / T2T assembly",
+    "validates": "Base-level and structural correctness of an assembly/alignment against a diploid, near-error-free reference for a single well-characterized genome; suitable for SupportGate mosaic/collapse labels and PosteriorPath base-level truth in HG002-specific loci.",
+    "limitations": "Single individual/genome \u2014 does not capture population-level paralog copy-number diversity; Q100 curation itself required manual/parental data, so extending it to new loci is slow and expensive; not a substitute for a hardness ranking across all 19,369 genes.",
+    "exists_today": "Exists today (public, GIAB release).",
+    "notes": "Best available near-ground-truth for one genome; pair with parental trio data to distinguish true mosaicism from assembly artifact."
+   },
+   {
+    "name": "GIAB CMRG (Challenging Medically Relevant Genes)",
+    "validates": "A curated PRIORITY list of clinically relevant genes historically hard to call; useful as a clinical-relevance filter for utility metrics.",
+    "limitations": "Measured in this programme to be a curation-priority set, NOT a hardness label: the parameter-free mechanistic score that reaches AUC 0.975 against true mechanistic hardness reaches only AUC 0.545 (0.520-0.572) against CMRG membership, and a model fit on CMRG transfers to true hardness at chance (0.546). Must never be used as ground truth for hardness or correctness.",
+    "exists_today": "Exists today (public, GIAB release).",
+    "notes": "Use only as a clinical-relevance overlay/filter for reporting utility (e.g. sensitivity within CMRG), never as a training or evaluation label for hardness or calibration."
+   },
+   {
+    "name": "HPRC release assemblies (diverse diploid/pangenome assemblies)",
+    "validates": "Population-level diversity in paralog structure and copy number for FamilyFlow and representation-instability generalization beyond the 96-locus corpus.",
+    "limitations": "Assemblies vary in QC/phasing quality across samples; not all loci have trio backing; copy-of-origin ground truth for ampliconic families is still largely inferred, not independently confirmed.",
+    "exists_today": "Exists today (public HPRC release), but per-locus copy-of-origin labels for paralog families mostly do not exist and would need derivation/curation.",
+    "notes": "Good substrate for scaling Prototype-2-style representation-instability measurement beyond 96 loci."
+   },
+   {
+    "name": "T2T-CHM13v2.0",
+    "validates": "Complete, gapless reference for computing reference-to-reference placement ambiguity (Prototype 1's curation-free hardness label) and for identical-sequence representation-sensitivity testing (Prototype 2).",
+    "limitations": "Single haploid-derived genome; does not capture population paralog-copy-number variance or represent a 'ground truth' for any other individual's assembly.",
+    "exists_today": "Exists today (public).",
+    "notes": "Central resource already used in both prototypes; cheap to reuse."
+   },
+   {
+    "name": "Reference-to-reference placement ambiguity (GRCh38<->T2T-CHM13v2.0, minimap2 -x asm5 -N 50 -p 0.05, s2/s1 chain-score ratio)",
+    "validates": "Curation-free, mechanistic per-locus hardness label \u2014 the ground truth against which Prototype 1's AUC 0.975 was measured.",
+    "limitations": "Captures placement/mapping ambiguity between two reference sequences, not observed assembly error in a real sample; does not capture per-base calibration or assembly-graph support issues (SupportGate's target).",
+    "exists_today": "Exists today \u2014 computable in under 1 hour from two public FASTAs already in hand.",
+    "notes": "Cheapest, highest-value truth resource in the programme; should be the default hardness label going forward instead of any curation-priority set."
+   },
+   {
+    "name": "Simulated rearrangements / simulated multi-copy loci with ground-truth origin",
+    "validates": "Per-base calibration (PosteriorPath) and per-contig copy-of-origin accuracy (FamilyFlow) where no real-sample truth exists.",
+    "limitations": "Simulation fidelity depends on parameterization choices (read-length tail, error model, copy-number priors) that the programme has already shown can reverse conclusions 5.8-fold if mis-specified; must state and sensitivity-test parameters explicitly.",
+    "exists_today": "Must be generated; simulation pipelines exist as tools but the specific labeled corpora do not.",
+    "notes": "Any claim from simulated truth must ship with an explicit parameterization statement and a sensitivity sweep, per the cross-cutting requirement."
+   },
+   {
+    "name": "Orthogonal experimental validation (long-range PCR, optical mapping, Fiber-seq)",
+    "validates": "Independent, non-alignment-based confirmation of structure/copy-number/phasing at specific hard loci \u2014 the only truth source not derived from alignment or assembly itself.",
+    "limitations": "Low throughput, expensive per locus, cannot scale to genome-wide validation; best used for a small confirmatory subset of the highest-stakes residual-hard loci (the ~9-23 loci pooled hard set).",
+    "exists_today": "Techniques exist today but must be newly generated per-locus; no existing labeled corpus at genome scale.",
+    "notes": "Reserve for the named residual-hard families (chrY ampliconic, PCDH11X/Y, CNTNAP3, RGPD/NBPF/GOLGA) as a gold-standard spot-check, not a primary corpus."
+   },
+   {
+    "name": "Trio/pedigree data (parental short-read/linked-read + proband)",
+    "validates": "De novo false-positive detection and mosaic/collapse status for SupportGate; distinguishes true biological signal from assembly artifact via Mendelian consistency.",
+    "limitations": "Trio-inconsistency is a proxy, not a direct observation of collapse/mosaicism \u2014 flagged in the taxonomy that pseudohaplotype_collapse_mosaic is undetectable from assembly alone without parental/ultra-long data, so trio data is necessary but not always sufficient.",
+    "exists_today": "Partially exists (some HPRC/GIAB trios); a comprehensive labeled corpus across residual-hard families does not exist and must be assembled/generated.",
+    "notes": "Primary planned truth source for SupportGate; scale needed is discussed in truth_data_gaps."
+   }
+  ],
+  "truth_data_gaps": [
+   {
+    "gap": "No per-locus OBSERVED assembly-error label exists anywhere in this programme \u2014 Prototype 1's hardness label is purely mechanistic (reference-to-reference placement ambiguity), and no actual assembly was ever run and checked against known truth at scale. This is the central limitation of the whole programme's a-priori risk claims.",
+    "generation_design": "Run a real assembly pipeline (e.g. HiFi/ONT-UL de novo assembly) on multiple samples with independently known truth (trio-backed or T2T-verified), align resulting contigs back to truth, and score per-locus assembly correctness (collapse, misjoin, missing copy) directly \u2014 not inferred from reference alignment ambiguity.",
+    "scale": "Start with the 19,369-gene set restricted to the ~2,455-9 residual-hard loci identified per platform (HiFi30x/ONT-UL30x pooled = 9 loci; full residual-hard superset up to ~2,455 for Illumina) across at least 5-10 samples with trio or T2T-quality truth, to get enough per-locus replicate observations to estimate a real observed-error rate."
+   },
+   {
+    "gap": "No labeled corpus of contigs/regions with KNOWN mosaic-collapse or false-duplication status exists for training/validating SupportGate's HMM emission model, specifically for pseudohaplotype_collapse_mosaic, which the taxonomy flags as undetectable from assembly alone.",
+    "generation_design": "Assemble trio-backed samples (proband + both parents, short-read/linked-read or HiFi trio data) at ampliconic/segdup loci, use parental haplotype inheritance to independently confirm true copy number and flag assembly regions inconsistent with Mendelian expectation as mosaic/collapsed.",
+    "scale": "On the order of 20-50 trios focused on the named residual-hard families (chrY ampliconic, PCDH11X/Y, CNTNAP3, RGPD/NBPF/GOLGA) to get enough positive (collapsed) examples, since true collapse events are rare per family."
+   },
+   {
+    "gap": "No comprehensive labeled benchmark of true copy-of-origin per contig exists across all residual-hard paralog families (only partial coverage in T2T-CHM13/HG002-style curated chrY assemblies) for FamilyFlow.",
+    "generation_design": "Combine (a) long-read phased trio assemblies of the named ampliconic families with manual curation of copy-of-origin, and (b) simulated multi-copy loci built from real paralog sequence with programmatically assigned ground-truth origin labels for scale.",
+    "scale": "Real curated data likely limited to single digits of families/samples; simulated data should cover all named families (chrY ampliconic, PCDH11X/Y, CNTNAP3, RGPD/NBPF/GOLGA) at >=100 simulated instances per family to get stable per-contig accuracy estimates."
+   },
+   {
+    "gap": "No dedicated clinically-annotated joint validation cohort exists spanning easy_control through vntr_extreme/segdup_extreme strata with independently confirmed true positive/negative clinical variant calls, needed to fit and check ChainConf's joint-calibration map.",
+    "generation_design": "Recruit or retrospectively identify a cohort with confirmed clinical variant calls (via orthogonal methods: long-range PCR, optical mapping, Fiber-seq, or clinically adjudicated calls) spanning the full risk spectrum, and prospectively tag every call through the full alignment->support->representation->clinical-gate lineage for evaluation.",
+    "scale": "Aim for at least 100-200 confirmed clinical loci per stratum (5 strata: easy_control, hard_curated, segdup_extreme, known_collapsed, vntr_extreme) to support per-stratum calibration claims, given the programme's own finding that a 96-locus corpus supports ordering but not precise per-class effect sizes."
+   }
+  ],
+  "metrics": {
+   "discrimination": [
+    "ROC AUC with bootstrap CI (as in Prototype 1's 0.975, CI 0.967-0.982)",
+    "PR-AUC at stated base rate (Prototype 1: 0.80 at 3.7% base rate)",
+    "Odds ratio at top risk decile (Prototype 1: 297)",
+    "Held-out-setting AUC for ensemble agreement scores (Prototype 2: paftools SNV 0.957)"
+   ],
+   "calibration": [
+    "Reliability diagrams (P(correct) vs empirical correctness), reported per (tool-family, caller, variant-class, locus-stratum)",
+    "ECE restricted to the non-trivial-prediction subset (never pooled ECE alone) \u2014 Prototype 1's restricted ECE 0.053 vs pooled-misleading 0.194 pattern",
+    "Brier score, out-of-fold (10-fold stratified) where applicable \u2014 Prototype 1: 0.0114 vs 0.0360 prevalence-only baseline",
+    "In-sample vs out-of-fold/transfer generalization gap reported alongside every calibrated score (e.g. 0.826/0.991 in-sample vs 0.546/0.649 transfer)"
+   ],
+   "clinical_utility": [
+    "Sensitivity at fixed FDR within medically relevant loci (CMRG-overlapping and named residual-hard families)",
+    "Number of reportable calls lost per true error prevented (call-suppression cost of any gating method)",
+    "Fraction of unstable calls falling within curated-hard/CMRG gene set, explicitly checked for corpus-composition artifacts (per Prototype 2's 24.2%/24.7% finding)",
+    "Median calibrated risk by clinical stratum (Prototype 1 pattern: easy_control 0.0017, curated_hard 0.5946, VNTR extreme 0.8087, segdup extreme 0.8986)"
+   ]
+  },
+  "experimental_designs": [
+   {
+    "name": "E1 \u2014 Base-level calibration of PosteriorPath",
+    "question": "Does the marginalized per-base posterior probability of correct placement match empirical correctness on reads of known true origin, in the non-trivial-prediction subset?",
+    "design": "Simulate reads from T2T-CHM13 across easy/hard/segdup/VNTR strata with known true origin coordinates; run PosteriorPath alignment; bin predicted P(base correct) and measure empirical accuracy per bin, restricted to bases outside the trivial-easy mass point.",
+    "sample_size": "At least 5-10 million simulated bases stratified across the 5 loci-strata (easy_control, hard_curated, segdup_extreme, known_collapsed, vntr_extreme) to get stable per-bin estimates given expected heavy skew toward the easy mass point.",
+    "primary_endpoint": "Restricted ECE and Brier score on non-trivial-prediction subset.",
+    "success": "Restricted ECE <= 0.053 and Brier <= 0.0114 (matching or beating Prototype 1 locus-level benchmarks), with generalization gap reported and <0.05 AUC drop from in-sample to held-out.",
+    "failure": "Restricted ECE > 0.10 or Brier > 0.02, or an undisclosed/large generalization gap (analogous to the 0.826->0.546 CMRG transfer collapse)."
+   },
+   {
+    "name": "E2 \u2014 SupportGate detection of mosaic/collapse status",
+    "question": "Does the assembly-graph support signal detect pseudohaplotype_collapse_mosaic and false-duplication regions better than raw per-base QV or coverage depth?",
+    "design": "Build trio-backed assemblies at ampliconic/segdup loci; derive Mendelian-inconsistency-based collapse labels; compare SupportGate's SUPPORT_SCORE segmentation against raw QV and raw coverage-depth baselines using precision/recall and restricted-ECE.",
+    "sample_size": "20-50 trios covering the named residual-hard families, sized to capture enough rare true-collapse positive events for a usable precision/recall curve.",
+    "primary_endpoint": "Precision/recall of support-state segmentation vs trio-derived labels; restricted-ECE of SUPPORT_SCORE.",
+    "success": "AUC improvement of >=0.05 over both raw QV and raw coverage-depth baselines, with restricted ECE demonstrated (not assumed) per stratum.",
+    "failure": "No AUC improvement over either baseline, or calibration only holds in-sample and collapses on held-out trios."
+   },
+   {
+    "name": "E3 \u2014 FamilyFlow copy-of-origin assignment accuracy",
+    "question": "Does global min-cost-flow assignment of contigs to paralog copies outperform greedy per-contig chaining on families with known true copy-of-origin?",
+    "design": "Apply FamilyFlow and a greedy-argmax-per-contig baseline to the named residual-hard families using curated chrY/T2T-CHM13/HG002 truth plus simulated multi-copy loci with ground-truth labels; measure per-contig assignment accuracy and CN-mismatch-flag precision/recall.",
+    "sample_size": "All available curated real families (likely single digits) plus >=100 simulated instances per family for statistical power.",
+    "primary_endpoint": "Per-contig assignment accuracy vs greedy baseline.",
+    "success": ">=10 percentage point improvement in assignment accuracy over greedy baseline on at least 3 named families, with CN-mismatch flagging showing usable precision (>=0.7) at recall >=0.5.",
+    "failure": "No improvement over greedy baseline, or CN-mismatch flags too noisy to be clinically actionable (precision <0.3 at any usable recall)."
+   },
+   {
+    "name": "E4 \u2014 EnsembleTriage gating validity",
+    "question": "Does Prototype-1's a-priori risk score correctly identify which loci need the expensive representation-reliability ensemble, and does the resulting ensemble score stay calibrated per stratum?",
+    "design": "Cross-reference Prototype-1 risk deciles against Prototype-2's measured instability fractions across all 96 loci; measure whether high-risk-decile loci concentrate the unstable calls, then reproduce held-out-setting AUC/ECE per (tool, caller, variant-class) stratum on the existing 508,429-consensus-variant corpus, explicitly testing whether MUMmer4 show-diff-like negative-control strata are correctly excluded.",
+    "sample_size": "Full existing 96-locus / 508,429-consensus-variant corpus (no new data needed for dev); scale-out validation on an independent 50-100 locus holdout panel recommended before deployment claims.",
+    "primary_endpoint": "Held-out-setting AUC/ECE per stratum, and precision/recall of the gating rule (top-risk-decile loci vs measured-unstable loci).",
+    "success": "Gating rule captures >=80% of the highest-instability loci within the top risk decile/quartile, and ensemble AUC/ECE matches measured benchmarks (paftools SNV AUC>=0.94, ECE<=0.02) while correctly excluding negative-control strata.",
+    "failure": "Gating rule misses a majority of high-instability loci, or ensemble metrics degrade materially outside the existing 96-locus corpus, or negative-control strata are not excluded automatically."
+   },
+   {
+    "name": "E5 \u2014 ChainConf end-to-end clinical calibration",
+    "question": "Does the fully propagated confidence tag (P_final) outperform or at least match its best single component on true clinical-variant-correctness across the full risk spectrum?",
+    "design": "Assemble/curate a clinically-annotated joint validation cohort spanning easy_control through vntr_extreme/segdup_extreme strata using orthogonal confirmation (PCR, optical mapping, Fiber-seq) plus CMRG-adjacent samples; propagate P_a (Prototype-1 risk), P_r (Prototype-2 ensemble reliability), and P_support (SupportGate) into P_final; compare reliability diagrams and restricted-ECE of P_final vs each component alone.",
+    "sample_size": "At least 100-200 confirmed clinical loci per stratum (5 strata), per the statistical-considerations sizing rationale below.",
+    "primary_endpoint": "Restricted-ECE and AUC of P_final vs true clinical-variant-correctness, benchmarked against each component alone.",
+    "success": "P_final restricted-ECE no worse than the best single component in its calibrated regime, and AUC not below 0.975 in Prototype-1's domain or below 0.957/ECE 0.008 in Prototype-2's calibrated domain.",
+    "failure": "P_final underperforms any single component in its own regime (e.g. worse than P_a's 0.975 AUC or P_r's 0.957/ECE 0.008), indicating the propagation/fusion step adds noise rather than value."
+   }
+  ],
+  "statistical_considerations": [
+   "Multiple testing: with 34 canonical failure modes, 5+ locus strata, and multiple (tool, caller, variant-class) combinations for calibration reporting, apply correction (e.g. Benjamini-Hochberg) across simultaneous stratum-level significance tests (e.g. the segdup/STR coverage regression coefficients) rather than treating each p-value in isolation.",
+   "Non-independence of loci: paralogous families (chrY ampliconic, PCDH11X/Y, RGPD/NBPF/GOLGA) violate the independent-observations assumption behind naive CIs; use cluster-robust or family-level bootstrap resampling (resampling whole families, not individual loci) when computing CIs for any cross-family aggregate statistic.",
+   "The existing n=96-locus corpus (Prototype 2) supports ORDERING claims (e.g. easy_control < hard_curated < segdup_extreme < known_collapsed < vntr_extreme, with non-overlapping Wilson CIs) but is underpowered for precise per-class effect-size estimates or multivariate coefficient stability beyond the reported OLS (n=96, R2 deltas) \u2014 treat those regression coefficients as directional, not final.",
+   "To size the next corpus properly: use the Prototype-2 observed effect sizes (e.g. delta-R2=0.113-0.145 for STR coverage) as the basis for a power calculation targeting a pre-specified minimum detectable effect per stratum, and increase n roughly proportionally to the number of strata x candidate covariates being tested simultaneously; a next-generation corpus should target several hundred loci per stratum (not 96 pooled across 5 strata) to get stratum-specific coefficient stability.",
+   "Cross-label transfer results (0.546-0.649) demonstrate that in-sample or single-label performance must never be reported without an explicit held-out or cross-label transfer figure alongside it \u2014 any new method's validation report must include both numbers with the gap explicitly stated.",
+   "Calibration metrics (ECE, Brier) are highly sensitive to binning/mass-point structure; always report both pooled and non-trivial-restricted versions, and specify the exact non-trivial-prediction threshold definition used, since it materially changes reported ECE (0.053 vs 0.194 in Prototype 1)."
+  ]
+ }
+}

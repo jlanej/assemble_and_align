@@ -1,0 +1,7 @@
+model,trained_on,tested_on,note,n,n_pos,auc
+logistic_full,cmrg_clinical,cmrg_clinical,in-sample (no CV),8781,248,0.8257722390869603
+logistic_full,cmrg_clinical,xref_hard,TRANSFER,19369,724,0.5461508943638704
+logistic_full,xref_hard,xref_hard,in-sample (no CV),19369,724,0.9913138622325539
+logistic_full,xref_hard,cmrg_clinical,TRANSFER,8781,248,0.6492304071857645
+mechanistic,neither (no free parameters),cmrg_clinical,parameter-free,8781,248,0.5453866487980251
+mechanistic,neither (no free parameters),xref_hard,parameter-free,19369,724,0.9746924952848292

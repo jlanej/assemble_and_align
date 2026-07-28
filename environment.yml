@@ -1,0 +1,28 @@
+name: asmalign
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  # aligners / genomics
+  - minimap2
+  - mummer4
+  - samtools
+  - bcftools
+  - htslib
+  - bedtools
+  - svim-asm
+  - k8
+  # python stack
+  - pysam
+  - pyfaidx
+  - pybedtools
+  - biopython
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - pyarrow
+  - matplotlib
+  - seaborn
+  - reportlab
+  - pillow
+  - requests

@@ -1,0 +1,146 @@
+pmid,doi,title,year,venue,key,ref_n
+41867861,10.64898/2026.02.28.708646,A comprehensive assessment of tandem repeat genotyping methods for Nanopore long-read genomes,2026,bioRxiv : the preprint server for biology,PMID:41867861,1
+42233292,10.1093/bioinformatics/btag349,Barbell reveals and resolves demultiplexing and trimming issues in Nanopore data,2026,"Bioinformatics (Oxford, England)",PMID:42233292,2
+41803952,10.1186/s13059-026-03978-3,Benchmarking Hi-C scaffolders using reference genomes and de novo assemblies,2026,Genome Biol,PMID:41803952,3
+41952156,10.1186/s13059-026-04048-4,Benchmarking of sequencing technologies defines optimal strategies for genetic variants detection in a human genome,2026,Genome biology,PMID:41952156,4
+41495659,10.1186/s12864-025-12492-y,Detecting foldback artifacts in long-reads,2026,BMC genomics,PMID:41495659,5
+42388792,10.64898/2026.05.04.722832,Determinants of haplotype phasing accuracy in long-read human genome sequencing,2026,bioRxiv : the preprint server for biology,PMID:42388792,6
+41639459,10.1038/s41586-026-10105-6,Efficient near-telomere-to-telomere assembly of nanopore simplex reads,2026,Nature,PMID:41639459,7
+41847002,10.64898/2026.02.27.708355,Evaluating genome assemblies with HMM-Flagger,2026,bioRxiv : the preprint server for biology,PMID:41847002,8
+42441722,10.1371/journal.pone.0333729,Genome misassembly detection using Stash: A data structure based on stochastic tile hashing,2026,PLoS One,PMID:42441722,9
+41806827,10.1016/j.xgen.2026.101186,Long-read genome sequencing improves detection and functional interpretation of structural and repeat variants in autism.,2026,Cell Genom,PMID:41806827,10
+42135508,10.1038/s41431-026-02125-7,Rare disease genomics in an era of human pangenomics and telomere-to-telomere genome references,2026,Eur J Hum Genet,PMID:42135508,11
+41942897,10.1186/s12864-026-12805-9,Systematic detection of Oxford Nanopore adapter and barcode contamination in GenBank,2026,BMC genomics,PMID:41942897,12
+42045451,10.1038/s41586-026-10563-y,Telomere-to-telomere assembly using HERRO-corrected Nanopore Simplex reads,2026,Nature,PMID:42045451,13
+42276860,10.1016/j.tig.2026.05.009,"The SMN locus in the T2T era: Structure, gene conversion, and clinical implications.",2026,Trends Genet,PMID:42276860,14
+41000953,10.1101/2025.09.21.677443,A complete diploid human genome benchmark for personalized genomics,2025,bioRxiv,PMID:41000953,15
+40140633,10.1038/s41596-025-01149-5,A detailed guide to assessing genome assembly based on long-read sequencing data using Inspector,2025,Nat Protoc,PMID:40140633,16
+40405275,10.1186/s13059-025-03606-6,A survey of sequence-to-graph mapping algorithms in the pangenome era.,2025,Genome Biol,PMID:40405275,17
+40127929,10.1101/gr.279943.124,An optimized toolkit for high-molecular-weight DNA extraction and ultra-long-read nanopore sequencing using glass beads and hexamminecobalt(III) chloride,2025,Genome research,PMID:40127929,18
+39901590,10.1002/prp2.70065,BCyrius: An Upgraded Version of Cyrius for Accurate CYP2D6 Genotyping From Short-Read Sequencing Data.,2025,Pharmacol Res Perspect,PMID:39901590,19
+41377520,10.1101/2025.11.28.691176,Benchmark for simple and complex genome inversions.,2025,bioRxiv,PMID:41377520,20
+40389811,10.1186/s12864-025-11649-z,Biases from Oxford Nanopore library preparation kits and their effects on microbiome and genome analysis,2025,BMC genomics,PMID:40389811,21
+40702183,10.1038/s41586-025-09140-6,Complex genetic variation in nearly complete human genomes,2025,Nature,PMID:40702183,22
+40269718,10.1186/s12864-025-11592-z,Decoding bacterial methylomes in four public health-relevant microbial species: nanopore sequencing enables reproducible analysis of DNA modifications,2025,BMC genomics,PMID:40269718,23
+40799530,10.1101/2025.08.04.668502,Defining and cataloging variants in pangenome graphs.,2025,bioRxiv,PMID:40799530,24
+41332538,10.1101/2025.04.14.648685,Efficient near telomere-to-telomere assembly of Nanopore Simplex reads,2025,bioRxiv : the preprint server for biology,PMID:41332538,25
+39845189,10.3389/fgene.2024.1505839,"Evaluation of controls, quality control assays, and protocol optimisations for PacBio HiFi sequencing on diverse and challenging samples",2025,Frontiers in genetics,PMID:39845189,26
+41282915,10.1101/2025.10.01.25336578,Gene-Pseudogene Inversions as a Hidden Source of Missing Heritability.,2025,medRxiv,PMID:41282915,27
+40672393,10.3389/fgene.2025.1610026,Get ready for short tandem repeats analysis using long reads-the challenges and the state of the art,2025,Frontiers in genetics,PMID:40672393,28
+39809270,10.1016/j.ajhg.2024.12.013,"HiFi long-read genomes for difficult-to-detect, clinically relevant variants.",2025,Am J Hum Genet,PMID:39809270,29
+40389286,10.1101/gr.280149.124,Highly accurate assembly polishing with DeepPolisher,2025,Genome Res,PMID:40389286,30
+39912668,10.1128/jcm.01569-24,Improving Nanopore sequencing-based core genome MLST for global infection control: a strategy for GC-rich pathogens like,2025,Journal of clinical microbiology,PMID:39912668,31
+40119448,10.1186/s13073-025-01448-2,Long-read sequencing identifies copy-specific markers of SMN gene conversion in spinal muscular atrophy.,2025,Genome Med,PMID:40119448,32
+39779690,10.1038/s41467-024-55710-z,Small variant benchmark from a complete assembly of X and Y chromosomes,2025,Nat Commun,PMID:39779690,33
+39779957,10.1038/s41588-024-02051-8,Structural polymorphism and diversity of human segmental duplications,2025,Nature genetics,PMID:39779957,34
+40957660,10.1101/gr.279320.124,T2T-CHM13 improves read mapping and detection of clinically relevant genetic variation in the Swedish population.,2025,Genome Res,PMID:40957660,35
+39900460,10.1101/gr.279970.124,The additional diagnostic yield of long-read sequencing in undiagnosed rare diseases.,2025,Genome Res,PMID:39900460,36
+40138663,10.1101/gr.279414.124,Unraveling undiagnosed rare disease cases by HiFi long-read genome sequencing.,2025,Genome Res,PMID:40138663,37
+40389285,10.1101/gr.280383.124,"Verkko2 integrates proximity-ligation data with long-read De Bruijn graphs for efficient telomere-to-telomere genome assembly, phasing, and scaffolding",2025,Genome research,PMID:40389285,38
+39472022,10.1101/gr.279510.124,A national long-read sequencing study on chromosomal rearrangements uncovers hidden complexities.,2024,Genome Res,PMID:39472022,39
+39388235,10.7554/eLife.98300,Benchmarking reveals superiority of deep learning variant callers on bacterial nanopore sequence data,2024,eLife,PMID:39388235,40
+38562723,10.1101/2024.03.14.24304179,Closing the gap: Solving complex medically relevant genes at scale.,2024,medRxiv,PMID:38562723,41
+39372794,10.1101/2024.09.24.614721,Complex genetic variation in nearly complete human genomes,2024,bioRxiv,PMID:39372794,42
+38428994,10.1101/gr.278232.123,Comprehensive assessment of 11 de novo HiFi assemblers on complex eukaryotic genomes and metagenomes,2024,Genome Res,PMID:38428994,43
+39696427,10.1186/s13059-024-03452-y,Evaluating data requirements for high-quality haplotype-resolved genomes for creating robust pangenome references,2024,Genome biology,PMID:39696427,44
+38713194,10.1099/mgen.0.001246,Evaluation of the accuracy of bacterial genome reconstruction with Oxford Nanopore R10.4.1 long-read-only sequencing,2024,Microbial genomics,PMID:38713194,45
+39505490,10.1101/gr.279334.124,Gapless assembly of complete human and plant chromosomes using only nanopore sequencing,2024,Genome research,PMID:39505490,46
+38529488,10.1101/2024.03.15.585294,Gapless assembly of complete human and plant chromosomes using only nanopore sequencing,2024,bioRxiv : the preprint server for biology,PMID:38529488,47
+39390579,10.1186/s13059-024-03409-1,Graphasing: phasing diploid genome assembly graphs with single-cell strand sequencing,2024,Genome Biol,PMID:39390579,48
+39345401,10.1101/2024.09.17.613505,Highly accurate assembly polishing with DeepPolisher,2024,bioRxiv,PMID:39345401,49
+39003259,10.1038/s41467-024-50079-5,Local read haplotagging enables accurate long-read small variant calling,2024,Nature communications,PMID:39003259,50
+39299904,10.1101/gr.279227.124,Long-read genome sequencing and variant reanalysis increase diagnostic yield in neurodevelopmental disorders.,2024,Genome Res,PMID:39299904,51
+38900223,10.1007/s10689-024-00411-1,Misclassification of a frequent variant from PMS2CL pseudogene as a PMS2 loss of function variant in Brazilian patients.,2024,Fam Cancer,PMID:38900223,52
+39358016,10.1101/gr.279012.124,Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications,2024,Genome research,PMID:39358016,53
+39261641,10.1038/s41592-024-02407-2,Personalized pangenome references.,2024,Nat Methods,PMID:39261641,54
+38627094,10.1101/gr.278268.123,Phased nanopore assembly with Shasta and modular graph phasing with GFAse,2024,Genome Res,PMID:38627094,55
+38730258,10.1038/s41592-024-02269-8,Scalable telomere-to-telomere assembly for diploid and polyploid genomes with double graph,2024,Nat Methods,PMID:38730258,56
+38807060,10.1186/s12864-024-10440-w,Sequencing accuracy and systematic errors of nanopore direct RNA sequencing,2024,BMC genomics,PMID:38807060,57
+38176712,10.1101/gr.278203.123,Small polymorphisms are a source of ancestral bias in structural variant breakpoint placement.,2024,Genome Res,PMID:38176712,58
+39406502,10.1101/gr.279311.124,Telomere-to-telomere assembly by preserving contained reads,2024,Genome Res,PMID:39406502,59
+38500526,10.7717/peerj.17101,The impact of FASTQ and alignment read order on structural variant calling from long-read sequencing data.,2024,PeerJ,PMID:38500526,60
+38503752,10.1038/s41467-024-46614-z,Tradeoffs in alignment and assembly-based methods for structural variant detection with long-read sequencing data.,2024,Nat Commun,PMID:38503752,61
+38972030,10.1007/s00438-024-02158-x,Unveiling novel genetic variants in 370 challenging medically relevant genes using the long read sequencing data of 41 samples from 19 global populations,2024,Mol Genet Genomics,PMID:38972030,62
+37165242,10.1038/s41586-023-05896-x,A draft human pangenome reference,2023,Nature,PMID:37165242,63
+37387146,10.1093/bioinformatics/btad268,A multilocus approach for accurate variant calling in low-copy repeats using whole-genome sequencing.,2023,Bioinformatics,PMID:37387146,64
+36862631,10.1371/journal.pcbi.1010905,Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing,2023,PLoS computational biology,PMID:36862631,65
+38037131,10.1186/s13059-023-03098-2,Comparing methods for constructing and representing human pangenome graphs.,2023,Genome Biol,PMID:38037131,66
+36748454,10.1099/mgen.0.000910,Comparison of R9.4.1/Kit10 and R10/Kit12 Oxford Nanopore flowcells and chemistries in bacterial genome reconstruction,2023,Microbial genomics,PMID:36748454,67
+37158973,10.1186/s13073-023-01183-6,Comprehensive de novo mutation discovery with HiFi long-read sequencing,2023,Genome medicine,PMID:37158973,68
+37895222,10.3390/genes14101875,Evaluation of Liftover Tools for the Conversion of Genome Reference Consortium Human Build 37 to Build 38 Using ClinVar Variants.,2023,Genes (Basel),PMID:37895222,69
+36810122,10.1186/s13059-023-02863-7,FixItFelix: improving genomic analysis by fixing reference errors.,2023,Genome Biol,PMID:36810122,70
+37245652,10.1016/j.jgg.2023.05.009,GAEP: a comprehensive genome assembly evaluating pipeline,2023,J Genet Genomics,PMID:37245652,71
+36321867,10.1093/bioinformatics/btac714,GAVISUNK: genome assembly validation via inter-SUNK distances in Oxford Nanopore reads,2023,Bioinformatics,PMID:36321867,72
+37164484,10.1101/gr.277334.122,Gaps and complex structurally variant loci in phased genome assemblies,2023,Genome research,PMID:37164484,73
+37217946,10.1186/s13059-023-02969-y,Graph construction method impacts variation representation and analyses in a bovine super-pangenome.,2023,Genome Biol,PMID:37217946,74
+37333171,10.1101/2023.06.06.543940,High Coverage Highly Accurate Long-Read Sequencing of a Mouse Neuronal Cell Line Using the PacBio Revio Sequencer,2023,bioRxiv : the preprint server for biology,PMID:37333171,75
+37848433,10.1038/s41467-023-42336-w,Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement,2023,Nat Commun,PMID:37848433,76
+38036856,10.1038/s41592-023-02069-6,Improved sequence mapping using a complete reference genome and lift-over.,2023,Nat Methods,PMID:38036856,77
+37165083,10.1038/s41587-023-01793-w,Pangenome graph construction from genome alignments with Minigraph-Cactus.,2023,Nat Biotechnol,PMID:37165083,78
+37165241,10.1038/s41586-023-05976-y,Recombination between heterologous human acrocentric chromosomes,2023,Nature,PMID:37165241,79
+36797493,10.1038/s41587-023-01662-6,Telomere-to-telomere assembly of diploid chromosomes with Verkko,2023,Nature biotechnology,PMID:36797493,80
+37612512,10.1038/s41586-023-06457-y,The complete sequence of a human Y chromosome,2023,Nature,PMID:37612512,81
+37059810,10.1038/s41576-023-00590-0,Variant calling and benchmarking in an era of complete human genome sequences,2023,Nat Rev Genet,PMID:37059810,82
+38190646,10.1101/gr.278070.123,Whole-genome long-read sequencing downsampling and its effect on variant-calling precision and recall,2023,Genome research,PMID:38190646,83
+36525368,10.1093/bioinformatics/btac808,YaHS: yet another Hi-C scaffolding tool,2023,Bioinformatics,PMID:36525368,84
+37758247,10.1093/bioinformatics/btad595,compleasm: a faster and more accurate reimplementation of BUSCO,2023,Bioinformatics,PMID:37758247,85
+35357935,10.1126/science.abl3533,A complete reference genome improves analysis of human genetic variation,2022,"Science (New York, N.Y.)",PMID:35357935,86
+34934012,10.1073/pnas.2113075119,"AnchorWave: Sensitive alignment of genomes with high sequence diversity, extensive structural polymorphism, and whole-genome duplication.",2022,Proc Natl Acad Sci U S A,PMID:34934012,87
+36452119,10.1016/j.xgen.2022.100128,Benchmarking challenging small variants with linked and long reads,2022,Cell Genom,PMID:36452119,88
+35361931,10.1038/s41592-022-01440-3,Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies,2022,Nat Methods,PMID:35361931,89
+35357911,10.1126/science.abl4178,Complete genomic and epigenetic maps of human centromeres,2022,"Science (New York, N.Y.)",PMID:35357911,90
+35794204,10.1038/s42003-022-03610-7,Comprehensive short and long read sequencing analysis for the Gaucher and Parkinson's disease-associated GBA gene.,2022,Commun Biol,PMID:35794204,91
+35132260,10.1038/s41587-021-01158-1,Curated variation benchmarks for challenging medically relevant autosomal genes,2022,Nature biotechnology,PMID:35132260,92
+,10.1038/s41587-021-01158-1,Curated variation benchmarks for challenging medically relevant autosomal genes,2022,Nat Biotechnol,DOI:10.1038/s41587-021-01158-1,93
+36379716,10.1101/gr.276871.122,Fast and accurate mapping of long reads to complete genome assemblies with VerityMap,2022,Genome Res,PMID:36379716,94
+35332338,10.1038/s41587-022-01261-x,Haplotype-resolved assembly of diploid genomes without parental data,2022,Nat Biotechnol,PMID:35332338,95
+35193521,10.1186/s12864-022-08375-1,"HiFiAdapterFilt, a memory efficient read processing pipeline, prevents occurrence of adapter sequence in PacBio HiFi reads and their negative impacts on genome assembly",2022,BMC genomics,PMID:35193521,96
+36465187,10.1016/j.xhgg.2022.100159,Inverted genomic regions between reference genome builds in humans impact imputation accuracy and decrease the power of association testing.,2022,HGG Adv,PMID:36465187,97
+35365778,10.1038/s41592-022-01457-8,Long-read mapping to repetitive reference sequences using Winnowmap2.,2022,Nat Methods,PMID:35365778,98
+35361932,10.1038/s41592-022-01445-y,"Merfin: improved variant filtering, assembly evaluation and polishing via k-mer validation",2022,Nat Methods,PMID:35361932,99
+35789207,10.1038/s41592-022-01539-7,Oxford Nanopore R10.4 long-read sequencing enables the generation of near-finished bacterial genomes from pure cultures and metagenomes without short-read or reference polishing,2022,Nature methods,PMID:35789207,100
+35357917,10.1126/science.abj6965,Segmental duplications and their variation in a complete human genome,2022,Science,PMID:35357917,101
+36261518,10.1038/s41586-022-05325-5,Semi-automated assembly of high-quality diploid human reference genomes,2022,Nature,PMID:36261518,102
+35524317,10.1186/s13059-022-02666-2,TT-Mars: structural variants assessment based on haplotype-resolved assemblies.,2022,Genome Biol,PMID:35524317,103
+35357919,10.1126/science.abj6987,The complete sequence of a human genome,2022,"Science (New York, N.Y.)",PMID:35357919,104
+36575487,10.1186/s13059-022-02840-6,Truvari: refined structural variant comparison preserves allelic diversity.,2022,Genome Biol,PMID:36575487,105
+34775997,10.1186/s13059-021-02527-4,Accurate long-read de novo assembly evaluation with Inspector,2021,Genome Biol,PMID:34775997,106
+33462347,10.1038/s41397-020-00205-5,Cyrius: accurate CYP2D6 genotyping using whole-genome sequencing data.,2021,Pharmacogenomics J,PMID:33462347,107
+34725481,10.1038/s41592-021-01299-w,Haplotype-aware variant calling with PEPPER-Margin-DeepVariant enables high accuracy in nanopore long-reads,2021,Nature methods,PMID:34725481,108
+33526886,10.1038/s41592-020-01056-5,Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm,2021,Nature methods,PMID:33526886,109
+33632895,10.1126/science.abf7117,Haplotype-resolved diverse human genomes and integrated analysis of structural variation,2021,Science,PMID:33632895,110
+34930391,10.1186/s13059-021-02558-x,Hidden biases in germline structural variant detection,2021,Genome biology,PMID:34930391,111
+34914532,10.1126/science.abg8871,Pangenomics enables genotyping of known structural variants in 5202 diverse genomes.,2021,Science,PMID:34914532,112
+33346817,10.1093/bioinformatics/btaa1034,SVIM-asm: structural variant detection from haploid and diploid genome assemblies,2021,Bioinformatics,PMID:33346817,113
+33911273,10.1038/s41586-021-03451-0,Towards complete and error-free genome assemblies of all vertebrate species,2021,Nature,PMID:33911273,114
+34153026,10.1371/journal.pcbi.1009078,lra: A long read aligner for sequences and contigs.,2021,PLoS Comput Biol,PMID:34153026,115
+32963235,10.1038/s41467-020-18564-9,A diploid assembly-based benchmark for variants in the major histocompatibility complex.,2020,Nat Commun,PMID:32963235,116
+33575605,10.1093/nargab/lqaa054,Benchmark study comparing liftover tools for genome conversion of epigenome sequencing data.,2020,NAR Genom Bioinform,PMID:33575605,117
+32972461,10.1186/s13059-020-02157-2,GraphAligner: rapid and versatile sequence-to-graph alignment.,2020,Genome Biol,PMID:32972461,118
+32801147,10.1101/gr.263566.120,"HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",2020,Genome research,PMID:32801147,119
+31971576,10.1093/bioinformatics/btaa025,Identifying and removing haplotypic duplication in primary genome assemblies,2020,Bioinformatics,PMID:31971576,120
+32928274,10.1186/s13059-020-02134-9,"Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",2020,Genome biology,PMID:32928274,121
+,10.1038/s41586-020-2871-y,Progressive Cactus is a multiple-genome aligner for the thousand-genome era,2020,Nature,DOI:10.1038/s41586-020-2871-y,122
+31916644,10.1002/humu.23978,Reclassification of a frequent African-origin variant from PMS2 to the pseudogene PMS2CL.,2020,Hum Mutat,PMID:31916644,123
+33035301,10.1093/nar/gkaa829,Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications,2020,Nucleic acids research,PMID:33035301,124
+32657355,10.1093/bioinformatics/btaa440,TandemTools: mapping long reads and assessing/improving assembly quality in extra-long tandem repeats,2020,Bioinformatics,PMID:32657355,125
+32663838,10.1038/s41586-020-2547-7,Telomere-to-telomere assembly of a complete human X chromosome,2020,Nature,PMID:32663838,126
+33066802,10.1186/s13059-020-02168-z,The design and construction of reference pangenome graphs with minigraph.,2020,Genome Biol,PMID:33066802,127
+31406327,10.1038/s41587-019-0217-9,Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome,2019,Nature biotechnology,PMID:31406327,128
+30936562,10.1038/s41587-019-0072-8,"Assembly of long, error-prone reads using repeat graphs",2019,Nat Biotechnol,PMID:30936562,129
+31711268,10.1111/ahg.12364,"Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads",2019,Ann Hum Genet,PMID:31711268,130
+31433799,10.1371/journal.pcbi.1007273,Integrating Hi-C links with assembly graphs for chromosome-scale assembly,2019,PLoS Comput Biol,PMID:31433799,131
+31842948,10.1186/s13059-019-1911-0,SyRI: finding genomic rearrangements and local sequence differences from whole-genome assemblies.,2019,Genome Biol,PMID:31842948,132
+31104630,10.1186/s13059-019-1707-2,Systematic analysis of dark and camouflaged genes reveals disease-relevant genes hiding in plain sight.,2019,Genome Biol,PMID:31104630,133
+30013044,10.1038/s41592-018-0054-7,A synthetic-diploid benchmark for accurate variant-calling evaluation.,2018,Nat Methods,PMID:30013044,134
+30559433,10.1038/s41592-018-0236-3,Long-read sequence and assembly of segmental duplications,2018,Nat Methods,PMID:30559433,135
+,10.1093/bioinformatics/bty191,Minimap2: pairwise alignment for nucleotide sequences,2018,Bioinformatics,DOI:10.1093/bioinformatics/bty191,136
+29431738,10.1038/nbt.4060,Nanopore sequencing and assembly of a human genome with ultra-long reads,2018,Nature biotechnology,PMID:29431738,137
+29875422,10.1038/s41436-018-0054-0,Stargazer: a software tool for calling star alleles from next-generation sequencing data using CYP2D6 as a model.,2018,Genet Med,PMID:29875422,138
+29949969,10.1093/bioinformatics/bty266,Versatile genome assembly evaluation with QUAST-LG,2018,Bioinformatics,PMID:29949969,139
+28336562,10.1126/science.aal3327,De novo assembly of thegenome using Hi-C yields chromosome-length scaffolds,2017,Science,PMID:28336562,140
+28396521,10.1101/gr.213611.116,Evaluation of GRCh38 and de novo haploid genome assemblies demonstrates the enduring quality of the reference assembly.,2017,Genome Res,PMID:28396521,141
+29154853,10.1016/j.jmoldx.2017.11.003,Standards and Guidelines for Validating Next-Generation Sequencing Bioinformatics Pipelines: A Joint Recommendation of the Association for Molecular Pathology and the College of American Pathologists,2017,J Mol Diagn,PMID:29154853,142
+,10.1093/bioinformatics/btt128,HAL: a hierarchical format for storing and analyzing multiple genome alignments,2013,Bioinformatics,DOI:10.1093/bioinformatics/btt128,143
+23902516,10.1186/1471-2105-14-S5-S18,Optimal assembly for high throughput shotgun sequencing,2013,BMC bioinformatics,PMID:23902516,144
+,10.1073/pnas.1932072100,"Evolution's cauldron: Duplication, deletion, and rearrangement in the mouse and human genomes",2003,PNAS,DOI:10.1073/pnas.1932072100,145

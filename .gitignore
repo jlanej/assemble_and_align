@@ -1,0 +1,29 @@
+# reference data — fetched by scripts/fetch_data.sh, not committed
+data/
+*.fa
+*.fa.gz
+*.fa.bgz
+*.fa.bgz.fai
+*.fa.bgz.gzi
+*.fai
+*.gzi
+
+# sweep intermediates (regenerable; ~GBs)
+prototype2_sensitivity/work/
+prototype1_resolvability/work/
+*.paf
+*.delta
+*.bam
+*.bam.bai
+*.sam
+
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# os
+.DS_Store
+Thumbs.db

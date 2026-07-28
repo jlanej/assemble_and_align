@@ -1,0 +1,1784 @@
+{
+ "track": "assembly_qc",
+ "generated_claims": 45,
+ "claims": [
+  {
+   "id": "assembly_qc-001",
+   "stage": "assembly_qc",
+   "claim": "Merqury derives a reference-free, alignment-free consensus quality value (QV) by treating assembly k-mers absent from the read set as base errors, and is fully available before any reference alignment.",
+   "quantitative": "Q30 = 99.9% base accuracy, Q40 = 99.99%; TrioCanu NA12878 haplotypes estimated at Q31 each; Merqury took 14.9 CPU h versus 338.3 CPU h for the mapping-based QV estimate of the same assembly",
+   "mechanism": "k-mers present in the assembly but absent from high-accuracy unassembled reads must be assembly consensus errors, so the ratio of erroneous to total assembly k-mers gives a Phred-scaled per-base error probability without needing a reference.",
+   "failure_mode": "base-level consensus error (undetected)",
+   "detection_signal": "assembly-only k-mers (error k-mers) relative to the read k-mer database",
+   "tool_coverage": "Merqury/meryl; yak qv; Mash-Screen containment variant",
+   "calibrated": "partial",
+   "residual_gap": "QV is a genome-wide (or per-contig) expected error rate, not a per-base posterior; it gives no positional error probability and no confidence interval.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome Biol"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-002",
+   "stage": "assembly_qc",
+   "claim": "Mapping-based QV estimates systematically overestimate assembly accuracy relative to k-mer QV because they inherit short-read mapping bias in repetitive, under-collapsed and low-accuracy regions.",
+   "quantitative": "On the same NA12878 assembly, the variant-calling (mapping-based) approach reported 2.1 Mb of erroneous bases (QV 34.1) versus k-mer estimates of Q31 per haplotype; SNP-based haplotype precision was 86.1% versus 98.8-99.1% by hap-mer",
+   "mechanism": "Reads that cannot be uniquely placed are either discarded or mismapped, so error-bearing regions are silently excluded from the denominator of the accuracy estimate.",
+   "failure_mode": "accuracy over-estimation in repeats (metric blind spot)",
+   "detection_signal": "discordance between k-mer QV and alignment-derived QV on the same assembly",
+   "tool_coverage": "Merqury vs. DeepVariant/GATK-based QV",
+   "calibrated": "no",
+   "residual_gap": "No tool reports the region-specific magnitude of the metric's own blind spot; the discrepancy is only observable retrospectively.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome Biol"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-003",
+   "stage": "assembly_qc",
+   "claim": "The direction of the k-mer/alignment QV bias reverses at high accuracy: within GIAB high-confidence regions k-mer QV underestimates the true assembly error rate by roughly an order of magnitude because non-unique k-mers cannot flag errors.",
+   "quantitative": "Unpolished HG005 assembly: Illumina k=31 QV 66.97 implies 0.811 errors/Mb, whereas GIAB variant-based assessment of the same assembly implies 8.14 errors/Mb (QV ~50.9), a ~10x difference; hybrid Illumina+HiFi k-mer sets inflated accuracy further (0.201 errors/Mb). In 35% of manually examined cases the QV flagged neither the pre- nor post-polishing sequence as erroneous",
+   "mechanism": "An error inside a k-mer that is non-unique in the genome still matches a k-mer present in the reads, so the error is invisible to k-mer-set difference; short k and hybrid databases increase this masking.",
+   "failure_mode": "k-mer blind spot in non-unique sequence",
+   "detection_signal": "gap between k-mer QV and per-base alignment-based error counts, stratified by k-mer uniqueness",
+   "tool_coverage": "Merqury/yak (affected); DeepPolisher/DeepVariant alignment-based counting (diagnostic)",
+   "calibrated": "no",
+   "residual_gap": "There is no published map of per-locus k-mer detectability, so a user cannot tell a priori which bases their QV can and cannot audit.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-004",
+   "stage": "assembly_qc",
+   "claim": "Single-platform k-mer databases bias QV downward through platform-specific dropout, and the T2T project had to build a hybrid multi-platform k-mer database to obtain a stable estimate.",
+   "quantitative": "CHM13v0.9: 15,723 erroneous k-mers from Illumina (Q66.09) versus 6,881 from HiFi (Q69.68) versus 6,073 from the hybrid database (Q70.22); final CHM13v1.1 reached Q73.94 after 1,457 corrections replacing 12,234,603 bp with 10,152,653 bp",
+   "mechanism": "Each chemistry has sequence-context dropout (HiFi in GA-rich and homopolymer contexts, ONT elsewhere), so k-mers truly present in the genome are missing from one read set and are miscounted as assembly errors.",
+   "failure_mode": "platform-specific k-mer dropout inflating apparent error",
+   "detection_signal": "k-mers absent from one technology but present in another, stratified by sequence composition",
+   "tool_coverage": "Merqury with hybrid meryl databases; T2T-Polish pipeline",
+   "calibrated": "no",
+   "residual_gap": "Hybrid databases fix the bias only where a second orthogonal platform exists; the correction is manual and per-project, not a calibrated model.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-005",
+   "stage": "phasing",
+   "claim": "Trio hap-mer k-mers give reference-free per-block phasing metrics (switch error and Hamming error) that are computable before any reference alignment, but require parental data.",
+   "quantitative": "HPRC release 1 (47 assemblies, yak): mean QV 53.57 (1 error per 227,509 bases), mean switch error rate 0.67%, mean Hamming error rate 0.79%; Merqury per-block switch error is the fraction of within-block markers assigned to the wrong haplotype (3.4% reduced to 0.47% in the illustrated case)",
+   "mechanism": "Parent-specific k-mers label each assembly position with its haplotype of origin; alternations along a contig are switch errors and global mis-assignment is Hamming error.",
+   "failure_mode": "haplotype switch error / phase block breakage",
+   "detection_signal": "alternation of parental hap-mer labels along a contig",
+   "tool_coverage": "Merqury (hap-mers), yak trioeval, pstools (Hi-C based)",
+   "calibrated": "no",
+   "residual_gap": "Metrics are genome-wide rates; there is no per-locus probability that a given heterozygous site is correctly phased, and trio-free samples have no equivalent.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome Biol"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-006",
+   "stage": "assembly_qc",
+   "claim": "Immunoglobulin loci must be excluded from k-mer switch-error analysis because somatic V(D)J rearrangement in the sequenced cells mimics large haplotype switch blocks.",
+   "quantitative": "All immunoglobulin loci were excluded from parental haplotype-switch analysis in the T2T-HG002 v1.1 benchmark after large blocks of apparent switches were flagged there",
+   "mechanism": "Somatic recombination removes parental k-mers from the sample's own reads, so the marker evidence for the true haplotype is genuinely absent rather than mis-assembled.",
+   "failure_mode": "false switch-error calls at somatically rearranged loci",
+   "detection_signal": "dense switch-error clusters confined to known somatic recombination loci",
+   "tool_coverage": "Merqury (requires manual masking); no automatic locus-aware masking published",
+   "calibrated": "na",
+   "residual_gap": "Locus-specific exclusion lists are hand-curated per project; there is no generic annotation of loci where k-mer phasing evidence is expected to be absent.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-007",
+   "stage": "polishing",
+   "claim": "Merfin converts polishing decisions into a k-mer-multiplicity-aware test (k*) and raises QV beyond what any hard variant-quality threshold achieves, while reducing polishing-induced coding errors.",
+   "quantitative": "fArcCen1 Q32.5 (Merfin) vs Q31.9 (best QUAL>=18 hard filter); rGopEvg1 Q38.7 vs Q36.7; bTaeGut1 Q44.4 vs Q42.4; premature stop codons reduced 42.9%, 42% and 21.7% versus default polishing; HG002 haplotypes reached Q43.2/Q42.8",
+   "mechanism": "A candidate edit is accepted only if it moves assembly k-mer multiplicities closer to the read-derived expectation, which rejects edits that would create novel error k-mers or collapse a heterozygous allele.",
+   "failure_mode": "polishing-induced error / over-correction of repeats",
+   "detection_signal": "change in k-mer multiplicity agreement (k*) caused by a candidate edit",
+   "tool_coverage": "Merfin (used inside T2T-Polish and VGP pipelines)",
+   "calibrated": "no",
+   "residual_gap": "k* is a likelihood-ratio-like score without a calibrated false-discovery interpretation, and it cannot restore heterozygous variants inside long repeats.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01445-y",
+     "pmid": "35361932",
+     "title": "Merfin: improved variant filtering, assembly evaluation and polishing via k-mer validation",
+     "year": 2022,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-008",
+   "stage": "assembly_qc",
+   "claim": "Flagger detects mis-assembly reference-free by fitting a Gaussian mixture model to read-to-diploid-assembly coverage and labelling each block erroneous, falsely duplicated, reliable-haploid, collapsed, or unknown.",
+   "quantitative": "In HPRC release 1, Flagger flagged 0.88% (26.4 Mb) of each assembly as unreliable, with unreliable blocks short (mean N50 54.6 kb); >99% of each assembly and >90% of highly repetitive arrays were called structurally correct",
+   "mechanism": "Collapsed sequence attracts reads from multiple genomic copies and shows excess depth; falsely duplicated sequence splits its reads across copies and shows deficient depth; erroneous blocks attract almost no reads.",
+   "failure_mode": "collapsed duplication / false duplication / erroneous block",
+   "detection_signal": "read depth relative to the fitted haploid coverage mode",
+   "tool_coverage": "Flagger v0.1-v0.4 (HPRC), HMM-Flagger, NucFlag",
+   "calibrated": "partial",
+   "residual_gap": "The mixture posterior is a component-membership probability, not a calibrated probability that a base is mis-assembled; coverage-biased and truly duplicated blocks share the same component.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-009",
+   "stage": "assembly_qc",
+   "claim": "Flagger's falsely-duplicated and collapsed components are explicitly acknowledged to be contaminated by coverage bias rather than mis-assembly, and short contigs cannot be fitted at all.",
+   "quantitative": "Model components change with regional coverage; overlapping components after merging blocks closer than 1,000 bp are emitted as 'unknown'; unreliable blocks in HPRC release 1 were mainly 'unknown' blocks plus HiFi-specific coverage drops",
+   "mechanism": "Regional GC/sequence-composition coverage bias shifts the local coverage distribution away from the genome-wide mixture, so bias and copy-number error are not separable from depth alone.",
+   "failure_mode": "coverage-bias false positives in mis-assembly flags",
+   "detection_signal": "concordance of a flag across two orthogonal chemistries; overlap with known bias annotations",
+   "tool_coverage": "Flagger (region-specific parameter estimation in later versions), HMM-Flagger (per-annotation parameters)",
+   "calibrated": "no",
+   "residual_gap": "No tool outputs a per-block probability that a flag is bias rather than error; the distinction is made post-hoc by human inspection or cross-platform agreement.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-010",
+   "stage": "assembly_qc",
+   "claim": "HMM-Flagger replaces Flagger's independent 5 Mb windows with a hidden Markov model plus a Gaussian autoregressive process, improving resolution to ~16 kb windows and roughly a third in F1 on synthetic mis-assemblies.",
+   "quantitative": "Window sizes 16 kb (HiFi), 16 kb (ONT-R10), 8 kb (ONT-R9); on the 3.32%-mis-assembly falsified HG002 assembly, unfiltered recall was 82.8% (HiFi), 72.3% (ONT-R10), 69.3% (ONT-R9); F1 78.4% (HMM-Flagger) vs 58.9% (Flagger v0.4.0) vs 57.5% (NucFlag v0.3.6) on HiFi; ONT-R10 F1 60.4%; F1 fell only 78.4% to 75.1% when downsampling 40x to 20x",
+   "mechanism": "Coverage in adjacent windows is autocorrelated because the same reads span them; modelling that dependence and constraining transitions by MAPQ lets short anomalies be detected without the false positives that a per-window independent fit produces.",
+   "failure_mode": "short mis-assembly missed by coarse-window coverage models",
+   "detection_signal": "HMM state posterior over per-window mean coverage, with MAPQ-constrained transitions",
+   "tool_coverage": "HMM-Flagger (2026); Flagger v0.4.0; NucFlag v0.3.6",
+   "calibrated": "partial",
+   "residual_gap": "EM-estimated state posteriors are internally probabilistic but were never calibrated against observed error frequency, and the 'conservative' output set is produced by a heuristic self-homology filter.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-011",
+   "stage": "assembly_qc",
+   "claim": "Coverage-based unreliability rates quantify the release-over-release improvement of the HPRC assemblies and give the current empirical floor for what fraction of a production human assembly is unsupported.",
+   "quantitative": "HiFi-based mean unreliability fell from 0.94% (release 1, 47 assemblies, hifiasm v0.14.1) to 0.38% (release 2, 231 assemblies, hifiasm v0.19.7-v0.19.9), with false duplications improving most (0.62% to 0.22%); the ONT conservative set fell from 0.66% to 0.16%; across HG002 assemblies unreliability spanned 1.37% to 0.03%",
+   "mechanism": "Adding ONT ultra-long reads to HiFi resolves repeat copies that previously collapsed or falsely duplicated, so the coverage anomaly disappears.",
+   "failure_mode": "residual unsupported fraction of a released assembly",
+   "detection_signal": "genome-wide flagged-base fraction, stratified by repeat class",
+   "tool_coverage": "HMM-Flagger applied to HPRC release 1 and release 2",
+   "calibrated": "no",
+   "residual_gap": "Even the best current assemblies retain 0.03-0.4% unsupported sequence that is concentrated in exactly the paralog-rich regions of clinical interest.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-012",
+   "stage": "assembly_qc",
+   "claim": "Mis-assembly is strongly concentrated in segmental duplications and satellite arrays, and the SDs that fail are systematically longer and more identical than those that succeed \u2014 a directly usable a-priori resolvability predictor.",
+   "quantitative": "HPRC release 1: median length of SDs overlapping erroneous sequence was 3.0x longer (288 kb vs 96.3 kb) and 1.8 percentage points more identical (98.9% vs 97.1%) than correctly assembled SDs; correctly assembled fractions were 95.4% of alpha satellite, 91.5% of HSat2/3, 97.7% of SDs, 94.3% of VNTRs, 94.2% of STRs, 98.8% of all repeats; falsely duplicated regions overlapped pericentromeric/centromeric satellite or SDs in 94.62% of cases",
+   "mechanism": "Repeat copies longer than the read length and more identical than the read error rate cannot be distinguished by the assembler, so the assembly graph either collapses them or emits both alleles into one haplotype.",
+   "failure_mode": "repeat-driven collapse and false duplication",
+   "detection_signal": "SD length x identity product, satellite annotation overlap, read-length-to-repeat-length ratio",
+   "tool_coverage": "SEDEF/SD annotations projected onto assemblies; Flagger stratification; AlphaAnnotation for satellites",
+   "calibrated": "no",
+   "residual_gap": "Length and identity are known to predict failure but no published model converts them into a calibrated per-locus probability of correct assembly.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-013",
+   "stage": "assembly_qc",
+   "claim": "NucFreq-style excess-heterozygosity detection flags collapsed duplications from the frequency of the second-most-common base in reads aligned back to the assembly, using explicit depth and repeat-content thresholds.",
+   "quantitative": "Original collapse criteria: coverage greater than mean + 3 s.d., 15 kb or more of consecutive elevated coverage, and <80% RepeatMasker repeat content; in the CHM1 assembly 283 collapsed regions averaging 43 kb (12.2 Mb) mapped back to 52.3 Mb of reference, of which 93% (48.6 Mb) annotated as SDs",
+   "mechanism": "When two paralogues collapse into one contig, reads from both copies pile up and their paralogous sequence variants appear as a persistent second allele at intermediate frequency, unlike random sequencing error.",
+   "failure_mode": "collapsed segmental duplication / paralogue merge",
+   "detection_signal": "per-base second-most-common-base frequency plus depth excess",
+   "tool_coverage": "NucFreq, NucFlag v0.3.x, SDA; used in Q100 and HGSVC3 validation tracks",
+   "calibrated": "no",
+   "residual_gap": "Thresholds are hand-set multiples of the coverage s.d.; the output is a flag, not a probability, and NucFlag was not optimised for ONT data.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-018-0236-3",
+     "pmid": "30559433",
+     "title": "Long-read sequence and assembly of segmental duplications",
+     "year": 2018,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1111/ahg.12364",
+     "pmid": "31711268",
+     "title": "Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads",
+     "year": 2019,
+     "venue": "Ann Hum Genet"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-014",
+   "stage": "assembly_qc",
+   "claim": "CRAQ detects mis-assembly from clipped-read signatures at single-nucleotide resolution and separates regional from structural errors, but its recall collapses in repeats and low-coverage regions.",
+   "quantitative": "F1 > 97% on simulated errors (best of the reference-free tools tested; reference-based QUAST-LG > 98%); heterozygous variants recovered with >95% recall and precision; of 516 missed errors (494 CRE, 22 CSE), 83.0% of CREs and 77.3% of CSEs lay in repeat regions and most had low or zero read coverage",
+   "mechanism": "A mis-join forces reads spanning the junction to align only partially, producing soft-clip pileups; a regional error produces SNP clusters without long-read clipping, allowing the two classes to be distinguished.",
+   "failure_mode": "contig mis-join (structural) vs. local consensus error (regional)",
+   "detection_signal": "clipped-read start/end pileups plus coverage ratio; AQI/R-AQI/S-AQI summary indices",
+   "tool_coverage": "CRAQ (2023)",
+   "calibrated": "no",
+   "residual_gap": "AQI is an arbitrarily normalised error-count index (window = 0.0001 x assembly size) with no probabilistic meaning, and low-coverage repeats are exactly where it fails.",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-023-42336-w",
+     "pmid": "37848433",
+     "title": "Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement",
+     "year": 2023,
+     "venue": "Nat Commun"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-015",
+   "stage": "assembly_qc",
+   "claim": "Inspector separates small-scale (<50 bp) from structural (>=50 bp) assembly errors using read-to-contig alignment and a binomial test on error-supporting read fraction, and substantially outperforms k-mer and reference-based evaluators on simulated errors.",
+   "quantitative": "On simulated haploid and diploid assemblies with 2,000 structural and ~580,000 small-scale errors: Inspector recovered >95% of structural errors with >98% precision, >99% accuracy for small-scale errors on HiFi (recall ~86% on CLR), >96% small-scale precision; Merqury detected ~71% of errors at ~91.6% precision with >70% of its misses in repeats; QUAST-LG mistook SVs for mis-assemblies in 18% (haploid) and 36% (diploid) of calls",
+   "mechanism": "Genuine assembly errors are supported by nearly all reads at a locus whereas heterozygous or somatic variants are supported by a fraction, so the read-support ratio discriminates error from variation.",
+   "failure_mode": "structural expansion / collapse / haplotype switch / inversion; base substitution and small indel",
+   "detection_signal": "read-support fraction at candidate error positions; alignment breakpoint patterns",
+   "tool_coverage": "Inspector v1.x (2021), Nature Protocols guide (2025)",
+   "calibrated": "partial",
+   "residual_gap": "The binomial test yields a p-value per candidate but not a calibrated genome-wide FDR, and false negatives concentrate at loci with low error-supporting read fractions.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1038/s41596-025-01149-5",
+     "pmid": "40140633",
+     "title": "A detailed guide to assessing genome assembly based on long-read sequencing data using Inspector",
+     "year": 2025,
+     "venue": "Nat Protoc"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-016",
+   "stage": "assembly_qc",
+   "claim": "GAVISUNK validates assemblies orthogonally by requiring ONT reads to reproduce the inter-SUNK (singly unique nucleotide k-mer) distances implied by a HiFi assembly, and its false-discovery behaviour can be bounded against a chance expectation.",
+   "quantitative": "CHM13: 1.0% of the assembly unsupported (103 gaps, 31.7 Mb) versus 24.9 Mb (92 gaps) expected by chance from the empirical ONT read-length distribution; CHM1 0.7% (274 gaps, 23.9 Mb); 73 of 103 CHM13 validation gaps fell in the 1q/9q/16q heterochromatic qh regions; a permissive 2-pass mode validated the higher-order repeats of 21 of 23 centromeres; default tolerance +/-2% on inter-SUNK distance",
+   "mechanism": "SUNKs are k-mers unique in the assembly, so an ONT read spanning two SUNKs at the assembly-predicted separation independently confirms the intervening sequence length; failure to span defines a mis-join and an excess of spanning reads flags a collapse.",
+   "failure_mode": "mis-join and collapse in segmental duplications; haplotype switch",
+   "detection_signal": "presence/absence and spacing of assembly-unique k-mers in orthogonal long reads",
+   "tool_coverage": "GAVISUNK (2023); SUNK-based validation used in HGSVC3 and SD-diversity work",
+   "calibrated": "no",
+   "residual_gap": "Loci too identical to contain enough SUNKs are unvalidatable by construction, and the output is a binary validated/unvalidated BED rather than a per-base confidence.",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btac714",
+     "pmid": "36321867",
+     "title": "GAVISUNK: genome assembly validation via inter-SUNK distances in Oxford Nanopore reads",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    },
+    {
+     "doi": "10.1038/s41588-024-02051-8",
+     "pmid": "39779957",
+     "title": "Structural polymorphism and diversity of human segmental duplications",
+     "year": 2025,
+     "venue": "Nat Genet"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-017",
+   "stage": "assembly_qc",
+   "claim": "VerityMap and TandemMapper/TandemQUAST address the fact that general-purpose long-read aligners degrade precisely in the presence of assembly errors, which makes them unsuitable as the substrate for error detection in extra-long tandem repeats.",
+   "quantitative": "On a simulated ETR dataset TandemMapper mapped 97.9-98.3% of reads correctly with 0.01% incorrect, and no alignments were extended through the deletion breakpoint, whereas minimap2 mapped 4 extra reads of which 3 came from the deletion region and 1 was mis-mapped; VerityMap uses solid k-mers with k up to ~300 for HiFi rather than minimap2's k=15-19",
+   "mechanism": "Short seeds cannot be placed uniquely inside megabase satellite arrays, so an aligner silently accommodates an assembly error by extending an alignment across it instead of exposing a discordance.",
+   "failure_mode": "error-masking read alignment inside satellite/ETR arrays",
+   "detection_signal": "discordant read positions from long, rare, assembly-unique k-mer seeds",
+   "tool_coverage": "VerityMap (2022), TandemMapper/TandemQUAST (2020), Winnowmap2",
+   "calibrated": "no",
+   "residual_gap": "These tools are error-exposing but not diploid-aware and emit discordance plots, not per-base probabilities; whole-genome diploid-aware reference-free benchmarking was stated to be unavailable.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.276871.122",
+     "pmid": "36379716",
+     "title": "Fast and accurate mapping of long reads to complete genome assemblies with VerityMap",
+     "year": 2022,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btaa440",
+     "pmid": "32657355",
+     "title": "TandemTools: mapping long reads and assessing/improving assembly quality in extra-long tandem repeats",
+     "year": 2020,
+     "venue": "Bioinformatics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-018",
+   "stage": "alignment",
+   "claim": "Read-to-diploid-assembly alignment is itself a major error source: reads from homozygous stretches are routinely assigned to the wrong haplotype, and secphase re-assigns them using single-nucleotide marker consistency before any coverage-based QC is run.",
+   "quantitative": "Secphase scores each candidate alignment by the negated sum of base qualities at single-nucleotide markers; PHARAOH extracts homozygous blocks longer than 20 kb (the mean HiFi read length) and uses ONT ultra-long reads to phase HiFi reads there, filtering alignments with divergence de > 0.02",
+   "mechanism": "Where the two haplotypes are identical over a distance longer than the read length, the aligner has no evidence to choose between them and reports an arbitrary primary alignment, which corrupts downstream per-haplotype coverage and polishing signals.",
+   "failure_mode": "read-to-haplotype mis-assignment in homozygous tracts",
+   "detection_signal": "marker-based alignment consistency score; secondary-alignment inventory",
+   "tool_coverage": "Secphase v0.1+ (marker, variant and dual modes), PHARAOH, filter_alt_reads (HPRC pipeline)",
+   "calibrated": "no",
+   "residual_gap": "The consistency score is an uncalibrated sum of base qualities; homozygous tracts longer than the ONT read length remain unphaseable, and every coverage-based QC tool inherits whatever mis-assignment survives.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-019",
+   "stage": "assembly_qc",
+   "claim": "asmgene (minimap2/paftools) detects gene-level duplication anomalies and caught multi-megabase false duplications in HPRC assemblies, but by design cannot distinguish a true duplication from an assembly error.",
+   "quantitative": "HPRC release 1: three outlier samples were detected \u2014 HG01358 (~55 Mb false duplication), HG01123 (~14 Mb) and HG002 (~70 Mb); HG002 required reassembly with Trio-Hifiasm v0.14.1; one HG002 contig contained a ~22 Mb paternal block causing two switch errors at its edges",
+   "mechanism": "Spliced alignment of a cDNA set to the assembly and to a reference counts loci per gene; an excess of multi-copy loci relative to the reference flags either real copy-number gain or falsely duplicated assembly sequence.",
+   "failure_mode": "false duplication detected as apparent gene duplication",
+   "detection_signal": "count of multi-copy gene alignments relative to reference (asmgene)",
+   "tool_coverage": "paftools.js asmgene; used with Ensembl cDNA sets; complemented by BUSCO/compleasm duplicate counts",
+   "calibrated": "no",
+   "residual_gap": "Explicitly not discriminative between biology and error; disambiguation in HPRC required manual graph inspection and contig breaking.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-020",
+   "stage": "assembly_qc",
+   "claim": "Gene-completeness metrics are biased low by their own gene-prediction step: BUSCO underestimates completeness of a complete genome, and compleasm corrects the alignment step while remaining a coarse per-genome summary.",
+   "quantitative": "BUSCO reports 95.7% completeness for T2T-CHM13 whereas applying BUSCO to the annotated protein-coding genes of the same assembly gives 99.5%; BUSCO takes about 7 h for a human assembly, comparable to assembling it; compleasm replaces MetaEuk with a single miniprot round",
+   "mechanism": "Completeness is measured through a protein-to-genome aligner, so aligner sensitivity \u2014 not assembly content \u2014 sets the ceiling, and multiple prediction rounds trade sensitivity against duplicate over-calling.",
+   "failure_mode": "spurious 'missing gene' calls / completeness under-estimation",
+   "detection_signal": "counts of complete-single, complete-duplicated, fragmented and missing orthologues",
+   "tool_coverage": "BUSCO, compleasm (2023); yak k-mer completeness as an orthogonal check",
+   "calibrated": "no",
+   "residual_gap": "A single genome-wide percentage with no locus-level interpretation; duplicated-orthologue counts conflate real CNV with false duplication.",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btad595",
+     "pmid": "37758247",
+     "title": "compleasm: a faster and more accurate reimplementation of BUSCO",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-021",
+   "stage": "polishing",
+   "claim": "DeepVariant-style self-consistency calling on reads realigned to the assembly is currently the most sensitive per-base assembly-error detector, halving assembly errors where k-mer methods see almost nothing.",
+   "quantitative": "DeepPolisher with PHARAOH alignments reduced HG002 variant-calling (assembly) errors from 20,274 to 11,750, a 42% reduction (8.14 to 4.72 errors/Mb); DeepVariant polishing gave 13,724 (5.51 errors/Mb); across eight HPRC samples DeepPolisher improved QV by a mean 3.95 (60% error reduction) versus 2.26 (41%) for DeepVariant; within centromeres it removed 85 of 21,073 SNVs and 443 of 8,516 indel discrepancies against the Q100 genome; unpolished assemblies carried a mean of 106 frameshifted and 46 stop-codon-disrupted genes per haplotype",
+   "mechanism": "A homozygous non-reference call from the sample's own reads aligned to its own assembly can only mean the assembly consensus is wrong, so a well-calibrated small-variant caller doubles as an error detector.",
+   "failure_mode": "residual consensus indel error, especially in tandem repeats and homopolymers",
+   "detection_signal": "homozygous ALT calls from self-alignment; genotype quality",
+   "tool_coverage": "DeepPolisher, DeepVariant (hybrid HiFi+Illumina mode), PEPPER-DeepVariant, DeepTrio, NextPolish2, Dorado Polish",
+   "calibrated": "yes",
+   "residual_gap": "Per-edit calibration exists for the variant caller but the resulting per-base assembly-support estimate has never been validated as a probability, and polishers can introduce new error k-mers (NextPolish2 raised switch/Hamming error by 0.03%/0.06%).",
+   "sources": [
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1101/2024.09.17.613505",
+     "pmid": "39345401",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2024,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-022",
+   "stage": "polishing",
+   "claim": "The T2T project's polishing pipeline is the clearest existing use of a calibrated probability in assembly QC: DeepVariant genotype-quality thresholds were chosen from its published calibration curve rather than from an arbitrary cutoff.",
+   "quantitative": "Filters used were GQ < 30 for hybrid HiFi+Illumina calls and GQ < 25 for ONT SNP calls, plus VAF < 0.5 to exclude heterozygous sites; 218 residual low-coverage HiFi loci remained, 81.2% associated with GA-rich (78.0%) sequence; 11.3 Mb of the genome comprised 'marker deserts' lacking marker k-mers; 225 loci remained recalcitrant to validation and 394 heterozygous loci (317 merged) were documented",
+   "mechanism": "Because DeepVariant's GQ is calibrated against empirical error rates, a GQ cutoff has a defensible false-positive interpretation, unlike coverage or k-mer heuristics.",
+   "failure_mode": "over-correction during polishing; unvalidatable loci",
+   "detection_signal": "calibrated genotype quality; marker-k-mer density; residual low-coverage loci",
+   "tool_coverage": "DeepVariant/PEPPER-DeepVariant + Merfin inside T2T-Polish; Winnowmap2 marker-assisted alignment",
+   "calibrated": "yes",
+   "residual_gap": "Calibration is imported from the variant caller, not established for the assembly-support question; marker deserts and GA-rich dropout regions still admit no calibrated statement at all.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-023",
+   "stage": "assembly_qc",
+   "claim": "Alignment-free hashing approaches (Stash/StashCut) trade sensitivity against contiguity in mis-assembly correction and do not yet match alignment-based tools on the accuracy/contiguity frontier.",
+   "quantitative": "On a Flye assembly of NA24385, StashCut reduced extensive mis-assemblies by 13% (rate ratio 0.872, 95% CI 0.847-0.898) at NGA50 14.2 Mb, versus Inspector (<0.3% change to both mis-assemblies and NGA50, NGA50 14.6 Mb) and Tigmint-long (2% reduction with 22% NGA50 loss, NGA50 16.5 Mb); on Shasta, 7,071 to 6,683 extensive mis-assemblies (5.5% reduction, RR 0.945, 95% CI 0.914-0.977) with NGA50 25.5 to 24.0 Mb",
+   "mechanism": "Comparing hashed k-mer frames between windows tests whether two assembly windows share read support; a drop below a chance-based prediction interval marks a candidate mis-join without alignment.",
+   "failure_mode": "contig mis-join (alignment-free detection)",
+   "detection_signal": "match counts between hashed k-mer frames of window pairs, versus a null prediction interval",
+   "tool_coverage": "Stash/StashCut (2026), Tigmint-long, Inspector, GAEP",
+   "calibrated": "partial",
+   "residual_gap": "Thresholds are set from 90%/99% prediction intervals on a null distribution \u2014 closer to calibrated than most tools \u2014 but the reported gain comes with measurable contiguity loss and five hand-tuned parameters.",
+   "sources": [
+    {
+     "doi": "10.1371/journal.pone.0333729",
+     "pmid": "42441722",
+     "title": "Genome misassembly detection using Stash: A data structure based on stochastic tile hashing",
+     "year": 2026,
+     "venue": "PLoS One"
+    },
+    {
+     "doi": "10.1016/j.jgg.2023.05.009",
+     "pmid": "37245652",
+     "title": "GAEP: a comprehensive genome assembly evaluating pipeline",
+     "year": 2023,
+     "venue": "J Genet Genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-024",
+   "stage": "assembly_qc",
+   "claim": "The VGP defines an explicit accept/reject notation and minimum thresholds for assembly quality, anchoring the base-accuracy threshold on an empirical biological inflection point rather than convention.",
+   "quantitative": "Notation x.y.P z.Q v.C n = log10(contig NG50).log10(scaffold NG50).P log10(phase-block NG50).Q(base QV).C(% assigned to chromosomes); the minimum VGP standard is 6.7.P5.Q40.C90, i.e. 1 Mb contig NG50, 10 Mb scaffold NG50, 90% assigned to chromosomes structurally validated by at least two independent lines of evidence, and Q40 average base quality; Q40 is described as the inflection point at which genes go from usually containing an error to usually not, and at these metrics fewer than 3% of genes had frame-shift base errors; 14 metrics in 6 categories were proposed",
+   "mechanism": "Contiguity, phase continuity, base accuracy and chromosome assignment are independent failure axes, so a single scalar cannot express fitness for purpose; the notation forces all of them to be reported.",
+   "failure_mode": "under-specified assembly quality claims",
+   "detection_signal": "contig/scaffold/phase-block NG50, k-mer QV, % assigned to chromosomes",
+   "tool_coverage": "VGP pipeline v1.0-1.6 with Purge_Haplotigs/purge_dups, Merqury, BUSCO, gEVAL-style curation",
+   "calibrated": "na",
+   "residual_gap": "Thresholds are explicitly described as empirical compromises between achievable and aspirational; none is a probability, and per-locus reliability is not part of the standard.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-021-03451-0",
+     "pmid": "33911273",
+     "title": "Towards complete and error-free genome assemblies of all vertebrate species",
+     "year": 2021,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-025",
+   "stage": "assembly_qc",
+   "claim": "VGP curation established false duplication as one of the most common assembly errors, with two mechanistically distinct classes, and quantified how much of a curated assembly is reliable.",
+   "quantitative": "Across curated VGP assemblies, 98.3% of assembled bases on average had reliable block NG50s of 2.3-40.2 Mb; collapsed repeat bases with CLR coverage more than 3 s.d. above the mean ranged 0.7-31.4 Mb per Gb; completeness ranged 87.2-98.1% with less than 4.9% falsely duplicated regions; a trio assembly of the same individual had 7-8x fewer false duplications than the non-trio assembly, k-mer precision/recall 99.99%/97.08%, and exceeded Q43 per haplotype; 16 of 17 curated assemblies met the continuity targets",
+   "mechanism": "Heterotype false duplications arise where haplotype divergence is high enough that both haplotype contigs enter the primary assembly; homotype duplications arise near contig boundaries and in under-collapsed sequence caused by sequencing error.",
+   "failure_mode": "heterotype and homotype false duplication",
+   "detection_signal": "read coverage, self-alignment, transcript alignment, optical map and Hi-C alignment, k-mer profiles",
+   "tool_coverage": "purge_dups/Purge_Haplotigs, Merqury spectra-cn, manual curation",
+   "calibrated": "no",
+   "residual_gap": "Detection during VGP curation was human-driven and multi-evidence; no automated tool assigns a probability that a given duplicate copy is real.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-021-03451-0",
+     "pmid": "33911273",
+     "title": "Towards complete and error-free genome assemblies of all vertebrate species",
+     "year": 2021,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-026",
+   "stage": "assembly_qc",
+   "claim": "Contiguity is predictable a priori from repeat content, which is the clearest published evidence that per-locus resolvability can be modelled before assembly.",
+   "quantitative": "Across VGP assemblies contig NG50 decreased exponentially with increasing repeat content, with the thorny skate (highest repeat content) the worst outlier; fixing a FALCON function that broke contigs between homozygous and heterozygous stretches nearly tripled contig NG50 to 12.77 Mb; long-read contig NG50 was ~4.6-7.66 Mb versus 0.025-0.169 Mb for short reads",
+   "mechanism": "Repeat copies longer than the read length terminate unitigs, so the density and length distribution of repeats sets an upper bound on achievable contiguity independent of the assembler.",
+   "failure_mode": "repeat-content-limited contiguity",
+   "detection_signal": "repeat content and repeat length distribution relative to read N50",
+   "tool_coverage": "no dedicated predictor tool; RepeatMasker/SD annotations used descriptively",
+   "calibrated": "no",
+   "residual_gap": "The relationship is reported as an empirical trend, not a fitted per-locus model, and heterozygosity interacts with it (pre-purge assembly size correlated positively with heterozygosity).",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-021-03451-0",
+     "pmid": "33911273",
+     "title": "Towards complete and error-free genome assemblies of all vertebrate species",
+     "year": 2021,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-027",
+   "stage": "assembly_qc",
+   "claim": "HPRC release 1 applied a defined multi-tool QC pipeline with explicit tool versions and a pass/fail gate at the cell-line stage, but its accept/reject decisions on the assemblies themselves were manual.",
+   "quantitative": "Pipeline: QUAST-LG (contig NG50 assuming 3.1 Gb genome), yak k=31 QV and switch/Hamming error, meryl/Merqury with parental hap-mers, pstools Hi-C switch error, asmgene on Ensembl v99 cDNA, Flagger v0.1 with Secphase v0.1 alignment cleaning; mean HiFi depth 39.7x, HiFi read N50 19.6 kb, ~60x ONT from 3 PromethION flow cells with N50 ~44 kb; mean contig NG50 40 Mb (GRCh38 56 Mb); cell lines failed if two or more cells harboured the same chromosomal abnormality",
+   "mechanism": "Each tool covers one failure axis (contiguity, base accuracy, phasing, gene duplication, regional reliability), so the consortium ran all of them and reconciled outliers by hand.",
+   "failure_mode": "unreconciled multi-tool QC output",
+   "detection_signal": "the union of QUAST-LG, yak, Merqury, pstools, asmgene and Flagger outputs",
+   "tool_coverage": "HPRC release 1 automated QC pipeline (Dockstore/WDL)",
+   "calibrated": "no",
+   "residual_gap": "No documented numeric accept/reject threshold on assembly metrics; the three false-duplication outliers were caught by asmgene and fixed manually, so an assembly failing no explicit rule could still ship.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-028",
+   "stage": "assembly_qc",
+   "claim": "HGSVC3 formalised a consensus-of-tools acceptance rule \u2014 a base is reliable only if at least two orthogonal QC tools agree \u2014 which is the closest current practice to a per-base support model.",
+   "quantitative": "Flagger v0.3.3, Merqury v1.0, NucFreq (commit bd080aa) and Inspector v1.2 were run on all 130 haplotype assemblies from 65 genomes (median continuity 130 Mb, 92% of prior gaps closed, 39% of chromosomes T2T); requiring at least two tools to call a region reliable yielded a median 99.6% of phased sequence assembled correctly; QV was computed with both Merqury and DeepVariant v1.6; centromeric and Yq12 regions still required manual curation and hifiasm ultra-long re-assembly",
+   "mechanism": "The four tools use different raw signals (coverage, k-mer multiplicity, second-allele frequency, read-support fraction) with partly independent failure modes, so agreement between two of them is stronger evidence than any single flag.",
+   "failure_mode": "single-tool false positives and false negatives in per-base reliability",
+   "detection_signal": "concordance count across coverage, k-mer, second-allele and read-support signals",
+   "tool_coverage": "Flagger + Merqury + NucFreq + Inspector consensus (HGSVC3); FCS contamination screening",
+   "calibrated": "no",
+   "residual_gap": "'At least two tools' is a voting heuristic with no likelihood model, no weighting for tool correlation, and no output probability; centromeres and Yq12 fall outside it entirely.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes",
+     "year": 2025,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-029",
+   "stage": "assembly_qc",
+   "claim": "The Q100 T2T-HG002 v1.1 benchmark documents exactly which failure classes are checked and how much of the genome each one flags, making it the most complete published inventory of residual assembly uncertainty.",
+   "quantitative": "99.35% of the 6.0 Gb diploid assembly is free of detectable errors; 3,172 low-confidence regions span 38.8 Mb (0.65%), of which rDNA accounts for nine gaps spanning 31.1 Mb plus 2.4 Mb of flanking rDNA; the remaining 5.3 Mb (0.09%) comprises 293 regions (183.1 kb) with assembly k-mers absent from HiFi Revio SPRQ and Element UltraQ reads, 794 possible haplotype switches (31.6 kb) from parental Illumina 31-mers, 237 regions (4.9 Mb) with excess secondary alleles in both PacBio and ONT alignments (NucFreq), 1,893 regions (486.6 kb) from DeepTrio on Element reads, 410 (82.9 kb) from DeepPolisher/DeepVariant, 19 (3.8 kb) from Sniffles, 20 (4.5 kb) from GitHub issue submissions and 3 (44.7 kb) from T2T-Polish",
+   "mechanism": "Each detector contributes a disjoint slice of the uncertainty budget; the union is treated as excluded rather than corrected, deliberately erring toward caution.",
+   "failure_mode": "residual undetectable assembly error in a finished genome",
+   "detection_signal": "the union of k-mer absence, parental-marker switch, NucFreq secondary-allele excess, DeepTrio/DeepVariant self-consistency, and SV-caller flags",
+   "tool_coverage": "Merqury, NucFreq, DeepTrio, DeepPolisher/DeepVariant, Sniffles, T2T-Polish, Strand-seq (structural confirmation)",
+   "calibrated": "no",
+   "residual_gap": "Regions are binary include/exclude with no per-base probability; the largest single contributor (NucFreq, 4.9 Mb) is the least calibrated signal in the set.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-030",
+   "stage": "assembly_qc",
+   "claim": "Q100 polishing improved QV by nearly six Phred points, but several correction categories produced no measurable QV gain, directly demonstrating that k-mer QV saturates before the assembly is actually error-free.",
+   "quantitative": "QV rose from Q63.1 (v0.7) to Q68.9 (v1.1) using 31-mers (Q76.2 with 21-mers), i.e. roughly one error per 2 million bases to one per 8 million; corrections that restored heterozygous variants or fell within long homopolymers, tandem repeats and repetitive sequence yielded little to no QV improvement; manual curation of 20 random variants outside SDs found only two errors and one possible mosaic variant, all in homopolymers and dinucleotide repeats; Strand-seq showed no inversion errors",
+   "mechanism": "Once the error rate approaches the density of unique k-mers, the k-mer set difference no longer resolves individual errors, so QV stops tracking true accuracy.",
+   "failure_mode": "QV metric saturation / ceiling effect",
+   "detection_signal": "divergence between curated error counts and QV-implied error counts",
+   "tool_coverage": "Merqury (saturating), DeepTrio/DeepPolisher and manual curation (still informative), Strand-seq (structural)",
+   "calibrated": "no",
+   "residual_gap": "There is no published estimate of the QV ceiling as a function of k and genome repeat structure, so users cannot tell when their QV has saturated.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-031",
+   "stage": "assembly_qc",
+   "claim": "Q100's acceptance procedure was human-in-the-loop by design: a candidate correction set was applied only if more than half of a randomly curated sample of its corrections validated.",
+   "quantitative": "Crowdsourced curation of randomly selected corrections was tracked as public GitHub issues; correction sets with more than half of curated corrections validated as correct were applied; the v0.7-to-v0.9 round comprised 27,517 small and large corrections, with 74 larger patch corrections each replacing on average 5,081 bp",
+   "mechanism": "No automated detector was trusted enough to apply its calls unsupervised, so the project substituted sampled manual validation for a calibrated false-discovery rate.",
+   "failure_mode": "absent per-call reliability estimates in error-correction sets",
+   "detection_signal": "empirical validation rate of a sampled subset of a detector's calls",
+   "tool_coverage": "Q100 curation workflow (GitHub issue tracking); no tool provides this natively",
+   "calibrated": "na",
+   "residual_gap": "This is a manual, project-specific proxy for calibration that cannot scale to routine clinical assemblies.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-032",
+   "stage": "assembly_qc",
+   "claim": "Genome-level benchmarking against a T2T assembly of the same individual covers essentially the whole genome, whereas reference-projected variant benchmarks cover only about 85%, so a large share of assembly error was previously unmeasurable.",
+   "quantitative": "Excluding rDNA arrays, 99.9% of the diploid genome is covered by high-confidence Q100 v1.1 genome-benchmark regions versus 85.2% for the GIAB v4.2.1 variant benchmark; GIAB v4.2.1 excluded both sex chromosomes and 12% of the autosomes; genome benchmarking identified 66,544 errors in the HPRCv1 assembly, of which 50,843 could be lifted to GRCh38 and only 30,505 fell inside the v4.2.1 high-confidence regions; within SDs (81 Mb) 1,015 differences remained, and inspection of 20 suggested these were GIAB v4.2.1 reference-bias artefacts",
+   "mechanism": "Projecting a benchmark through a reference alignment discards exactly the regions where the alignment is ambiguous, which are the regions where assemblies fail.",
+   "failure_mode": "reference-projection blindness of variant benchmarks",
+   "detection_signal": "fraction of assembly errors that fail to lift over to the reference benchmark regions",
+   "tool_coverage": "Q100 genome benchmarking (GQC/dipcall-based); GIAB v4.2.1, CMRG, XY benchmarks",
+   "calibrated": "no",
+   "residual_gap": "Assembly-to-assembly benchmarking exists for one or two samples only; there is no equivalent for an arbitrary patient assembly, so post-hoc reference-derived confidence remains the default.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1016/j.xgen.2022.100128",
+     "pmid": "36452119",
+     "title": "Benchmarking challenging small variants with linked and long reads",
+     "year": 2022,
+     "venue": "Cell Genom"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-033",
+   "stage": "assembly_qc",
+   "claim": "GIAB's benchmark acceptance criterion is one of the few genuinely calibrated accept/reject rules in this space: the benchmark must be shown correct for more than 50% of curated discrepancies with 95% confidence.",
+   "quantitative": "Using an Active Evaluation approach on the T2T-based HG002 X/Y benchmark, all callset scores had lower 95% confidence bounds above 0.50 (lowest 0.55); regions excluded a priori were SVs of at least 50 bp and associated repeats, segmental duplications, tandem repeats longer than 10 kb and satellites with any break in the assembly-assembly alignment, plus regions around GRCh38 gaps",
+   "mechanism": "Rather than asserting correctness, the criterion estimates the posterior probability that a flagged discrepancy is a genuine callset error and requires that probability to exceed one half.",
+   "failure_mode": "unquantified benchmark error propagating into method evaluation",
+   "detection_signal": "manually curated correctness rate of sampled FP/FN calls with confidence intervals",
+   "tool_coverage": "GIAB Active Evaluation; hap.py/vcfeval/vcfdist comparison",
+   "calibrated": "yes",
+   "residual_gap": "The calibration is on the benchmark's fitness for purpose, not on per-base assembly support, and it is applied only to curated reference samples.",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-024-55710-z",
+     "pmid": "39779690",
+     "title": "Small variant benchmark from a complete assembly of X and Y chromosomes",
+     "year": 2025,
+     "venue": "Nat Commun"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-034",
+   "stage": "assembly_qc",
+   "claim": "GIAB's CMRG benchmark encodes an explicit, alignment-derived inclusion rule that doubles as a statement of which loci an assembly can be trusted to support \u2014 and 122 medically relevant genes still fail it.",
+   "quantitative": "Of 4,697 autosomal medically relevant genes, 395 were covered 90% or less by GIAB v4.2.1 on GRCh37 or GRCh38; a benchmark was produced for 273 of them, requiring the entire gene plus 20 kb flanks (the longest assembly read length) and any overlapping segmental duplication to have exactly one fully aligned contig per haplotype with no breaks on both references; hifiasm resolved both haplotypes at QV > 50 with recall and precision above 99.7% for SNVs and above 97% for indels; 122 autosomal genes remain excluded (110 on GRCh37, 100 on GRCh38); recall of HiFi-DeepVariant for indels > 15 bp fell 17.2 percentage points, from 99.5% on v4.2.1 to 84.9% on CMRG",
+   "mechanism": "One unbroken contig per haplotype spanning the gene plus a read length of flanking unique sequence is the minimum evidence that the locus was assembled rather than stitched, so the rule is a de facto per-locus support test.",
+   "failure_mode": "unsupported locus admitted into clinical analysis",
+   "detection_signal": "contig count and alignment breaks per haplotype across gene + read-length flanks; SD resolution",
+   "tool_coverage": "dipcall-based CMRG construction; asmgene-style contig-span checks",
+   "calibrated": "no",
+   "residual_gap": "The rule is binary and reference-alignment-dependent, so it cannot be evaluated before alignment and gives no gradation of support for the genes it excludes.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-035",
+   "stage": "variant_representation",
+   "claim": "False duplications in the reference itself cause catastrophic, gene-level false negatives that no assembly QC metric would flag, and masking them restores sensitivity from near-zero to complete.",
+   "quantitative": "T2T-CHM13 work identified 12 regions affecting 1.2 Mb and 74 genes (22 protein-coding) with duplications private to GRCh38 and absent from CHM13 and 268 SGDP genomes, versus only 5 regions/160 kb in the other direction; masking these regions raised Illumina-bwamem-GATK sensitivity in the affected medically relevant genes from 8% to 100% without increasing errors elsewhere; 11 genes are affected by the chromosome 21 false duplications, including three medically relevant genes",
+   "mechanism": "A falsely duplicated reference copy splits reads between two loci, halving effective coverage and driving genotype quality below calling thresholds at both.",
+   "failure_mode": "reference false duplication causing false-negative calls",
+   "detection_signal": "population copy-number depth versus reference copy number; excess-heterozygosity clusters",
+   "tool_coverage": "GRC exclusion BED masking; T2T-CHM13; Cyrius for paralogue-specific genotyping",
+   "calibrated": "no",
+   "residual_gap": "Detected retrospectively per-reference; there is no routine screen that flags a candidate assembly's own false duplications with a calibrated probability before it is used clinically.",
+   "sources": [
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation",
+     "year": 2022,
+     "venue": "Science"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-036",
+   "stage": "variant_representation",
+   "claim": "Collapsed duplications in an assembly can be detected reference-free from clusters of apparently heterozygous calls in a haploid or homozygous sample, and this signal is enriched for population excess-heterozygosity artefacts.",
+   "quantitative": "In CHM13, 908 putative problematic regions (541 supported by both technologies) totalling 20.8 Mb were delineated from heterozygous-call clusters; variants flagged as excessively heterozygous in gnomAD were significantly enriched in these regions (empirical p = 1e-4 over 10,000 permutations), representing 23.6% (87,005/368,574) of discovered CHM13 heterozygous variants; lifting 821 regions to T2T-CHM13 with SGDP copy-number data identified 203 loci (8.04 Mb) with copies missing from GRCh38",
+   "mechanism": "Paralogous sequence variants between collapsed copies are indistinguishable from heterozygous alleles, so a collapse manifests as a dense heterozygous cluster in a sample that should carry none.",
+   "failure_mode": "collapsed duplication producing false heterozygous variants",
+   "detection_signal": "density of heterozygous calls in a homozygous sample; population excess-heterozygosity annotation",
+   "tool_coverage": "heterozygous-cluster analysis (CHM13 study), NucFreq/NucFlag, gnomAD excess-het flags",
+   "calibrated": "no",
+   "residual_gap": "The link between excess-heterozygosity annotation and assembly collapse is established statistically but not turned into a per-locus prior for a new assembly.",
+   "sources": [
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation",
+     "year": 2022,
+     "venue": "Science"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-037",
+   "stage": "clinical",
+   "claim": "The clinical motivation for per-locus assembly support is quantified: a large fraction of known pathogenic variants sit in genes that short-read pipelines cannot assess, and these are precisely the paralog-rich loci where assemblies fail.",
+   "quantitative": "13.8% (17,561) of pathogenic variants identified by a high-throughput clinical laboratory were challenging to detect with short-read sequencing; of 4,697 autosomal medically relevant genes, 395 were covered 90% or less by GIAB v4.2.1; in a 370-CMRG analysis, more than 96% of zero-coverage windows in GRCh38 localised to segmental duplications (39.24%, 1,449 windows) or residual assembly gaps (57.03%, 2,106 windows), and 177 CMRGs (76%) in GRCh38 and 261 (81%) in T2T-CHM13 showed copy-number variation signals",
+   "mechanism": "Medically relevant genes are enriched in recent segmental duplications, so the same sequence identity that defeats short-read mapping also defeats assembly graph disambiguation.",
+   "failure_mode": "clinically actionable locus with no reliable assembly support",
+   "detection_signal": "per-locus SD overlap, coverage-window dropout, CNV signal across populations",
+   "tool_coverage": "CMRG benchmark, T2T-CHM13 lift-over, depth-of-coverage CMRG screens",
+   "calibrated": "no",
+   "residual_gap": "Locus lists exist but there is no per-patient, per-locus confidence output that a diagnostic laboratory could act on.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nat Biotechnol"
+    },
+    {
+     "doi": "10.1007/s00438-024-02158-x",
+     "pmid": "38972030",
+     "title": "Unveiling novel genetic variants in 370 challenging medically relevant genes using the long read sequencing data of 41 samples from 19 global populations",
+     "year": 2024,
+     "venue": "Mol Genet Genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-038",
+   "stage": "clinical",
+   "claim": "Clinical bioinformatics pipeline standards (AMP/CAP/AMIA) predate assembly-based diagnostics and specify no assembly-support or assembly-QC metric, so no accredited threshold exists for accepting a patient assembly.",
+   "quantitative": "The joint AMP/CAP/AMIA consensus provides 17 best-practice recommendations for validating clinical NGS bioinformatics pipelines, framed around read alignment and variant calling rather than de novo assembly",
+   "mechanism": "The guidance was written for align-then-call pipelines; assembly-to-reference alignment introduces failure modes (collapse, false duplication, switch error) with no counterpart in the validation framework.",
+   "failure_mode": "unvalidated assembly step inside a clinical pipeline",
+   "detection_signal": "none specified by the standard",
+   "tool_coverage": "no assembly-specific clinical standard identified in this search",
+   "calibrated": "na",
+   "residual_gap": "A regulatory gap: the accept/reject thresholds actually in use (HPRC, VGP, GIAB) are research-consortium conventions, not accredited clinical criteria.",
+   "sources": [
+    {
+     "doi": "10.1016/j.jmoldx.2017.11.003",
+     "pmid": "29154853",
+     "title": "Standards and Guidelines for Validating Next-Generation Sequencing Bioinformatics Pipelines: A Joint Recommendation of the Association for Molecular Pathology and the College of American Pathologists",
+     "year": 2017,
+     "venue": "J Mol Diagn"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "assembly_qc-039",
+   "stage": "clinical",
+   "claim": "Reviews of rare-disease genomics in the pangenome/T2T era attribute a substantial share of missing diagnoses to reference incompleteness and mis-alignment rather than to variant detection per se.",
+   "quantitative": "Approximately 50% of rare-disease cases remain without a genetic diagnosis; T2T-CHM13 resolves the remaining 8% of the genome relative to GRCh38 and corrects structural errors, improving both short- and long-read mapping and variant discovery",
+   "mechanism": "Regions absent or misrepresented in the reference cannot yield calls at all, so the failure is one of representation rather than sensitivity.",
+   "failure_mode": "representation-driven false negative in diagnosis",
+   "detection_signal": "locus presence/absence and structural correctness in the reference used",
+   "tool_coverage": "T2T-CHM13, HPRC and population-specific pangenome references",
+   "calibrated": "na",
+   "residual_gap": "Review-level synthesis; no per-locus quantification of how much of the residual 50% is representation-attributable.",
+   "sources": [
+    {
+     "doi": "10.1038/s41431-026-02125-7",
+     "pmid": "42135508",
+     "title": "Rare disease genomics in an era of human pangenomics and telomere-to-telomere genome references",
+     "year": 2026,
+     "venue": "Eur J Hum Genet"
+    },
+    {
+     "doi": "10.1038/s41576-023-00590-0",
+     "pmid": "37059810",
+     "title": "Variant calling and benchmarking in an era of complete human genome sequences",
+     "year": 2023,
+     "venue": "Nat Rev Genet"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "assembly_qc-040",
+   "stage": "sequencing",
+   "claim": "Chemistry-specific coverage dropout is a reference-free, pre-assembly support signal: HiFi loses coverage in GA-rich sequence and ONT in different contexts, so single-platform support estimates are locally unreliable.",
+   "quantitative": "In finished CHM13v1.1, 218 low-coverage loci were found with HiFi, 81.2% associated with GA-rich sequence (78.0% GA-rich); only one low-coverage locus was found with ONT, overlapping the GA-rich model rDNA; in canonical (TTAGGG)n telomeric repeats both HiFi coverage dropout and ONT strand bias impeded variant calling",
+   "mechanism": "Polymerase or pore behaviour in specific sequence contexts reduces effective read yield, so low depth reflects the chemistry rather than an assembly error.",
+   "failure_mode": "sequence-context coverage dropout mimicking assembly error",
+   "detection_signal": "per-locus depth in each chemistry, stratified by sequence composition (GA-richness, homopolymer, telomeric repeat)",
+   "tool_coverage": "T2T-Polish low-coverage locus tracks; HMM-Flagger per-annotation parameter estimation",
+   "calibrated": "no",
+   "residual_gap": "Dropout-prone contexts are known qualitatively but there is no published per-locus expected-coverage model per chemistry that would let a pipeline discount depth-based flags automatically.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-041",
+   "stage": "assembly",
+   "claim": "Assembler choice changes which failure mode dominates, so any per-locus support model must be conditioned on the assembly pipeline and read type, not just the locus.",
+   "quantitative": "Across 11 HiFi assemblers on complex eukaryotic genomes, HiCanu, hifiasm, HiFlye, NextDenovo, Peregrine and Verkko exceeded 98% BUSCO completeness while HiCanu, Verkko and hifiasm reached ~99.9% completion rate with duplication ratio near 1.0; hifiasm contig N50 was 36.4 Mb versus HiCanu 4.5 Mb, LJA 299.0 kb and Verkko 190.5 kb on one dataset; Verkko scored worse than HiCanu on QV despite shared code; HiFlye and MECAT2 showed high average distance difference consistent with many QUAST-detected mis-assembled contigs. In ONT-based assembly, hifiasm(ONT) with ultra-long reads gave the fewest mis-assemblies above 50 bp while Verkko+HERRO gave slightly higher QV; HAC instead of SUP reads cost about 3 Phred points of QV",
+   "mechanism": "Different graph construction and read-selection strategies trade contiguity against per-base accuracy and against duplicate retention, so the same locus can be collapsed by one assembler and falsely duplicated by another.",
+   "failure_mode": "assembler-dependent failure-mode shift",
+   "detection_signal": "cross-assembler concordance on the same reads; duplication ratio; QV versus contiguity trade-off",
+   "tool_coverage": "QUAST-LG/MetaQUAST, BUSCO, Merqury/yak across assemblers; Q100-referenced comparison for HG002",
+   "calibrated": "no",
+   "residual_gap": "No support model published to date conditions on assembler and read chemistry; benchmarks report per-assembly aggregates rather than per-locus risk.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.278232.123",
+     "pmid": "38428994",
+     "title": "Comprehensive assessment of 11 de novo HiFi assemblers on complex eukaryotic genomes and metagenomes",
+     "year": 2024,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1038/s41586-026-10105-6",
+     "pmid": "41639459",
+     "title": "Efficient near-telomere-to-telomere assembly of nanopore simplex reads",
+     "year": 2026,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-042",
+   "stage": "assembly_qc",
+   "claim": "Reference-based evaluators such as QUAST-LG cannot be used as ground truth for assembly error because they systematically mistake genuine structural variation for mis-assembly.",
+   "quantitative": "In simulated benchmarks QUAST-LG attributed 18% (haploid) and 36% (diploid) of its called mis-assemblies to real SVs rather than errors, and had markedly lower recall and precision than Inspector and Merqury; QUAST-LG nevertheless achieved the highest F1 (>98%) in the CRAQ simulation where the reference matched the truth by construction",
+   "mechanism": "A reference-based comparison cannot distinguish a difference caused by sample-reference variation from one caused by an assembly error, and the confusion grows with sample divergence and heterozygosity.",
+   "failure_mode": "structural variation mis-scored as mis-assembly",
+   "detection_signal": "concordance between reference-based mis-assembly calls and reference-free read-support flags",
+   "tool_coverage": "QUAST-LG/MetaQUAST/WebQUAST (reference-based), Inspector/CRAQ/Merqury (reference-free)",
+   "calibrated": "no",
+   "residual_gap": "This is the core reason the project needs reference-free a-priori support: reference-derived confidence is confounded by the very variation it is meant to detect.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1038/s41467-023-42336-w",
+     "pmid": "37848433",
+     "title": "Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement",
+     "year": 2023,
+     "venue": "Nat Commun"
+    },
+    {
+     "doi": "10.1093/bioinformatics/bty266",
+     "pmid": "29949969",
+     "title": "Versatile genome assembly evaluation with QUAST-LG",
+     "year": 2018,
+     "venue": "Bioinformatics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-043",
+   "stage": "assembly_qc",
+   "claim": "Assembly-to-reference alignment parameters materially change the variant callset derived from the same assemblies, so assembly support and alignment configuration cannot be assessed independently.",
+   "quantitative": "In HGSVC3, support for PAV calls across callers was 99.7% versus 67.9-99.7% for other methods, and SVIM-asm run with PAV's alignment parameters became indistinguishable from PAV (99.70% vs 99.66% support)",
+   "mechanism": "Assembly-to-reference callers differ mainly in how they configure and post-process the same base aligner, so alignment parameterisation rather than the caller determines much of the callset.",
+   "failure_mode": "alignment-parameter-driven callset divergence",
+   "detection_signal": "callset concordance under matched versus default alignment parameters",
+   "tool_coverage": "PAV, SVIM-asm, dipcall, minimap2/wfmash parameter settings",
+   "calibrated": "no",
+   "residual_gap": "No published sensitivity map of assembly-to-reference alignment parameters against locus class, which is exactly the experiment this programme plans.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes",
+     "year": 2025,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btaa1034",
+     "pmid": "33346817",
+     "title": "SVIM-asm: structural variant detection from haploid and diploid genome assemblies",
+     "year": 2021,
+     "venue": "Bioinformatics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-044",
+   "stage": "assembly_qc",
+   "claim": "Reference-free per-base support signals that exist before any reference alignment are limited to five families, and only the k-mer family is genuinely alignment-free.",
+   "quantitative": "Available pre-alignment: (1) read k-mer multiplicity versus assembly multiplicity (Merqury/yak/Merfin, k=21-31); (2) self-alignment read depth against the fitted haploid mode (Flagger/HMM-Flagger, 8-16 kb windows); (3) per-base second-allele frequency in self-alignment (NucFreq/NucFlag); (4) orthogonal-platform unique-k-mer spacing (GAVISUNK, ONT reads over HiFi assembly); (5) self-consistency variant calling on the assembly's own reads (DeepVariant/DeepPolisher/DeepTrio). Trio hap-mers add phasing metrics when parents are sequenced. Everything else in routine use \u2014 QUAST-LG mis-assembly calls, asmgene duplication counts, CMRG contig-span rules, dipcall benchmark regions \u2014 requires a reference or a gene set",
+   "mechanism": "Only signals derived from the sample's own reads mapped to its own assembly, or from k-mer set arithmetic, are independent of an external coordinate system.",
+   "failure_mode": "post-hoc reference-derived confidence substituted for a-priori support",
+   "detection_signal": "the five reference-free signal families above",
+   "tool_coverage": "Merqury/yak/Merfin; Flagger/HMM-Flagger; NucFreq/NucFlag; GAVISUNK; DeepPolisher/DeepVariant self-consistency",
+   "calibrated": "no",
+   "residual_gap": "None of the five outputs a calibrated probability, none is fused into a single per-base posterior, and their correlation structure is unquantified \u2014 the central gap this programme targets.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btac714",
+     "pmid": "36321867",
+     "title": "GAVISUNK: genome assembly validation via inter-SUNK distances in Oxford Nanopore reads",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    },
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes",
+     "year": 2025,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "assembly_qc-045",
+   "stage": "assembly_qc",
+   "claim": "Across every tool surveyed, the output is a flag, a count, or an uncalibrated score; the only calibrated probabilities in the assembly-QC stack are imported from deep-learning variant callers and from GIAB's benchmark-fitness procedure.",
+   "quantitative": "Calibrated: DeepVariant genotype quality (used at GQ>=25-30 thresholds in T2T-Polish on the basis of its published calibration curve) and GIAB Active Evaluation posterior (accept if >0.5 correct with 95% confidence, observed lowest bound 0.55). Uncalibrated: Merqury/yak QV (expected error rate, no per-base posterior), Flagger/HMM-Flagger component and state labels, NucFreq thresholds (mean + 3 s.d., 15 kb runs), CRAQ AQI (normalised error count per Mb), Inspector binomial p-values, GAVISUNK validated/unvalidated BED, asmgene duplicate counts, BUSCO/compleasm percentages, VGP x.y.Pz.Qv.Cn thresholds",
+   "mechanism": "These tools were built to rank and triage assemblies for expert curation, not to answer 'what is the probability this base is correct', so their scores were never fitted against observed error frequencies.",
+   "failure_mode": "the calibration gap in assembly support scoring",
+   "detection_signal": "reliability diagrams of tool score versus observed error rate \u2014 not published for any tool surveyed",
+   "tool_coverage": "none; calibration is borrowed from DeepVariant-family callers where it exists",
+   "calibrated": "no",
+   "residual_gap": "No tool in this survey publishes a reliability diagram or a probability-calibrated per-base support estimate, and the consensus-of-two-tools rule used by HGSVC3 has no likelihood interpretation.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1038/s41467-023-42336-w",
+     "pmid": "37848433",
+     "title": "Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement",
+     "year": 2023,
+     "venue": "Nat Commun"
+    },
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1093/bioinformatics/btac714",
+     "pmid": "36321867",
+     "title": "GAVISUNK: genome assembly validation via inter-SUNK distances in Oxford Nanopore reads",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    },
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1038/s41467-024-55710-z",
+     "pmid": "39779690",
+     "title": "Small variant benchmark from a complete assembly of X and Y chromosomes",
+     "year": 2025,
+     "venue": "Nat Commun"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  }
+ ],
+ "tools_table": [
+  {
+   "tool": "Merqury / meryl",
+   "version_or_year": "v1.0+, 2020 (k=21-31)",
+   "purpose": "Reference-free base accuracy (QV), k-mer completeness, trio phasing metrics",
+   "signal_used": "k-mer multiplicity: assembly k-mers vs read (and parental hap-mer) k-mer databases. reference_free: yes",
+   "errors_detected": "Consensus base errors (assembly-only k-mers), missing sequence (read-only k-mers), haplotype switch and Hamming error, false duplication via spectra-cn copy-number peaks",
+   "known_limits": "reference_free: yes. Cannot localise structural errors; blind to errors inside non-unique k-mers, so within GIAB high-confidence regions it underestimates error ~10x (0.811 vs 8.14 errors/Mb for HG005); single-platform databases bias QV (Q66.09 Illumina vs Q69.68 HiFi vs Q70.22 hybrid on CHM13v0.9); recall ~71% at ~91.6% precision on simulated errors with >70% of misses in repeats; saturates at very high accuracy; immunoglobulin loci must be masked for switch analysis; ~14.9 CPU h for a human diploid",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ]
+  },
+  {
+   "tool": "yak",
+   "version_or_year": "2020-2021 (used in HPRC R1, k=31)",
+   "purpose": "Fast per-haplotype QV and trio switch/Hamming error rates",
+   "signal_used": "k-mer multiplicity from Illumina parental and sample reads. reference_free: yes",
+   "errors_detected": "Consensus base errors; local (switch) and global (Hamming) phasing errors",
+   "known_limits": "reference_free: yes. Same non-unique-k-mer blind spot as Merqury; QV computed per haplotype independently, so shared k-mers between haplotypes are double-counted differently than Merqury's joint mode; HPRC R1 mean QV 53.57, switch 0.67%, Hamming 0.79%; no positional output",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ]
+  },
+  {
+   "tool": "Merfin",
+   "version_or_year": "2022",
+   "purpose": "k-mer-multiplicity-aware filtering of polishing edits and variant calls; QV* estimation",
+   "signal_used": "Expected vs observed k-mer multiplicity (k*) for each candidate edit. reference_free: yes",
+   "errors_detected": "Polishing-induced errors, over-correction of repeats, edits that would collapse heterozygous alleles",
+   "known_limits": "reference_free: yes. k* is a heuristic score with no FDR interpretation; cannot restore heterozygous variants inside long repeats; failed to make 2 ORF-restoring corrections that CHM13v1.0 made manually; requires a good genome-size/coverage model",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01445-y",
+     "pmid": "35361932",
+     "title": "Merfin: improved variant filtering, assembly evaluation and polishing via k-mer validation",
+     "year": 2022,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    }
+   ]
+  },
+  {
+   "tool": "Flagger",
+   "version_or_year": "v0.1 (HPRC R1) - v0.4.0",
+   "purpose": "Reference-free regional reliability classification of a phased diploid assembly",
+   "signal_used": "Read-to-diploid-assembly coverage, Gaussian mixture model over 5 Mb windows; MAPQ-aware; requires Secphase-cleaned alignments. reference_free: yes",
+   "errors_detected": "Erroneous blocks, falsely duplicated blocks, collapsed blocks, plus an 'unknown' class; reliable haploid otherwise",
+   "known_limits": "reference_free: yes. 5 Mb window resolution misses short errors; per-window independence discards spatial information; coverage-biased blocks contaminate the dup/col components; short contigs too noisy to fit; F1 58.9% on synthetic HiFi benchmark; flagged 0.88% (26.4 Mb) per HPRC R1 assembly with unreliable-block N50 only 54.6 kb",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ]
+  },
+  {
+   "tool": "HMM-Flagger",
+   "version_or_year": "2026 (successor to Flagger)",
+   "purpose": "Reference-free structural error detection at ~16 kb resolution in haplotype-resolved assemblies",
+   "signal_used": "Read coverage modelled by an HMM with a Gaussian autoregressive process; EM-estimated emissions/transitions constrained by MAPQ; per-annotation parameters for biased regions; self-homology filter for a conservative set. reference_free: yes",
+   "errors_detected": "Erroneous (Err), falsely duplicated (Dup), collapsed (Col) vs haploid (Hap); validated on centromeric HOR arrays and NOTCH2NL",
+   "known_limits": "reference_free: yes. Window 16 kb HiFi/ONT-R10, 8 kb ONT-R9; F1 78.4% (HiFi) and 60.4% (ONT-R10); recall 82.8/72.3/69.3% (HiFi/R10/R9); robust to depth (F1 78.4%->75.1% at 40x->20x); ONT performance materially worse than HiFi; state posteriors never calibrated against observed error frequency",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    }
+   ]
+  },
+  {
+   "tool": "NucFreq / NucFlag",
+   "version_or_year": "NucFreq 2019-2020; NucFlag v0.3.6 (2025)",
+   "purpose": "Per-base detection of collapsed duplications and paralogue merges via excess secondary alleles",
+   "signal_used": "Frequency of the second-most-common base in reads self-aligned to the assembly, plus depth excess. reference_free: yes",
+   "errors_detected": "Collapsed segmental duplications, paralogue collapse, consensus/structural discrepancy",
+   "known_limits": "reference_free: yes. Original thresholds hand-set (coverage > mean + 3 s.d., >=15 kb consecutive, <80% repeat content); NucFlag scales thresholds with coverage but was not optimised for ONT; F1 57.5% on the HiFi synthetic benchmark; produced the single largest slice of Q100 low-confidence sequence (237 regions, 4.9 Mb); output is a flag, not a probability",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-018-0236-3",
+     "pmid": "30559433",
+     "title": "Long-read sequence and assembly of segmental duplications",
+     "year": 2018,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1111/ahg.12364",
+     "pmid": "31711268",
+     "title": "Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads",
+     "year": 2019,
+     "venue": "Ann Hum Genet"
+    },
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    }
+   ]
+  },
+  {
+   "tool": "CRAQ",
+   "version_or_year": "2023",
+   "purpose": "Reference-free single-nucleotide-resolution assembly error detection and quality indexing",
+   "signal_used": "Clipped-read (soft-clip) pileups plus coverage ratio and effective clipped-read counts, from NGS and/or long reads. reference_free: yes",
+   "errors_detected": "Clip-based Regional Errors (CRE, local/consensus) and Clip-based Structural Errors (CSE, mis-joins); also reports heterozygous sites",
+   "known_limits": "reference_free: yes. F1 >97% on simulation but 83.0% of missed CREs and 77.3% of missed CSEs lie in repeats, typically with low or zero coverage; AQI/R-AQI/S-AQI are error counts normalised over a 0.0001 x assembly-size window with no probabilistic meaning; contig-breaking correction can fragment assemblies",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41467-023-42336-w",
+     "pmid": "37848433",
+     "title": "Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement",
+     "year": 2023,
+     "venue": "Nat Commun"
+    }
+   ]
+  },
+  {
+   "tool": "Inspector",
+   "version_or_year": "v1.x 2021; Nat Protoc guide 2025",
+   "purpose": "Reference-free (and optionally reference-guided) detection of small-scale and structural assembly errors",
+   "signal_used": "Read-to-contig alignment pileups; binomial test on the fraction of error-supporting reads. reference_free: yes",
+   "errors_detected": "Base substitution, small collapse, small expansion (<50 bp); expansion, collapse, haplotype switch, inversion (>=50 bp)",
+   "known_limits": "reference_free: yes. >95% structural recall and >98% precision on simulation with HiFi, but small-scale recall falls to ~86% on CLR; false negatives concentrate where the error-supporting read fraction is low; p-values are per-candidate, not a genome-wide FDR",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1038/s41596-025-01149-5",
+     "pmid": "40140633",
+     "title": "A detailed guide to assessing genome assembly based on long-read sequencing data using Inspector",
+     "year": 2025,
+     "venue": "Nat Protoc"
+    }
+   ]
+  },
+  {
+   "tool": "GAVISUNK",
+   "version_or_year": "2023",
+   "purpose": "Orthogonal validation of HiFi assemblies, particularly segmental duplications, using ONT reads",
+   "signal_used": "Inter-SUNK (singly unique nucleotide k-mer) distances: expected assembly spacing vs observed spacing in ONT reads, +/-2% tolerance. reference_free: yes",
+   "errors_detected": "Mis-joins (reads fail to span), collapses (excess spanning reads), haplotype switches; outputs validated-region and unvalidated-gap BEDs",
+   "known_limits": "reference_free: yes. Requires matched ultra-long ONT data; loci too identical to carry sufficient SUNK density cannot be validated at all; CHM13 1.0% unsupported (103 gaps, 31.7 Mb) against a 24.9 Mb chance expectation, so the flag rate is close to the null in well-curated assemblies; 73/103 gaps fell in 1q/9q/16q heterochromatin; binary output",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btac714",
+     "pmid": "36321867",
+     "title": "GAVISUNK: genome assembly validation via inter-SUNK distances in Oxford Nanopore reads",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    }
+   ]
+  },
+  {
+   "tool": "VerityMap",
+   "version_or_year": "2022",
+   "purpose": "Error-exposing long-read mapping to complete assemblies as a substrate for error detection",
+   "signal_used": "Rare/solid assembly k-mers with large k (~300 for HiFi) in a compatibility graph, Bloom filters and count-min sketches. reference_free: yes",
+   "errors_detected": "Discordant read alignments marking assembly errors in highly repetitive regions, including satellite arrays",
+   "known_limits": "reference_free: yes. Not diploid-aware; produces discordance evidence rather than classified error calls or probabilities; general aligners (minimap2, Winnowmap2) degrade in exactly these regions, so VerityMap output cannot be compared to a standard-aligner baseline",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1101/gr.276871.122",
+     "pmid": "36379716",
+     "title": "Fast and accurate mapping of long reads to complete genome assemblies with VerityMap",
+     "year": 2022,
+     "venue": "Genome Res"
+    }
+   ]
+  },
+  {
+   "tool": "TandemMapper / TandemQUAST",
+   "version_or_year": "2020",
+   "purpose": "Mapping and quality assessment specifically inside extra-long tandem repeats (centromeres, satellite arrays)",
+   "signal_used": "Unique and solid k-mers within the ETR; discordance profiles, read-length and coverage consistency. reference_free: yes",
+   "errors_detected": "Assembly errors inside ETRs including deletions/collapses that general aligners silently accommodate",
+   "known_limits": "reference_free: yes. Restricted to selected loci and prohibitively slow for whole complete genomes; superseded for genome-scale work by VerityMap; benchmarking showed TandemMapper 97.9-98.3% correct vs minimap2 96.x% with minimap2 extending alignments through a deletion breakpoint",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btaa440",
+     "pmid": "32657355",
+     "title": "TandemTools: mapping long reads and assessing/improving assembly quality in extra-long tandem repeats",
+     "year": 2020,
+     "venue": "Bioinformatics"
+    },
+    {
+     "doi": "10.1101/gr.276871.122",
+     "pmid": "36379716",
+     "title": "Fast and accurate mapping of long reads to complete genome assemblies with VerityMap",
+     "year": 2022,
+     "venue": "Genome Res"
+    }
+   ]
+  },
+  {
+   "tool": "Secphase (+ PHARAOH)",
+   "version_or_year": "v0.1 (HPRC R1) onward; PHARAOH 2024-2025",
+   "purpose": "Correcting read-to-haplotype assignment before any coverage-based QC or polishing",
+   "signal_used": "Single-nucleotide marker consistency score across primary and secondary alignments (marker mode), optionally phased-VCF variants (variant/dual mode); PHARAOH uses ONT UL to phase HiFi in homozygous tracts >20 kb. reference_free: yes",
+   "errors_detected": "Read mis-assignment between near-identical haplotypes; indirectly, coverage artefacts caused by that mis-assignment",
+   "known_limits": "reference_free: yes. Consistency score is an uncalibrated negated sum of base qualities; homozygous tracts longer than the ONT read length remain unphaseable; every downstream coverage-based flag inherits residual mis-assignment; alignments with divergence de > 0.02 are discarded",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    }
+   ]
+  },
+  {
+   "tool": "asmgene (minimap2/paftools.js)",
+   "version_or_year": "2018-present (HPRC R1 with Ensembl v99 cDNA)",
+   "purpose": "Gene-level completeness and duplication audit of an assembly against a reference gene set",
+   "signal_used": "Spliced cDNA alignment counts per gene in assembly vs reference. reference_free: no (needs a gene set and a reference assembly)",
+   "errors_detected": "Missing/fragmented genes; apparent gene duplications that in practice flag megabase-scale false duplications",
+   "known_limits": "reference_free: no. Explicitly cannot distinguish true duplicates from assembly errors; in HPRC R1 it flagged three outlier samples (~55 Mb, ~14 Mb and ~70 Mb false duplications) that then required manual graph inspection and contig breaking; per-gene counts only",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1038/s41467-026-73461-x",
+     "pmid": "42203797",
+     "title": "Accessing medically relevant complex regions with a pangenome graph of 20 near-complete Japanese haplotypes",
+     "year": 2026,
+     "venue": "Nat Commun"
+    }
+   ]
+  },
+  {
+   "tool": "BUSCO / compleasm",
+   "version_or_year": "BUSCO 2015-; compleasm 2023",
+   "purpose": "Gene-content completeness assessment against lineage single-copy orthologue sets",
+   "signal_used": "Protein-to-genome alignment (MetaEuk in BUSCO; miniprot in compleasm) plus HMMER orthology confirmation. reference_free: no (requires an orthologue set)",
+   "errors_detected": "Missing and fragmented conserved genes; duplicated orthologues as a false-duplication proxy",
+   "known_limits": "reference_free: no. Aligner sensitivity, not assembly content, sets the ceiling \u2014 BUSCO reports 95.7% for T2T-CHM13 versus 99.5% from its own annotated proteins; BUSCO ~7 h per human assembly; compleasm's single miniprot round is faster but may overestimate completeness; genome-wide percentage with no locus-level meaning",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btad595",
+     "pmid": "37758247",
+     "title": "compleasm: a faster and more accurate reimplementation of BUSCO",
+     "year": 2023,
+     "venue": "Bioinformatics"
+    }
+   ]
+  },
+  {
+   "tool": "DeepPolisher / DeepVariant / DeepTrio (self-consistency)",
+   "version_or_year": "DeepPolisher 2024-2025; DeepVariant v1.6; DeepTrio",
+   "purpose": "Per-base assembly error detection and correction by calling variants from the sample's own reads against its own assembly",
+   "signal_used": "Neural-network pileup classification of self-alignments; genotype quality; requires PHARAOH/Secphase-corrected haplotype assignment. reference_free: yes (self-alignment)",
+   "errors_detected": "Residual consensus SNV and indel errors, concentrated in tandem repeats and homopolymers; frameshift/stop-codon-inducing errors",
+   "known_limits": "reference_free: yes. Reduced HG002 assembly errors 20,274 -> 11,750 (42%, 8.14 -> 4.72 errors/Mb) vs DeepVariant 13,724 (5.51/Mb); mean QV gain 3.95 (60% error reduction) across eight HPRC samples; polishers can introduce new error k-mers (NextPolish2 raised switch/Hamming by 0.03%/0.06%); GQ is calibrated for variant calling but its use as an assembly-support probability is unvalidated",
+   "calibrated": "yes",
+   "sources": [
+    {
+     "doi": "10.1101/gr.280149.124",
+     "pmid": "40389286",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2025,
+     "venue": "Genome Res"
+    },
+    {
+     "doi": "10.1101/2024.09.17.613505",
+     "pmid": "39345401",
+     "title": "Highly accurate assembly polishing with DeepPolisher",
+     "year": 2024,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1038/s41592-022-01440-3",
+     "pmid": "35361931",
+     "title": "Chasing perfection: validation and polishing strategies for telomere-to-telomere genome assemblies",
+     "year": 2022,
+     "venue": "Nat Methods"
+    },
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes",
+     "year": 2025,
+     "venue": "Nature"
+    }
+   ]
+  },
+  {
+   "tool": "QUAST-LG / MetaQUAST / WebQUAST",
+   "version_or_year": "2013-2023",
+   "purpose": "Reference-based assembly evaluation: contiguity, NGA50, mis-assembly counts",
+   "signal_used": "Assembly-to-reference alignment breakpoints. reference_free: no",
+   "errors_detected": "Relocations, translocations, inversions relative to the reference; duplication ratio; genome fraction",
+   "known_limits": "reference_free: no. Systematically mistakes real structural variation for mis-assembly \u2014 18% (haploid) and 36% (diploid) of its calls in one simulation; lower recall and precision than Inspector and Merqury on reference-free-detectable errors; unusable as ground truth for a divergent or heterozygous sample",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/bty266",
+     "pmid": "29949969",
+     "title": "Versatile genome assembly evaluation with QUAST-LG",
+     "year": 2018,
+     "venue": "Bioinformatics"
+    },
+    {
+     "doi": "10.1186/s13059-021-02527-4",
+     "pmid": "34775997",
+     "title": "Accurate long-read de novo assembly evaluation with Inspector",
+     "year": 2021,
+     "venue": "Genome Biol"
+    },
+    {
+     "doi": "10.1038/s41467-023-42336-w",
+     "pmid": "37848433",
+     "title": "Identification of errors in draft genome assemblies at single-nucleotide resolution for quality assessment and improvement",
+     "year": 2023,
+     "venue": "Nat Commun"
+    }
+   ]
+  },
+  {
+   "tool": "Stash / StashCut",
+   "version_or_year": "2026",
+   "purpose": "Alignment-free mis-assembly detection and contig cutting",
+   "signal_used": "Stochastic tile hashing of k-mer frames; match counts between window pairs compared to a null prediction interval. reference_free: yes",
+   "errors_detected": "Contig mis-joins",
+   "known_limits": "reference_free: yes. Reduced extensive mis-assemblies 13% on Flye/NA24385 (RR 0.872, 95% CI 0.847-0.898) but at NGA50 14.2 Mb vs Inspector 14.6 Mb; on Shasta 5.5% reduction with NGA50 25.5 -> 24.0 Mb; five hand-tuned parameters; thresholds from 90%/99% prediction intervals rather than a fitted error model",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1371/journal.pone.0333729",
+     "pmid": "42441722",
+     "title": "Genome misassembly detection using Stash: A data structure based on stochastic tile hashing",
+     "year": 2026,
+     "venue": "PLoS One"
+    }
+   ]
+  },
+  {
+   "tool": "GAEP",
+   "version_or_year": "2023",
+   "purpose": "Pipeline bundling continuity, completeness and correctness evaluation with mis-assembly and redundancy detection",
+   "signal_used": "Long-read alignment breakpoints plus assembly statistics. reference_free: partly (mis-assembly module is read-based)",
+   "errors_detected": "Mis-assemblies from alignment breakage; assembly redundancy",
+   "known_limits": "reference_free: partly. Full text not retrievable in this session (closed access, no PMC record), so its false-positive/negative behaviour and score semantics are not documented here; described by third parties as breakpoint-based like Tigmint-long",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1016/j.jgg.2023.05.009",
+     "pmid": "37245652",
+     "title": "GAEP: a comprehensive genome assembly evaluating pipeline",
+     "year": 2023,
+     "venue": "J Genet Genomics"
+    },
+    {
+     "doi": "10.1371/journal.pone.0333729",
+     "pmid": "42441722",
+     "title": "Genome misassembly detection using Stash: A data structure based on stochastic tile hashing",
+     "year": 2026,
+     "venue": "PLoS One"
+    }
+   ]
+  },
+  {
+   "tool": "HGSVC3 consensus-of-tools QC",
+   "version_or_year": "2025 (Flagger v0.3.3 + Merqury v1.0 + NucFreq bd080aa + Inspector v1.2)",
+   "purpose": "Per-base reliability annotation by requiring agreement between orthogonal QC tools",
+   "signal_used": "Union/intersection of coverage, k-mer, second-allele and read-support signals; at least two tools must call a region reliable. reference_free: yes",
+   "errors_detected": "Aggregate structural and base-level error across 130 haplotype assemblies; median 99.6% of phased sequence assembled correctly",
+   "known_limits": "reference_free: yes. 'At least two tools' is a voting heuristic with no likelihood model and no weighting for correlated tool failures; centromeres and Yq12 fell outside it and needed manual curation plus hifiasm ultra-long re-assembly",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-025-09140-6",
+     "pmid": "40702183",
+     "title": "Complex genetic variation in nearly complete human genomes",
+     "year": 2025,
+     "venue": "Nature"
+    }
+   ]
+  },
+  {
+   "tool": "Q100 / GIAB benchmarking framework",
+   "version_or_year": "T2T-HG002 v1.1, 2025; GIAB v4.2.1, CMRG, XY benchmarks",
+   "purpose": "Defining which loci are trustworthy enough to benchmark against, and validating the benchmark itself",
+   "signal_used": "Union of k-mer absence, parental-marker switches, NucFreq secondary alleles, DeepTrio/DeepVariant self-consistency and SV-caller flags; Active Evaluation posterior for benchmark fitness. reference_free: mixed (genome benchmark reference-free for the sample; variant benchmark requires reference lift-over)",
+   "errors_detected": "Residual assembly error in a finished genome (0.65% low-confidence, 38.8 Mb of 6.0 Gb); benchmark-region errors",
+   "known_limits": "reference_free: mixed. Low-confidence regions are binary include/exclude with no per-base probability; 99.9% genome-benchmark coverage vs 85.2% for reference-projected v4.2.1; exists for one or two curated samples only, so it cannot supply a-priori confidence for an arbitrary patient assembly",
+   "calibrated": "yes",
+   "sources": [
+    {
+     "doi": "10.1101/2025.09.21.677443",
+     "pmid": "41000953",
+     "title": "A complete diploid human genome benchmark for personalized genomics",
+     "year": 2025,
+     "venue": "bioRxiv"
+    },
+    {
+     "doi": "10.1038/s41467-024-55710-z",
+     "pmid": "39779690",
+     "title": "Small variant benchmark from a complete assembly of X and Y chromosomes",
+     "year": 2025,
+     "venue": "Nat Commun"
+    },
+    {
+     "doi": "10.1016/j.xgen.2022.100128",
+     "pmid": "36452119",
+     "title": "Benchmarking challenging small variants with linked and long reads",
+     "year": 2022,
+     "venue": "Cell Genom"
+    }
+   ]
+  },
+  {
+   "tool": "VGP metric standard",
+   "version_or_year": "VGP pipeline v1.0-1.6, 2021",
+   "purpose": "Accept/reject specification for a finished vertebrate assembly",
+   "signal_used": "Contig NG50, scaffold NG50, phase-block NG50, k-mer QV, % assigned to chromosomes; false-duplication purging with purge_dups/Purge_Haplotigs. reference_free: yes for QV and NG50; chromosome assignment needs orthogonal maps",
+   "errors_detected": "Insufficient contiguity, insufficient phase continuity, base error, unassigned sequence, false duplication",
+   "known_limits": "reference_free: yes (mostly). Minimum standard 6.7.P5.Q40.C90; Q40 chosen as the empirical inflection point where genes go from usually to rarely containing an error; thresholds explicitly described as compromises between achievable and aspirational; no per-locus reliability component; 98.3% of curated bases reliable, collapsed repeat bases 0.7-31.4 Mb per Gb, false duplication <4.9%",
+   "calibrated": "na",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-021-03451-0",
+     "pmid": "33911273",
+     "title": "Towards complete and error-free genome assemblies of all vertebrate species",
+     "year": 2021,
+     "venue": "Nature"
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  "No tool in the assembly-QC stack publishes a reliability diagram (predicted support vs observed error rate). What would it take to calibrate Flagger/HMM-Flagger state posteriors, NucFreq second-allele excess and Merqury k-mer support against the Q100 HG002 truth set, which now covers 99.9% of a diploid genome?",
+  "The five reference-free signal families (k-mer multiplicity, self-alignment depth, second-allele frequency, orthogonal-platform SUNK spacing, self-consistency variant calling) have unquantified correlation structure. Are their errors independent enough for HGSVC3's 'at least two tools' rule to be a meaningful likelihood, or do they share the same repeat-driven failure mode?",
+  "SD length x identity predicts assembly failure (failed SDs 3.0x longer and 1.8 points more identical than successful ones) but no fitted per-locus resolvability model exists. Can a model taking repeat length, identity, satellite class, read N50 and assembler as inputs produce a calibrated pre-assembly probability of correct reconstruction?",
+  "k-mer QV underestimates error ~10x inside GIAB high-confidence regions and saturates above ~Q68, yet it is the headline metric in every consortium release. What is the QV ceiling as a function of k and local repeat structure, and can a per-base k-mer-detectability mask be published alongside each QV?",
+  "Coverage-based flags cannot separate chemistry dropout from copy-number error. Is a per-locus expected-coverage model per chemistry (HiFi GA-rich dropout, ONT strand bias in telomeric repeats) sufficient to make depth-based support probabilistic?",
+  "Assembly-to-reference alignment parameterisation dominates caller identity (SVIM-asm with PAV parameters became indistinguishable from PAV). Which locus classes are parameter-sensitive, and can that sensitivity itself be used as a support signal?",
+  "Clinical pipeline standards (AMP/CAP/AMIA) contain no assembly-support requirement. What minimal per-locus support statement would a diagnostic laboratory need in order to report or withhold a variant call derived from a de novo assembly?",
+  "Q100's acceptance rule was 'apply a correction set if more than half of a randomly curated sample validates'. Can that sampled-validation procedure be replaced by a per-call posterior, and what training data would be needed given only two fully validated diploid human genomes exist?",
+  "Marker deserts (11.3 Mb in CHM13) and SUNK-poor loci are regions where no orthogonal validation is even possible. Should an a-priori resolvability model output 'unvalidatable' as a distinct class from 'low support'?",
+  "HMM-Flagger's ONT F1 (60.4%) is far below its HiFi F1 (78.4%) and NucFlag is not ONT-optimised. As ONT-only assemblies become routine, what closes the ONT error-detection gap?"
+ ],
+ "notes_on_retrieval": "Retrieval was via the PubMed/PMC connector (search_articles, get_article_metadata, get_full_text_article) plus fetch_article_fulltext by DOI; every DOI and PMID recorded here came back from one of those calls in this session. OpenAlex was skipped: host.credentials.request('openalex') raised CredentialUnavailable, so no OpenAlex query was made and no keyless call was attempted. Full text (PMC) was obtained and mined for numbers for: Merqury (PMC), Merfin, HMM-Flagger, HPRC release 1 (A draft human pangenome reference), CRAQ, Inspector, GAVISUNK, VerityMap, TandemTools, compleasm, hifiasm, SDA/NucFreq origin (Vollger 2018 and Vollger 2019 HiFi CHM13), HiCanu, T2T-Polish (Chasing perfection), T2T-CHM13 papers, Q100 HG002 benchmark preprint, GIAB CMRG, GIAB XY benchmark, GIAB challenging-variant benchmark, HGSVC3 (Complex genetic variation in nearly complete human genomes), DeepPolisher (Genome Research and bioRxiv versions), Stash/StashCut, 11-HiFi-assembler benchmark, ONT-simplex T2T assembly, the Japanese 20-haplotype pangenome, and the BJ/IMR-90 assemblies. Could NOT retrieve full text (paywalled, no PMC record) for: GAEP (10.1016/j.jgg.2023.05.009), the Inspector Nature Protocols guide (10.1038/s41596-025-01149-5), the Nature Reviews Genetics variant-calling review (10.1038/s41576-023-00590-0), the Eur J Hum Genet rare-disease pangenome review (10.1038/s41431-026-02125-7) and the AMP/CAP/AMIA pipeline-validation guideline (10.1016/j.jmoldx.2017.11.003); claims resting on these were built from the retrieved abstracts only and are marked medium confidence where the abstract does not carry the number. No standalone peer-reviewed Flagger methods paper exists; Flagger's algorithm, component classes and HPRC release 1 performance were taken from the HPRC release 1 Nature paper (its methods section) and from the HMM-Flagger paper's description and re-benchmarking of Flagger v0.4.0. Likewise there is no standalone yak or Secphase paper: both are documented through the HPRC release 1 methods and the DeepPolisher paper. NucFreq has no dedicated publication either; its algorithm is documented in Vollger et al. 2018/2019 and its use in Q100 and HGSVC3 validation tracks. An HPRC release 2 primary publication (HPRC2) was not retrievable through PubMed in this session; release 2 quantitative figures recorded here (231 assemblies, hifiasm v0.19.7-v0.19.9, 0.94% -> 0.38% unreliability) come from the HMM-Flagger paper's analysis of release 2 assemblies, which is a verified primary source for those numbers. The 'over 200 individuals / ~fivefold expansion' framing of release 2 appeared only in HPRC web material, not a retrieved paper, and is therefore not recorded as a claim. No ClinGen, ACMG or CAP document specific to using de novo assemblies clinically was found; the absence is itself recorded as a claim (assembly_qc gap) rather than filled with an unverified citation."
+}

@@ -1,0 +1,342 @@
+[
+ {
+  "id": "reference_false_duplication_collapse",
+  "name": "Reference false duplication / collapse artifact",
+  "originates": "assembly",
+  "becomes_visible": "alignment",
+  "mechanism": "A region that is truly single-copy is erroneously represented as duplicated (or vice versa) in the reference, causing reads to mismap or coverage to split/inflate.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "paralog_segdup_mismapping",
+  "name": "Paralog / segmental-duplication mismapping",
+  "originates": "alignment",
+  "becomes_visible": "alignment",
+  "mechanism": "Near-identical paralogous or duplicated sequence causes reads to align ambiguously or to the wrong copy, producing low or uncalibrated mapping quality.",
+  "silent": "partial",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "uncalibrated_mapq_heuristic",
+  "name": "Uncalibrated mapping-quality / aligner heuristic artifact",
+  "originates": "alignment",
+  "becomes_visible": "alignment",
+  "mechanism": "Aligner-specific heuristics (seeding, z-drop termination, effort caps, minimizer downsampling, gap-cost models) produce systematic mapping or SV artifacts not reflecting true confidence.",
+  "silent": "partial",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "graph_representation_loss",
+  "name": "Graph/pangenome construction and decomposition loss",
+  "originates": "alignment",
+  "becomes_visible": "variant_representation",
+  "mechanism": "Graph construction choices (backbone bias, size censoring, nondeterminism, traversal caps) and graph-to-VCF decomposition lose or distort variant information relative to the true haplotype.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "repeat_graph_tangle_unresolved",
+  "name": "Unresolved repeat/segdup graph tangle",
+  "originates": "assembly",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Near-identical repeats or segmental duplications exceed the assembler's resolving power, producing graph tangles, contig breaks, or unresolved bubbles.",
+  "silent": "partial",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "pseudohaplotype_collapse_mosaic",
+  "name": "Pseudohaplotype / haplotype-collapse mosaic consensus",
+  "originates": "assembly",
+  "becomes_visible": "never_silent",
+  "mechanism": "Long homozygous or repetitive tracts get assembled as a mosaic switching between parental haplotypes, yielding a clean-looking but chimeric contig.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "readlength_limited_contiguity",
+  "name": "Read-length-limited contiguity / informational infeasibility",
+  "originates": "sequencing",
+  "becomes_visible": "assembly",
+  "mechanism": "Repeat or satellite array length exceeds read length (or ultra-long/duplex read fraction), making correct resolution informationally impossible regardless of algorithm.",
+  "silent": "flagged",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "satellite_rdna_array_misrepresentation",
+  "name": "Satellite/rDNA array misrepresentation or exclusion",
+  "originates": "assembly",
+  "becomes_visible": "never_silent",
+  "mechanism": "Large tandem-repeat arrays (rDNA, centromeric satellite) are assembled with fabricated internal order or excluded/placeholder-modeled, giving clean sequence with wrong structure.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "acrocentric_centromere_nonresolution",
+  "name": "Acrocentric p-arm / centromere non-resolution",
+  "originates": "assembly",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Highly repetitive acrocentric short arms and centromeres resist assembly and chromosome assignment, leaving gaps or misassemblies specific to assembler choice.",
+  "silent": "partial",
+  "clinical_severity": "low",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "false_duplication_retained_haplotig",
+  "name": "False duplication from retained haplotig / purging imbalance",
+  "originates": "assembly",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Incomplete or over-aggressive purging of alternate-haplotype contigs leaves duplicated haplotigs or removes true alternative paths in the primary assembly.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "coverage_driven_gap",
+  "name": "Coverage-driven assembly/polishing gap",
+  "originates": "sequencing",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Locally low or biased coverage (GC extremes, platform dropout, low complexity) leaves regions with insufficient evidence for assembly, calling, or polishing, distinct from truly unresolvable repeats.",
+  "silent": "partial",
+  "clinical_severity": "medium",
+  "random_or_systematic": "random"
+ },
+ {
+  "id": "error_driven_graph_fragmentation",
+  "name": "Sequencing-error-driven graph fragmentation",
+  "originates": "sequencing",
+  "becomes_visible": "assembly",
+  "mechanism": "Residual per-read errors (homopolymer, modification-induced, platform-specific) create spurious graph branches that fragment contigs or tangle repeat resolution.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "random"
+ },
+ {
+  "id": "homopolymer_indel_systematic",
+  "name": "Homopolymer/indel systematic miscall",
+  "originates": "basecalling",
+  "becomes_visible": "variant_representation",
+  "mechanism": "Platform-specific basecalling limitations (e.g., ONT homopolymer ceiling) produce systematic insertion/deletion errors in long homopolymer or tandem-repeat contexts.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "modification_induced_miscall",
+  "name": "Base-modification-induced systematic basecalling error",
+  "originates": "basecalling",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "DNA methylation or other base modifications bias basecalling in a strand- or context-specific way, propagating systematic errors into assembly and variant calls.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "polishing_overcorrection",
+  "name": "Polishing over-correction / consensus degradation",
+  "originates": "polishing",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Automated polishing rounds introduce net-new errors by over-correcting true variation (especially in repeats or heterozygous sites) beyond a systematic-error ceiling.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "polishing_induced_phasing_loss",
+  "name": "Polishing/correction-induced haplotype homogenisation",
+  "originates": "polishing",
+  "becomes_visible": "phasing",
+  "mechanism": "Read correction or polishing collapses heterozygous or paralogous signal toward a consensus, erasing true haplotype differences or causing false homozygosity.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "residual_consensus_error",
+  "name": "Residual base-level consensus error undetected by QC",
+  "originates": "polishing",
+  "becomes_visible": "never_silent",
+  "mechanism": "Small residual base substitution/indel errors survive polishing and are not flagged by standard QV or k-mer metrics, propagating into downstream variant calls.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "random"
+ },
+ {
+  "id": "phase_switch_error",
+  "name": "Haplotype switch error / phase block breakage",
+  "originates": "phasing",
+  "becomes_visible": "phasing",
+  "mechanism": "Limited heterozygous marker density, read length, or long-range linkage data causes the phasing algorithm to switch haplotype assignment within or across blocks.",
+  "silent": "partial",
+  "clinical_severity": "high",
+  "random_or_systematic": "random"
+ },
+ {
+  "id": "homozygous_tract_phasing_blindspot",
+  "name": "Homozygosity/low-heterozygosity phasing blind spot",
+  "originates": "phasing",
+  "becomes_visible": "never_silent",
+  "mechanism": "Long homozygous or low-heterozygosity tracts lack the markers needed to detect switch errors, so mis-assignment across the tract goes undetected and looks clean.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "longrange_phasing_decay",
+  "name": "Long-range scaffolding/phasing signal decay",
+  "originates": "phasing",
+  "becomes_visible": "scaffolding",
+  "mechanism": "Hi-C or other long-range linkage signal decays with distance, causing chromosome-scale phase mixing, parent-of-origin loss, or megabase misorientation during scaffolding.",
+  "silent": "partial",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "scaffolding_misjoin_orientation",
+  "name": "Scaffolding misjoin or misorientation",
+  "originates": "scaffolding",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Insufficient unique linkage density, library-type mismatch, or uncorrected input errors cause scaffolders to join, order, or orient contigs incorrectly.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "qc_metric_blind_spot",
+  "name": "QC metric blind spot for repeat/duplicated regions",
+  "originates": "assembly_qc",
+  "mechanism": "k-mer, QV, and coverage-based QC metrics saturate or lack power in repetitive, duplicated, or homozygous regions, systematically under-detecting real errors there.",
+  "becomes_visible": "never_silent",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "qc_detection_power_floor",
+  "name": "Size/coverage-dependent misassembly detection floor",
+  "originates": "assembly_qc",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Small structural errors (short misjoins, small false duplications) fall below the size or coverage threshold that coarse-window QC methods can detect.",
+  "silent": "silent",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "benchmark_reference_circularity",
+  "name": "Reference-projected benchmark circularity",
+  "originates": "assembly_qc",
+  "becomes_visible": "never_silent",
+  "mechanism": "Variant/assembly benchmarks are built by projecting onto or excluding hard regions relative to a reference, so evaluated performance excludes the very loci most likely to fail.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "metric_threshold_gaming",
+  "name": "QC/phasing metric threshold gaming and non-comparability",
+  "originates": "assembly_qc",
+  "becomes_visible": "never_silent",
+  "mechanism": "Summary metrics (phase block N50, flagged-fraction) can be manipulated by threshold or denominator choices, making cross-tool or cross-assembly comparisons misleading.",
+  "silent": "flagged",
+  "clinical_severity": "low",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "multitool_qc_disagreement",
+  "name": "Multi-tool QC/caller disagreement and non-reconciliation",
+  "originates": "assembly_qc",
+  "becomes_visible": "variant_representation",
+  "mechanism": "Different QC or variant-calling tools/aligners produce discordant calls on the same data due to differing internal assumptions, with no reconciliation step to resolve conflicts.",
+  "silent": "flagged",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "breakpoint_representation_ambiguity",
+  "name": "Variant breakpoint placement ambiguity",
+  "originates": "variant_representation",
+  "becomes_visible": "variant_representation",
+  "mechanism": "Indels and structural variants near repeats or polymorphic sites admit multiple equally valid breakpoint placements, causing representation differences across callers/aligners without a true discrepancy.",
+  "silent": "flagged",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "liftover_representation_failure",
+  "name": "Liftover / cross-reference representation failure",
+  "originates": "variant_representation",
+  "becomes_visible": "clinical",
+  "mechanism": "Converting variant coordinates or alleles between reference builds or graph/linear representations loses or flips strand, allele, or gap information silently.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "nondeterministic_variant_merge",
+  "name": "Nondeterministic merge/input-order variant representation variance",
+  "originates": "variant_representation",
+  "becomes_visible": "variant_representation",
+  "mechanism": "Variant merging or normalization is sensitive to input order or tool stringency settings, producing non-reproducible or inconsistent final call sets.",
+  "silent": "flagged",
+  "clinical_severity": "low",
+  "random_or_systematic": "random"
+ },
+ {
+  "id": "pseudogene_paralog_misattribution",
+  "name": "Gene/pseudogene or paralog variant misattribution",
+  "originates": "alignment",
+  "becomes_visible": "clinical",
+  "mechanism": "Reads or variants from a paralog or pseudogene are misassigned to the clinically relevant gene copy (or vice versa) due to sequence near-identity and reference collapse, causing wrong clinical calls.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "unresolved_clinically_relevant_locus",
+  "name": "Clinically relevant locus lacking reliable assembly/alignment support",
+  "originates": "assembly",
+  "becomes_visible": "clinical",
+  "mechanism": "A medically actionable gene or region remains structurally unresolved or under-supported through the pipeline yet is still used for clinical variant calling without flags.",
+  "silent": "silent",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "pipeline_tool_choice_systematic_bias",
+  "name": "Pipeline/tool-choice-dependent systematic outcome shift",
+  "originates": "assembly",
+  "becomes_visible": "assembly_qc",
+  "mechanism": "Choice of assembler, aligner, basecaller model, or caller systematically shifts which failure modes or accuracy levels appear, independent of the underlying biological difficulty.",
+  "silent": "flagged",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "sequencing_platform_error_profile",
+  "name": "Platform-specific orthogonal error profile",
+  "originates": "sequencing",
+  "becomes_visible": "basecalling",
+  "mechanism": "Each sequencing chemistry/platform has characteristic systematic error biases (length/accuracy tradeoffs, chimera formation, adapter contamination, PCR/GC bias) that propagate downstream if uncorrected.",
+  "silent": "partial",
+  "clinical_severity": "medium",
+  "random_or_systematic": "systematic"
+ },
+ {
+  "id": "unvalidated_clinical_pipeline_step",
+  "name": "Unvalidated or uncalibrated step embedded in clinical pipeline",
+  "originates": "clinical",
+  "becomes_visible": "clinical",
+  "mechanism": "A pipeline step (assembly, star-allele calling, benchmarking) lacking calibrated confidence or validation is used directly for clinical interpretation, admitting unsupported loci as if reliable.",
+  "silent": "flagged",
+  "clinical_severity": "high",
+  "random_or_systematic": "systematic"
+ }
+]

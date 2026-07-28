@@ -1,0 +1,2287 @@
+{
+ "track": "sequencing",
+ "generated_claims": 70,
+ "claims": [
+  {
+   "id": "sequencing-001",
+   "stage": "sequencing",
+   "claim": "PacBio HiFi/CCS per-read error is overwhelmingly indel error in homopolymer context, not mismatch: 92.0% of read-reference discordances are homopolymer indels versus 3.4% mismatches and 4.6% non-homopolymer indels.",
+   "quantitative": "92.0% homopolymer indels, 4.6% non-homopolymer indels, 3.4% mismatches; one mismatch per 13,048 bp, one non-homopolymer indel per 9,669 bp, one homopolymer indel per 477 bp",
+   "mechanism": "Polymerase slippage in homopolymer tracts is not corrected by circular-consensus averaging because the slippage error is correlated across passes of the same molecule, whereas independent substitution errors average out over passes.",
+   "failure_mode": "homopolymer_indel_systematic",
+   "detection_signal": "Excess of indel-only discordance concentrated in homopolymer tracts; per-read indel rate stratified by homopolymer length.",
+   "tool_coverage": "DeepConsensus, DeepVariant/DeepPolisher indel models; homopolymer-compressed overlap in HiCanu/hifiasm",
+   "calibrated": "no",
+   "residual_gap": "Homopolymer indel rate is not reported as a calibrated per-locus probability, so a locus-specific prior for indel miscall is not available from the platform.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-019-0217-9",
+     "pmid": "31406327",
+     "title": "Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome",
+     "year": 2019,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-002",
+   "stage": "sequencing",
+   "claim": "HiFi indel error is ~181x higher than Illumina NovaSeq while HiFi mismatch error is ~17x lower, so the two platforms fail in orthogonal ways and neither alone bounds representation error.",
+   "quantitative": "mismatch rate 17x lower than NovaSeq; indel rate 181x higher",
+   "mechanism": "CCS averages independent per-pass substitution noise to near-zero but inherits correlated polymerase slippage; Illumina has the reverse profile (higher substitution, near-zero indel in non-repetitive context).",
+   "failure_mode": "platform_orthogonal_error_profiles",
+   "detection_signal": "Discordance-type asymmetry between platforms at the same locus.",
+   "tool_coverage": "Multi-platform benchmarking (GIAB); hybrid polishing",
+   "calibrated": "no",
+   "residual_gap": "No published joint error model that predicts, per locus, which platform's error mode dominates.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-019-0217-9",
+     "pmid": "31406327",
+     "title": "Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome",
+     "year": 2019,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-003",
+   "stage": "sequencing",
+   "claim": "HiFi read accuracy is set by the number of polymerase passes over the insert and plateaus at 10-14 passes, which couples read length to accuracy: longer inserts get fewer passes in fixed run time and therefore lower consensus accuracy.",
+   "quantitative": "quality plateau at 10-14 passes; 15 kb insert chosen assuming 150 kb polymerase read length and 10 passes for Q30",
+   "mechanism": "Passes = polymerase read length / insert length. Because polymerase processivity is finite, increasing insert length monotonically reduces passes and hence CCS consensus accuracy, producing a hard length-accuracy tradeoff intrinsic to the chemistry.",
+   "failure_mode": "length_accuracy_tradeoff_hifi",
+   "detection_signal": "Negative correlation between per-read length and per-read predicted QV within a run; pass-count distribution in the BAM.",
+   "tool_coverage": "DeepConsensus (recovers accuracy at low pass count); PacBio ccs np/rq filters",
+   "calibrated": "partial",
+   "residual_gap": "The pass-count-to-accuracy curve is instrument-specific and not published as a calibrated model usable for a-priori locus resolvability estimation.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279334.124",
+     "pmid": "39505490",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "Genome research"
+    },
+    {
+     "doi": "10.1038/s41587-019-0217-9",
+     "pmid": "31406327",
+     "title": "Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome",
+     "year": 2019,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-004",
+   "stage": "sequencing",
+   "claim": "HiFi per-read accuracy is a distribution, not a point value: predicted median Q30 (99.9%) with mean Q27 (99.8%) at ~13.5 kb, i.e. the mean is dragged down by a low-quality tail that the headline '99.9%' figure hides.",
+   "quantitative": "13.5 +/- 1.2 kb; predicted median accuracy Q30 (99.9%), mean Q27 (99.8%); reads retained at >= Q20",
+   "mechanism": "Predicted read accuracy is right-skewed because pass count varies per ZMW; the Q20 retention floor means a nontrivial fraction of retained reads are only 99% accurate.",
+   "failure_mode": "qv_distribution_tail_ignored",
+   "detection_signal": "Per-read rq/QV histogram; fraction of reads below Q25.",
+   "tool_coverage": "PacBio ccs --min-rq; read-level QV filters in assemblers",
+   "calibrated": "partial",
+   "residual_gap": "Downstream tools mostly treat HiFi as uniformly Q30, discarding the per-read QV tail that drives residual assembly error.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-019-0217-9",
+     "pmid": "31406327",
+     "title": "Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome",
+     "year": 2019,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-005",
+   "stage": "sequencing",
+   "claim": "Revio-generation HiFi is quoted at up to 480 Gb/day at 99.95% accuracy and the benchtop Vega at 99.9% with reads up to 20 kb, so throughput has scaled roughly 15x from Sequel II without changing the underlying homopolymer error mode.",
+   "quantitative": "Revio up to 480 Gb HiFi/day at 99.95%; Vega 99.9%, reads up to 20 kb; Revio elevates HiFi yield ~15x vs Sequel II; Revio ~30x per SMRT Cell vs ~8x for Sequel II",
+   "mechanism": "Higher ZMW density and on-instrument basecalling raise yield; the error mode is set by polymerase slippage chemistry, which is unchanged, so per-locus systematic indel behaviour is inherited.",
+   "failure_mode": "throughput_scaling_without_error_mode_change",
+   "detection_signal": "Comparing per-locus indel error between Sequel II and Revio data at the same coverage.",
+   "tool_coverage": "PacBio Revio/Vega instrument software; DeepConsensus",
+   "calibrated": "na",
+   "residual_gap": "Vendor accuracy figures are modal/headline values; no public per-context error breakdown for Revio SPRQ chemistry.",
+   "sources": [
+    {
+     "doi": "10.3389/fgene.2025.1610026",
+     "pmid": "40672393",
+     "title": "Get ready for short tandem repeats analysis using long reads-the challenges and the state of the art",
+     "year": 2025,
+     "venue": "Frontiers in genetics"
+    },
+    {
+     "doi": "10.1186/s13059-024-03452-y",
+     "pmid": "39696427",
+     "title": "Evaluating data requirements for high-quality haplotype-resolved genomes for creating robust pangenome references",
+     "year": 2024,
+     "venue": "Genome biology"
+    },
+    {
+     "doi": "10.1038/s41467-024-50079-5",
+     "pmid": "39003259",
+     "title": "Local read haplotagging enables accurate long-read small variant calling",
+     "year": 2024,
+     "venue": "Nature communications"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-006",
+   "stage": "sequencing",
+   "claim": "Revio and Sequel II produce essentially equivalent assemblies at matched coverage (contig N50 44 vs 45 Mbp; QV 57 vs 55), so the Revio transition is a throughput change rather than a resolvability change.",
+   "quantitative": "contig N50 44 Mbp (Revio) vs 45 Mbp (Sequel II); QV 57 vs 55",
+   "mechanism": "Both chemistries produce HiFi reads in the same length and accuracy regime, so the assembly graph structure they induce is nearly identical.",
+   "failure_mode": null,
+   "detection_signal": "Matched-coverage assembly comparison across instrument generations.",
+   "tool_coverage": "hifiasm; yak/Merqury QV",
+   "calibrated": "na",
+   "residual_gap": "No matched comparison at the low-coverage end where instrument differences would matter most.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.278070.123",
+     "pmid": "38190646",
+     "title": "Whole-genome long-read sequencing downsampling and its effect on variant-calling precision and recall",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-007",
+   "stage": "sequencing",
+   "claim": "A single Revio SMRT Cell (~30x) already reproduces the full 98x callset to 97.9-98.1% SNV/indel concordance and >=88% SV concordance, so marginal HiFi coverage beyond ~30x buys little variant-level accuracy.",
+   "quantitative": "3 SMRT Cells at 30x, 32x, 36x; single-cell vs 98x concordance 97.9%, 98.0%, 98.1%; SV concordance >=88%; methylation correlation >=0.94",
+   "mechanism": "Small-variant calling saturates once each allele has enough independent HiFi observations; residual discordance is concentrated in loci where the limitation is mappability, not depth.",
+   "failure_mode": "coverage_saturation_smallvariant",
+   "detection_signal": "Downsampling curve of F1 versus coverage flattening.",
+   "tool_coverage": "DeepVariant/Parabricks; pbsv",
+   "calibrated": "no",
+   "residual_gap": "Concordance is measured against a deeper callset from the same data, so shared systematic error is invisible to this comparison.",
+   "sources": [
+    {
+     "doi": "10.1101/2023.06.06.543940",
+     "pmid": "37333171",
+     "title": "High Coverage Highly Accurate Long-Read Sequencing of a Mouse Neuronal Cell Line Using the PacBio Revio Sequencer",
+     "year": 2023,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-008",
+   "stage": "basecalling",
+   "claim": "ONT R10.4.1 simplex median read identity is 99.26% (Q21) with the sup model, falling to 98.31% (Q18) with hac and 94.09% (Q12) with fast; duplex reaches 99.93% (Q32) with sup and 99.79% (Q27) with hac.",
+   "quantitative": "simplex sup 99.26% (Q21); simplex hac 98.31% (Q18); simplex fast 94.09% (Q12); duplex sup 99.93% (Q32); duplex hac 99.79% (Q27)",
+   "mechanism": "Basecalling model capacity determines how much of the raw squiggle's context dependence is decoded; duplex additionally reads both strands of the same duplex molecule, giving two quasi-independent observations that cancel strand-specific signal error.",
+   "failure_mode": "basecaller_model_choice_sets_accuracy_floor",
+   "detection_signal": "Per-read identity distribution stratified by basecalling model recorded in the BAM/FASTQ header.",
+   "tool_coverage": "dorado (fast/hac/sup), Clair3, DeepVariant, medaka",
+   "calibrated": "partial",
+   "residual_gap": "Model version and speed setting are frequently unrecorded in public data, so the accuracy regime of an archived dataset is often not recoverable.",
+   "sources": [
+    {
+     "doi": "10.7554/eLife.98300",
+     "pmid": "39388235",
+     "title": "Benchmarking reveals superiority of deep learning variant callers on bacterial nanopore sequence data",
+     "year": 2024,
+     "venue": "eLife"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-009",
+   "stage": "basecalling",
+   "claim": "Choosing hac over sup basecalling costs about 3 Phred points of final assembly QV in exchange for ~10x faster basecalling, i.e. basecaller compute budget propagates directly into assembly consensus quality.",
+   "quantitative": "~3 QV points lower with HAC vs SUP; HAC ~10x faster on an NVIDIA H100",
+   "mechanism": "Lower-capacity models leave more context-dependent signal error uncorrected; because much of that residual error is systematic, it survives consensus and lands in the assembly.",
+   "failure_mode": "compute_budget_to_assembly_qv_propagation",
+   "detection_signal": "Assembly QV as a function of basecalling model; k-mer QV comparison of hac vs sup assemblies from the same reads.",
+   "tool_coverage": "dorado; Merqury/yak QV",
+   "calibrated": "no",
+   "residual_gap": "No published mapping from basecalling model to per-locus (as opposed to genome-average) QV loss.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-010",
+   "stage": "basecalling",
+   "claim": "Duplex conversion efficiency is the binding constraint on ONT duplex-based projects: median 55% of sequenced bases become duplex reads, and pre-release throughput was 6 +/- 3 Gb per flow cell at 26% +/- 18% conversion before high-yield cells stabilised at 18 +/- 5 Gb.",
+   "quantitative": "duplex efficiency median 55%; prerelease 6 +/- 3 Gb at 26% +/- 18% conversion; production high-yield cells 18 +/- 5 Gb; 227 Gb over 15 flow cells (~70x) for HG002; last three runs averaged 21-22 Gb",
+   "mechanism": "Duplex requires the complementary strand of the same molecule to enter the same pore promptly after the template; that pairing is stochastic and depends on library chemistry, so duplex yield is a variable fraction of simplex yield.",
+   "failure_mode": "duplex_yield_variance",
+   "detection_signal": "Duplex/simplex base ratio per flow cell; run-to-run coefficient of variation.",
+   "tool_coverage": "dorado duplex; ONT run reports",
+   "calibrated": "no",
+   "residual_gap": "Conversion efficiency is not predictable from library QC in advance, so duplex coverage cannot be reliably planned per sample.",
+   "sources": [
+    {
+     "doi": "10.1101/2024.03.15.585294",
+     "pmid": "38529488",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "bioRxiv : the preprint server for biology"
+    },
+    {
+     "doi": "10.1101/gr.279334.124",
+     "pmid": "39505490",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-011",
+   "stage": "basecalling",
+   "claim": "R10.4.1 improved but did not eliminate homopolymer error: homopolymer accuracy is 85% for R10.4.1 versus 74% for R9.4.1, and at the genome-consensus level homopolymers are correctly resolved only up to about 10 bp.",
+   "quantitative": "homopolymer accuracy 85% (R10.4.1) vs 74% (R9.4.1); consensus resolves homopolymers correctly up to <11 bp; only 18/1,598 genomes (1%) had >10 bp homopolymers at >1 per 100 kb (the theoretical Q50 limit)",
+   "mechanism": "Long homopolymers produce a near-constant ionic current with no distinguishing transitions, so the basecaller must infer run length from dwell time, which has a variance that grows with run length; the error is reproducible for a given k-mer context and therefore survives consensus.",
+   "failure_mode": "homopolymer_length_ceiling_ont",
+   "detection_signal": "Indel error rate as a function of homopolymer length in the consensus; per-locus indel pileup at homopolymer tracts >10 bp.",
+   "tool_coverage": "dorado sup; medaka; HERRO (improves homopolymer accuracy >30%); Q50 ceiling analysis in Sereika et al.",
+   "calibrated": "no",
+   "residual_gap": "The Q50 limit imposed by long homopolymers is genome-composition dependent and there is no per-locus calibrated homopolymer-error prior.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279012.124",
+     "pmid": "39358016",
+     "title": "Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications",
+     "year": 2024,
+     "venue": "Genome research"
+    },
+    {
+     "doi": "10.1038/s41592-022-01539-7",
+     "pmid": "35789207",
+     "title": "Oxford Nanopore R10.4 long-read sequencing enables the generation of near-finished bacterial genomes from pure cultures and metagenomes without short-read or reference polishing",
+     "year": 2022,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1038/s41586-026-10563-y",
+     "pmid": "42045451",
+     "title": "Telomere-to-telomere assembly using HERRO-corrected Nanopore Simplex reads",
+     "year": 2026,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-012",
+   "stage": "basecalling",
+   "claim": "ONT error at error-prone sites is strand-asymmetric to an extreme degree: at error-prone C sites forward reads map at >99.9% accuracy while reverse reads fall below 20%, and the pattern reverses at error-prone G sites.",
+   "quantitative": "forward >99.9% vs reverse <20% mapping accuracy at error-prone C sites; average accuracy at error-prone sites 54-65% for R10.4.1 simplex, >88% for duplex",
+   "mechanism": "The pore reads a k-mer window that differs between the two strands (a modified or signal-degenerate motif on one strand presents as a different k-mer on the complement), so the basecaller error is a deterministic function of strand and context, not a random draw.",
+   "failure_mode": "strand_specific_systematic_miscall",
+   "detection_signal": "Per-site forward/reverse mismatch imbalance (difference index) \u2014 the basis of de novo modification detection.",
+   "tool_coverage": "Hammerhead (strand-mismatch index, cutoff 0.35 for FDR <1e-5); nanodisco; dorado modified-base models",
+   "calibrated": "partial",
+   "residual_gap": "Strand-asymmetric miscalls masquerade as heterozygous variants unless strand balance is explicitly tested; most human variant callers do not enforce this.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279012.124",
+     "pmid": "39358016",
+     "title": "Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-013",
+   "stage": "basecalling",
+   "claim": "DNA methylation is a direct cause of ONT basecall error, and methylation-aware basecalling measurably fixes it: mean cgMLST allele differences against a short-read reference fell from 7.7 (SUP@bacterial-methylation) to 3.9 (SUP@v4.3) to 2.6 (SUP@v5.0).",
+   "quantitative": "mean allele differences 7.7 -> 3.9 -> 2.6 across basecalling models; a modification-aware model raised apparent modification sites from 1,860 to 36,503 at the same cutoff",
+   "mechanism": "5mC/6mA/4mC alter the ionic current for the k-mers containing them; a model trained only on canonical bases assigns the shifted signal to the wrong base, producing errors that recur at every copy of the methylated motif and therefore survive coverage.",
+   "failure_mode": "methylation_induced_systematic_miscall",
+   "detection_signal": "Errors clustering at a recurring sequence motif; motif-enriched mismatch/indel positions; comparison of native versus whole-genome-amplified (unmethylated) DNA.",
+   "tool_coverage": "dorado modification-aware models; Hammerhead; nanodisco; modkit; ONT-cgMLST-Polisher",
+   "calibrated": "no",
+   "residual_gap": "Human 5mC/6mA effects on assembly-level error are much less characterised than bacterial motif methylation, and methylation-aware error priors are not available per locus for human genomes.",
+   "sources": [
+    {
+     "doi": "10.1128/jcm.01569-24",
+     "pmid": "39912668",
+     "title": "Improving Nanopore sequencing-based core genome MLST for global infection control: a strategy for GC-rich pathogens like",
+     "year": 2025,
+     "venue": "Journal of clinical microbiology"
+    },
+    {
+     "doi": "10.1101/gr.279012.124",
+     "pmid": "39358016",
+     "title": "Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-014",
+   "stage": "basecalling",
+   "claim": "Comparing native DNA/RNA against in-vitro-transcribed or amplified (modification-free) template isolates the modification-attributable error component, which is measurable but modest at the read level (1.5% fewer errors in IVT) while being locally severe at motifs.",
+   "quantitative": "IVT human sample has 1.5% fewer errors overall than native; R9.4.1 WGA reads ~98% and R10.4.1 WGA reads 99% accurate at otherwise error-prone sites",
+   "mechanism": "Amplification erases base modifications; the residual difference in error between native and amplified template is the modification-attributable systematic error.",
+   "failure_mode": "modification_attributable_error",
+   "detection_signal": "Native-versus-amplified paired sequencing at the same locus.",
+   "tool_coverage": "Hammerhead; nanodisco; IVT control designs",
+   "calibrated": "partial",
+   "residual_gap": "Genome-wide averages understate the per-motif effect; a per-motif error table for human methylomes does not exist.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-024-10440-w",
+     "pmid": "38807060",
+     "title": "Sequencing accuracy and systematic errors of nanopore direct RNA sequencing",
+     "year": 2024,
+     "venue": "BMC genomics"
+    },
+    {
+     "doi": "10.1101/gr.279012.124",
+     "pmid": "39358016",
+     "title": "Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-015",
+   "stage": "basecalling",
+   "claim": "Detecting a methylation motif reliably requires far more coverage than variant calling: >50x and preferably 100x, so methylation-aware correction is not available at typical clinical WGS depth.",
+   "quantitative": ">50X and preferably 100X coverage; modkit filter threshold 0.75; per-motif agreement 95-100% for most motifs but ~30% for TCGA (5mC) and TGGCCA (4mC)",
+   "mechanism": "Per-site modification calls are probabilistic and noisy; establishing that all occurrences of a motif are modified requires many reads per occurrence, and motifs with weak signal separation need still more.",
+   "failure_mode": "methylation_call_coverage_requirement",
+   "detection_signal": "Per-motif agreement value (Vf) versus coverage; low-agreement motifs flagging insufficient depth.",
+   "tool_coverage": "modkit; Nanomotif/Snappy motif callers; dorado modified-base models",
+   "calibrated": "partial",
+   "residual_gap": "Motifs with intrinsically weak signal separation (TCGA 5mC, TGGCCA 4mC) remain unreliable even at high coverage.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-025-11592-z",
+     "pmid": "40269718",
+     "title": "Decoding bacterial methylomes in four public health-relevant microbial species: nanopore sequencing enables reproducible analysis of DNA modifications",
+     "year": 2025,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-016",
+   "stage": "sequencing",
+   "claim": "ONT library prep chemistry, not just the pore, imposes GC-dependent coverage bias: the rapid (transposase) kit's enzyme-DNA interaction frequency peaks at 30-40% GC and drops in high-GC windows, and interaction frequency correlates with realised coverage at R=0.82.",
+   "quantitative": "rapid kit interaction 0.21 +/- 0.10 at 30-40% GC, -0.21 +/- 0.07 in high GC; R=0.82 (rapid) vs R=0.5 (ligation) interaction-coverage correlation; coverage rose at 39% GC then declined at 51% GC (0.072 +/- 0.036x rise, -0.108 +/- 0.058x decline)",
+   "mechanism": "Tn5-family transposases have sequence-composition preferences for insertion, so fragmentation is non-uniform in GC; loci in disfavoured composition receive systematically fewer molecules regardless of sequencing depth.",
+   "failure_mode": "library_prep_gc_coverage_bias",
+   "detection_signal": "Coverage versus GC curve per library kit; read-start-site nucleotide composition versus background.",
+   "tool_coverage": "mosdepth/coverage-vs-GC QC; kit-specific normalisation",
+   "calibrated": "no",
+   "residual_gap": "No per-locus a-priori coverage prior conditioned on library kit; GC bias is treated as a genome-wide summary rather than a locus attribute.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-025-11649-z",
+     "pmid": "40389811",
+     "title": "Biases from Oxford Nanopore library preparation kits and their effects on microbiome and genome analysis",
+     "year": 2025,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-017",
+   "stage": "sequencing",
+   "claim": "Library kit choice also changes read N50 and hence contiguity: ligation kits gave N50 7,469.67 +/- 754.50 bp versus 4,856.67 +/- 111.63 bp for rapid kits, and read N50 correlates with contig N50 (R=0.85 rapid, R=0.68 ligation) and anti-correlates with contig count (R=-0.84).",
+   "quantitative": "ligation N50 7,469.67 +/- 754.50 bp vs rapid 4,856.67 +/- 111.63 bp; N50-to-contig-N50 R=0.85 (rapid), R=0.68 (ligation); N50-to-contig-count R=-0.84",
+   "mechanism": "Transposase fragmentation cuts molecules shorter than ligation of intact fragments, so the read-length distribution \u2014 and therefore the ability to span repeats \u2014 is set at library prep.",
+   "failure_mode": "wetlab_readlength_ceiling",
+   "detection_signal": "Read-length distribution per kit; N50 versus contig count regression.",
+   "tool_coverage": "NanoPlot/NanoStat; assembly QC",
+   "calibrated": "partial",
+   "residual_gap": "The R values are from bacterial datasets; the equivalent relationship for human genomes at fixed coverage is not published as a fitted model.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-025-11649-z",
+     "pmid": "40389811",
+     "title": "Biases from Oxford Nanopore library preparation kits and their effects on microbiome and genome analysis",
+     "year": 2025,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-018",
+   "stage": "sequencing",
+   "claim": "PCR-based library prep is catastrophic for contiguity in GC-rich genomes and shifts read GC: average assembly N50 fell to 50,936 bp for PCR-based prep versus 3,902,603 bp for native barcoding, and an adapted PCR protocol raised read GC from 58% toward the native 68%.",
+   "quantitative": "PCR-based N50 50,936 bp (17,876-121,875) vs native barcoding 3,902,603 bp (2,570,667-7,255,579); read GC 58% -> 64-66% vs native DNA 68%; PCR prep still gave up to 21 allele differences",
+   "mechanism": "PCR both shortens templates and preferentially amplifies lower-GC fragments, so high-GC loci are underrepresented and the read length distribution collapses.",
+   "failure_mode": "pcr_amplification_bias",
+   "detection_signal": "Read GC distribution versus reference GC; N50 collapse relative to native prep.",
+   "tool_coverage": "Native/ligation library selection; GC-adapted PCR protocols",
+   "calibrated": "no",
+   "residual_gap": "Amplification bias correction is not routinely applied and no calibrated per-locus amplification-dropout probability exists.",
+   "sources": [
+    {
+     "doi": "10.1128/jcm.01569-24",
+     "pmid": "39912668",
+     "title": "Improving Nanopore sequencing-based core genome MLST for global infection control: a strategy for GC-rich pathogens like",
+     "year": 2025,
+     "venue": "Journal of clinical microbiology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-019",
+   "stage": "sequencing",
+   "claim": "ONT ultra-long protocols trade throughput and DNA input for length: UL requires roughly 40x more input DNA (tens of micrograms) than standard ONT, maximum yield occurs only in a narrow N50 window of 90-110 kb, and molecules longer than ~240 kb risk blocking pores at 400 b/s.",
+   "quantitative": "UL DNA input ~40x standard (tens of micrograms); maximum yield at read N50 between 90 and 110 kb; molecules >240 kb risk pore blocking at 400 bases/sec; best PromethION N50 126 kb at 3.85 Mb/pore, 88% occupancy; MinION best 106-147 kb N50 at 3.19-3.89 Mb/pore, >=95% occupancy; Monarch kit gave N50 >190 kb at lower yield",
+   "mechanism": "Ultra-high-molecular-weight DNA is viscous and translocates slowly; long molecules occupy pores for minutes and can stall, so yield is a non-monotone function of input length with an optimum, and the input mass needed to load enough molecules rises steeply.",
+   "failure_mode": "ul_yield_length_tradeoff",
+   "detection_signal": "Read N50 versus yield per pore and pore occupancy over run time; wind_down parameter effects.",
+   "tool_coverage": "FindingNemo/ULK protocols; ONT UL kits; Monarch HMW extraction",
+   "calibrated": "no",
+   "residual_gap": "The optimum N50 window is protocol- and cell-line-specific; there is no predictive model mapping extraction method to achievable N50 for a given sample type.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279943.124",
+     "pmid": "40127929",
+     "title": "An optimized toolkit for high-molecular-weight DNA extraction and ultra-long-read nanopore sequencing using glass beads and hexamminecobalt(III) chloride",
+     "year": 2025,
+     "venue": "Genome research"
+    },
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-020",
+   "stage": "sequencing",
+   "claim": "DNA extraction method, not sample species, determines whether a locus is representable at all: the same species yielded 6.9 Gb with MagAttract extraction versus 492 Gb with a Circulomics kit, and DNA recovery after nuclease treatment fell to 15% for field-collected samples versus >30% for controls.",
+   "quantitative": "6.9 Gb (MagAttract) vs 492 Gb (Circulomics) total bases for the same species; nuclease-treatment recovery >30% (control) vs as low as 15% (field samples); size-selective clean-up recovery 45-80% across runs",
+   "mechanism": "Co-purified inhibitors and DNA damage block polymerase or pore translocation; extraction chemistry determines the fraction of intact, inhibitor-free template, which caps every downstream metric.",
+   "failure_mode": "extraction_method_sets_representability_ceiling",
+   "detection_signal": "Yield per SMRT cell/flow cell versus extraction protocol; nuclease-treatment recovery percentage; GQN.",
+   "tool_coverage": "PacBio ABC controls; GQN (>9 at 10 kb threshold = 90% fragments >10 kb); DNA damage QC assays",
+   "calibrated": "no",
+   "residual_gap": "Yield is not predictable from pre-sequencing QC for difficult sample types; GQN was evaluated as a predictor across 293 extracts and 248 sheared samples but is not a calibrated probability of success.",
+   "sources": [
+    {
+     "doi": "10.3389/fgene.2024.1505839",
+     "pmid": "39845189",
+     "title": "Evaluation of controls, quality control assays, and protocol optimisations for PacBio HiFi sequencing on diverse and challenging samples",
+     "year": 2025,
+     "venue": "Frontiers in genetics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-021",
+   "stage": "sequencing",
+   "claim": "HiFi yield per SMRT cell varies enormously for non-model samples (0-38 Gb against a 30 Gb expectation) and mean HiFi read length fell below 10 kb for all spike-in panel samples against a recommended 15-20 kb insert, so per-read accuracy and length are both set by the wet lab.",
+   "quantitative": "HiFi yield 0-38 Gb per 8M SMRT Cell vs PacBio's stated 30 Gb; mean HiFi read length <10 kb for all spike-in samples vs recommended 15-20 kb; yield CV 23% across three runs of one control; one cell at 32.77% P1 (vs recommended 60-70%) still yielded 19.4 Gb",
+   "mechanism": "Short insert distributions reduce read length; damaged or inhibitor-laden template reduces productive ZMW loading (P1). Both effects are set before sequencing begins.",
+   "failure_mode": "hifi_insert_length_shortfall",
+   "detection_signal": "P1 (productive ZMW) percentage; insert-size distribution; GQN at 10 kb threshold.",
+   "tool_coverage": "PacBio ABC controls; GQN; SMRT Link run QC",
+   "calibrated": "no",
+   "residual_gap": "P1 is a weak predictor of yield (a 32.77% P1 cell still produced 19.4 Gb), so run-level QC does not translate into a per-locus resolvability prior.",
+   "sources": [
+    {
+     "doi": "10.3389/fgene.2024.1505839",
+     "pmid": "39845189",
+     "title": "Evaluation of controls, quality control assays, and protocol optimisations for PacBio HiFi sequencing on diverse and challenging samples",
+     "year": 2025,
+     "venue": "Frontiers in genetics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-022",
+   "stage": "sequencing",
+   "claim": "PacBio HiFi datasets carry residual adapter contamination as a rule rather than an exception: the PacBio Blunt Adapter was found in 53 of 55 public CCS datasets, 152,000 adapter occurrences in total, though never exceeding 0.25% of reads in any dataset.",
+   "quantitative": "adapter present in 53/55 datasets; 152,000 adapter sequences total; <=0.25% of reads per dataset; 89.6% reverse-complement vs 10.4% forward orientation",
+   "mechanism": "Blunt adapters that fail to be trimmed remain internal to a CCS read; because they are a fixed sequence, they seed spurious overlaps and create localised misassemblies at whatever loci the contaminated reads happen to cover.",
+   "failure_mode": "internal_adapter_contamination_hifi",
+   "detection_signal": "BLAST of reads against the adapter panel (>=97% identity, 44/45 bp match); adapter-containing read fraction.",
+   "tool_coverage": "HiFiAdapterFilt; cutadapt",
+   "calibrated": "no",
+   "residual_gap": "Low read-level prevalence conceals concentrated local effect; the assembly-level consequence per contaminated locus is not quantified.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-022-08375-1",
+     "pmid": "35193521",
+     "title": "HiFiAdapterFilt, a memory efficient read processing pipeline, prevents occurrence of adapter sequence in PacBio HiFi reads and their negative impacts on genome assembly",
+     "year": 2022,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-023",
+   "stage": "sequencing",
+   "claim": "ONT adapter and barcode sequence has already propagated into public reference data at scale: 5,782 GenBank accessions carry 13,734 distinct adapter/barcode-accession combinations, 77.6% of them complete chromosomes, and 81% of affected accessions contain at least two distinct ONT sequences.",
+   "quantitative": "5,782 accessions; 13,734 combinations; 77.6% complete chromosomes, 18.1% transcripts, 2.6% plasmids; 81% of affected accessions carry >=2 distinct ONT sequences, 29% carry >=3; one plasmid had a near-perfect 50 nt adapter match",
+   "mechanism": "Untrimmed adapter enters the assembly, is deposited as reference sequence, and then contaminates every downstream analysis that uses that reference \u2014 a one-way propagation from read artifact to representation error.",
+   "failure_mode": "adapter_contamination_in_public_references",
+   "detection_signal": "BLASTn screen against ONT adapter/barcode panel (>=16 nt, >=95% identity, >=80% coverage).",
+   "tool_coverage": "Barbell; dorado trim; NCBI screening (incomplete)",
+   "calibrated": "no",
+   "residual_gap": "Existing deposits are not retroactively cleaned, so downstream alignment against contaminated references will keep producing artifactual calls.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-026-12805-9",
+     "pmid": "41942897",
+     "title": "Systematic detection of Oxford Nanopore adapter and barcode contamination in GenBank",
+     "year": 2026,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-024",
+   "stage": "sequencing",
+   "claim": "Barcode bleeding and mis-trimming are systematic in multiplexed ONT runs: expected single-barcode patterns held in only 83.0% of reads (89% across eight public datasets) and 50.5% for native barcoding, with cross-sample bleeding at 0.056-1.5%, and among retained reads >1000 bp used for assembly, 64,157 Dorado-trimmed reads carried contamination versus 3 with a purpose-built trimmer.",
+   "quantitative": "expected barcode pattern in 83.0% of reads (89% across 8 datasets); native barcoding both-ends pattern in only 50.5%; barcode bleeding 0.056-1.5%; contamination in 64,157 Dorado / 43,705 Flexiplex vs 3 Barbell reads >1000 bp; 44.5% / 40.3% / 0.04% of retained short reads; a public E. coli plasmid revealed 13.1% barcode bleeding; 462 native-kit matches (270 exact across 284 assemblies) in NCBI",
+   "mechanism": "Adapter/barcode ligation is incomplete and chimeric ligation products form; trimmers that search only expected positions leave residual barcode inside reads, which then get assembled and deposited.",
+   "failure_mode": "barcode_bleeding_and_mistrimming",
+   "detection_signal": "Both-ends barcode-pattern rate; residual barcode search inside retained reads; cross-sample read assignment rate.",
+   "tool_coverage": "Barbell; dorado demux; Flexiplex",
+   "calibrated": "no",
+   "residual_gap": "Standard demultiplexers do not report residual-contamination rates, so the contamination is invisible in routine pipelines.",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btag349",
+     "pmid": "42233292",
+     "title": "Barbell reveals and resolves demultiplexing and trimming issues in Nanopore data",
+     "year": 2026,
+     "venue": "Bioinformatics (Oxford, England)"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-025",
+   "stage": "sequencing",
+   "claim": "Chimeric and foldback reads are a small fraction of all reads but a large fraction of the split reads that SV callers actually use: foldbacks are at most 0.61% of all ONT gDNA reads yet ~15-18% of split reads, with chimeras a further ~30-70%, while PacBio HiFi shows virtually none.",
+   "quantitative": "ONT gDNA foldback ~0.55-0.6% of all reads (at most 0.61%) but ~18% of split reads with ~70% chimeric; ONT cDNA 5-15% foldback and ~30-50% chimeric of split reads; direct-cDNA foldback ~10-20% of all reads; PacBio Iso-Seq 0.03%, HiFi/MAS-Seq virtually none; fewer than half of artifactual reads had >11 bp unmapped sequence between segments",
+   "mechanism": "Foldbacks arise when a molecule's complementary strand is read contiguously after the template (a hairpin-like artifact); chimeras arise from ligation of unrelated fragments. Both produce reads whose alignment splits look exactly like a real SV breakpoint.",
+   "failure_mode": "foldback_and_chimeric_read_sv_false_positives",
+   "detection_signal": "Breakpoint within a defined margin of the read midpoint with inverted orientation (foldback signature); recurrent breakpoint positions.",
+   "tool_coverage": "Breakinator; SV caller split-read filters (mostly absent)",
+   "calibrated": "partial",
+   "residual_gap": "Adapter-based detection fails because fewer than half of artifactual reads have >11 bp of unmapped sequence at the junction; most SV callers have no foldback filter.",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-025-12492-y",
+     "pmid": "41495659",
+     "title": "Detecting foldback artifacts in long-reads",
+     "year": 2026,
+     "venue": "BMC genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-026",
+   "stage": "sequencing",
+   "claim": "Read-to-read alignment of HiFi data detects ~0.6% artifact reads, of which chimeras are 0.5% and missing-adapter reads 0.03%, establishing a nonzero floor of structurally misleading reads even in the highest-accuracy long-read data.",
+   "quantitative": "0.6% artifact reads total: 0.5% chimeras, 0.1% from a low-quality run, 0.03% missing adapter",
+   "mechanism": "Missing-adapter reads concatenate two passes of the same molecule; chimeras concatenate different molecules. Both are indistinguishable from real structure at the alignment level.",
+   "failure_mode": "chimera_floor_hifi",
+   "detection_signal": "All-versus-all read alignment discordance; adapter presence at internal positions.",
+   "tool_coverage": "HiFiAdapterFilt; pbmarkdup; assembler chimera filtering",
+   "calibrated": "no",
+   "residual_gap": "A 0.5% chimera rate at 30x coverage means many loci are covered by at least one chimeric read, but per-locus false-breakpoint probability is not modelled.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-019-0217-9",
+     "pmid": "31406327",
+     "title": "Accurate circular consensus long-read sequencing improves variant detection and assembly of a human genome",
+     "year": 2019,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-027",
+   "stage": "sequencing",
+   "claim": "ONT read length distribution is inversely related to R10 chemistry generation in practice: median read length was 6,273 bp on R9.4 versus 2,930 bp on R10.4 in matched runs, and R9.4.1 gave 10.5 Gb versus 5.2 Gb over 72 h, so the accuracy gain of newer chemistry came at a length and throughput cost.",
+   "quantitative": "median read length 6,273 bp (R9.4) vs 2,930 bp (R10.4); overall median 3,580 bp; R9.4.1 10.5 Gb vs combined R10.4.1 5.2 Gb over 72 h; R9.4.1 throughput at least twofold higher than R10.4; median empirical read accuracy 98.8% (R10.4.1) vs 96.8% (R9.4.1)",
+   "mechanism": "The longer R10 pore head that improves homopolymer discrimination also slows translocation and increases the chance of a molecule being rejected, reducing both length and total yield.",
+   "failure_mode": "chemistry_accuracy_vs_length_throughput_tradeoff",
+   "detection_signal": "Matched-sample read length and yield comparison across flow cell chemistries.",
+   "tool_coverage": "NanoPlot; ONT run reports",
+   "calibrated": "na",
+   "residual_gap": "This tradeoff means archival R9 data has better length but worse accuracy, so reanalysis of old datasets is not equivalent to new sequencing in either direction.",
+   "sources": [
+    {
+     "doi": "10.1099/mgen.0.000910",
+     "pmid": "36748454",
+     "title": "Comparison of R9.4.1/Kit10 and R10/Kit12 Oxford Nanopore flowcells and chemistries in bacterial genome reconstruction",
+     "year": 2023,
+     "venue": "Microbial genomics"
+    },
+    {
+     "doi": "10.1099/mgen.0.001246",
+     "pmid": "38713194",
+     "title": "Evaluation of the accuracy of bacterial genome reconstruction with Oxford Nanopore R10.4.1 long-read-only sequencing",
+     "year": 2024,
+     "venue": "Microbial genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-028",
+   "stage": "assembly",
+   "claim": "There is a hard information-theoretic floor on read length below which reconstruction is impossible at any coverage: the critical read length is L_crit = max{longest interleaved repeat, longest triple repeat} + 1, giving 500-3000 bp for real genomes, and the greedy algorithm's requirement (longest repeat + 1) can sit far above that bound \u2014 for human chromosome 19 the lower-bound asymptote L_crit is 2,248 bp while the longest repeat is 4,092 bp.",
+   "quantitative": "L_crit = max{l_interleaved, l_triple} + 1; typical minimum read length 500-3000 bp; for chromosome 19 (hc19) L_crit = 2,248 bp versus longest repeat = 4,092 bp, which is the greedy algorithm's asymptote; critical window width W ~ L_crit^2 / (r + log(G/L_crit)), about 19% of L_crit for hc19; unbridged probability p(l) = exp(-N(L-l+1)/G); read count lower bound N >= G ln(1/2e) / (L - l_interleaved - 1); normalised coverage c = 1/(1 - max{l_triple+1, l_interleaved}/L)",
+   "mechanism": "Reconstruction requires every interleaved repeat to be bridged by a single read and every triple repeat to be all-bridged; below L_crit no amount of coverage supplies the missing adjacency information, so the failure is informational rather than statistical. Greedy overlap assembly is additionally sub-optimal on interleaved repeats, which is why its read-length requirement asymptotes at the longest repeat rather than at L_crit.",
+   "failure_mode": "informational_infeasibility_below_critical_read_length",
+   "detection_signal": "Repeat-length statistics of the target locus versus available read length distribution \u2014 computable a priori from the reference.",
+   "tool_coverage": "MultiBridging / X-phased Multibridging; de Bruijn assemblers implicitly require K > l_triple and K > l_interleaved",
+   "calibrated": "yes",
+   "residual_gap": "The theory assumes uniform sampling and a single reference sequence; it does not yet incorporate non-uniform coverage over repeats, diploidy, or per-base error structure, and has not been operationalised as a per-locus resolvability score on real human loci.",
+   "sources": [
+    {
+     "doi": "10.1186/1471-2105-14-S5-S18",
+     "pmid": "23902516",
+     "title": "Optimal assembly for high throughput shotgun sequencing",
+     "year": 2013,
+     "venue": "BMC bioinformatics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-029",
+   "stage": "assembly",
+   "claim": "The two long-read modalities fail on orthogonal repeat properties, which is why neither alone achieves T2T: long-accurate reads (>10 kb, >99.9%) resolve diverged repeats via variants but cannot span exact repeats, while ultra-long reads (>100 kb, >90-95%) span by length but cannot distinguish near-identical copies.",
+   "quantitative": "LA reads: length >10 kb, accuracy >99.9%. UL reads: length >100 kb, accuracy >90% (Verkko) / >95% (Verkko2). Recommended ~50x LA + 50x UL(>100kb) + 50x parental short reads",
+   "mechanism": "Resolving a repeat requires either (a) a read longer than the repeat plus unique anchors on both sides, or (b) enough per-base accuracy to call the paralogous sequence variants that differentiate copies. Length and accuracy are traded against each other by the chemistry, so the two conditions are met by different data types.",
+   "failure_mode": "modality_complementarity_length_vs_accuracy",
+   "detection_signal": "Repeat length versus repeat identity for the locus, compared against the read length and read accuracy distributions available.",
+   "tool_coverage": "Verkko / Verkko2 (explicitly uses both types); hifiasm(UL); HERRO-corrected simplex as a hybrid",
+   "calibrated": "partial",
+   "residual_gap": "The length/identity plane is not partitioned by any published calibrated model saying which (length, identity) combinations are resolvable with which data mix.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-023-01662-6",
+     "pmid": "36797493",
+     "title": "Telomere-to-telomere assembly of diploid chromosomes with Verkko",
+     "year": 2023,
+     "venue": "Nature biotechnology"
+    },
+    {
+     "doi": "10.1101/gr.280383.124",
+     "pmid": "40389285",
+     "title": "Verkko2 integrates proximity-ligation data with long-read De Bruijn graphs for efficient telomere-to-telomere genome assembly, phasing, and scaffolding",
+     "year": 2025,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-030",
+   "stage": "assembly",
+   "claim": "The identity ceiling for repeat resolution has moved from ~2% divergence to ~0.01%: assemblers historically resolved repeats down to 2% divergence (1% for early HiFi tools), while HiCanu resolves near-identical repeats up to 99.99% identity \u2014 but ~208 Mbp of the human genome sits in repeats >20 kbp at >98% identity, above the older thresholds.",
+   "quantitative": "historical resolvable divergence 2% (1% for early HiFi assemblers); HiCanu ceiling 99.99% identity; ~208 Mbp of human genome in repeats >20 kbp at >98% identity; minimum overlap identity threshold 99% on homopolymer-compressed reads, cross-haplotype cutoff 99.97% (3 differences per 10,000 bp)",
+   "mechanism": "Distinguishing two repeat copies requires the number of differentiating variants within a read to exceed the number of read errors; homopolymer compression removes the dominant error class and thereby lowers the divergence at which copies can be told apart.",
+   "failure_mode": "identity_ceiling_repeat_resolution",
+   "detection_signal": "Repeat-copy pairwise identity at the locus versus the assembler's effective overlap identity threshold.",
+   "tool_coverage": "HiCanu (homopolymer-compressed overlaps, 99% / 99.97% thresholds); hifiasm; Verkko",
+   "calibrated": "partial",
+   "residual_gap": "The ceiling is stated as a global tool property, not as a per-locus probability, and 208 Mbp of the genome remains in the difficult band.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.263566.120",
+     "pmid": "32801147",
+     "title": "HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",
+     "year": 2020,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-031",
+   "stage": "assembly",
+   "claim": "Segmental duplications are the single dominant cause of assembly breaks: SDs account for an estimated 68% of misassemblies and contig breaks in long-read assemblies, 49% of contig ends map to SDs, and 59 of 95 (62%) SD-associated breaks are in copy-number-polymorphic duplications >10 kbp at >98% identity.",
+   "quantitative": "SDs = ~68% of misassemblies and contig breaks; 49% of contig ends map to SDs; 95 contig breaks within SDs for HiCanu (fewest among compared assemblers); 59/95 (62%) are >10 kbp at >98% identity",
+   "mechanism": "Copy-number-polymorphic, high-identity duplications produce assembly-graph nodes whose coverage and sequence are ambiguous between copies, so the assembler either breaks the contig or collapses the copies.",
+   "failure_mode": "segdup_driven_contig_break",
+   "detection_signal": "Contig-end position overlapping an SD annotation; SD length and identity at the break.",
+   "tool_coverage": "HiCanu; SEDEF/SDA SD annotation; Flagger/HMM-Flagger",
+   "calibrated": "no",
+   "residual_gap": "Break probability as a function of SD length and identity is not published as a fitted curve, only as aggregate fractions.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.263566.120",
+     "pmid": "32801147",
+     "title": "HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",
+     "year": 2020,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-032",
+   "stage": "assembly",
+   "claim": "In the HPRC assemblies, resolution failure is strongly graded by repeat class: 98.8% of all repeats and 97.7% of segmental duplications were correctly assembled, but only 95.4% of alpha satellites and 91.5% of HSat2/3 arrays, and misassembled SDs were 3.0x longer (288 kb vs 96.3 kb) and 1.8% more identical (98.9 vs 97.1) than correctly assembled ones.",
+   "quantitative": "correct assembly rates: 98.8% all repeats, 97.7% SDs, 95.4% alpha satellite, 94.3% VNTRs, 94.2% STRs, 91.5% HSat2/3; mis-assembled SDs 288 kb vs 96.3 kb length and 98.9 vs 97.1 identity (1.8% more identical); 2.5% (4.99 of 199 Mb) of lifted SD sequence erroneous by read depth",
+   "mechanism": "Both greater length and greater identity independently reduce the chance that a read spans the repeat or carries enough differentiating variants, so the failure probability rises jointly in (length, identity).",
+   "failure_mode": "repeat_class_graded_resolution_failure",
+   "detection_signal": "Length and identity of the repeat at the locus; read-depth-based error detection on lifted SD sequence.",
+   "tool_coverage": "Flagger (read-depth misassembly detection); HPRC QC pipeline",
+   "calibrated": "partial",
+   "residual_gap": "The 288 kb / 98.9% versus 96.3 kb / 97.1% contrast is the closest published quantity to a per-locus resolvability model, but it is reported as a two-group comparison rather than a fitted probability surface.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-033",
+   "stage": "assembly",
+   "claim": "Assembly gaps and contig ends localise to specific low-complexity sequence contexts, most sharply GA/TC dinucleotide tracts (29.36-fold enrichment), with SDs 35.4% and satellite DNA 22.3% of contig-end breakpoints \u2014 about two-thirds of breaks attributable to large repeats.",
+   "quantitative": "GA/TC tracts 29.36-fold enriched for gaps (1-kbp window with >80% GA/TC within 10 kbp); SDs 35.4% and satellite 22.3% of contig ends; GA/TC plus high-AT account for ~40% of breaks not associated with large repeats; 68,515 simple contig ends across 94 haplotypes (mean 729, median 700 per haplotype); median 141 gaps and 78.4 Mbp missing per trio-based assembly",
+   "mechanism": "GA/TC-rich tracts cause polymerase and pore difficulty producing local coverage dropout, which the assembler reads as a graph discontinuity even though no repeat is present.",
+   "failure_mode": "low_complexity_dinucleotide_gap",
+   "detection_signal": "Local GA/TC or AT fraction in 1-kbp windows within 10 kbp of the contig end; local coverage dropout.",
+   "tool_coverage": "Gap annotation in HPRC QC; assembly-versus-reference alignment gap analysis",
+   "calibrated": "no",
+   "residual_gap": "Distinct from repeat-driven breaks and therefore requires a separate term in any resolvability model.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.277334.122",
+     "pmid": "37164484",
+     "title": "Gaps and complex structurally variant loci in phased genome assemblies",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-034",
+   "stage": "assembly",
+   "claim": "Low-complexity gaps are coverage-remediable while SD-embedded gaps are not: raising HiFi coverage from ~25-30x to 50x is predicted to eliminate about two-thirds of GA/TC gaps, but when the same tracts sit inside segmental duplications, added coverage fails to reduce (or worsens) gap counts.",
+   "quantitative": "~2/3 of GA/TC gaps remedied going from ~30x to 50x (also stated as 25x to 50x); coverage effect reverses sign when the low-complexity tract is SD-embedded",
+   "mechanism": "Coverage dropout is a sampling deficit and is cured by sampling more; ambiguity between near-identical duplicate copies is an information deficit and more reads of the same ambiguous type do not resolve it \u2014 and can strengthen a wrong consensus.",
+   "failure_mode": "coverage_remediable_vs_information_limited_gaps",
+   "detection_signal": "Whether the gap-associated tract overlaps an SD annotation determines the expected response to added coverage.",
+   "tool_coverage": "HPRC gap analysis; coverage titration experiments",
+   "calibrated": "partial",
+   "residual_gap": "This is the single most load-bearing distinction for a predictive resolvability model and rests on one published analysis.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.277334.122",
+     "pmid": "37164484",
+     "title": "Gaps and complex structurally variant loci in phased genome assemblies",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-035",
+   "stage": "assembly",
+   "claim": "Unresolvable inversion polymorphisms have a definable signature: the sites unresolved two or more times across both trio-based and trio-free assemblies are all flanked by SDs >40 kbp (median 228.2 kbp) at median 99.4% identity.",
+   "quantitative": "unresolved inversions flanked by SDs >40 kbp, median 228.2 kbp, median 99.4% identity; trio-based assemblies resolve 78% of inversion polymorphisms vs 68% trio-free; 64% vs 48% of inverted base pairs",
+   "mechanism": "An inversion flanked by long near-identical inverted duplications cannot be traversed unless a read spans a flank entirely, and the two flanks are indistinguishable at 99.4% identity, so the graph has two equally supported paths.",
+   "failure_mode": "inverted_segdup_flanked_inversion_unresolvable",
+   "detection_signal": "Flanking SD length and identity around a candidate inversion; Strand-seq orthogonal orientation evidence.",
+   "tool_coverage": "Strand-seq (orthogonal detection); Verkko/hifiasm trio phasing; targeted reassembly with UL ONT",
+   "calibrated": "partial",
+   "residual_gap": "A concrete threshold (>40 kbp at >99.4% identity) exists but has not been converted into a prospective per-locus flag in routine pipelines.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.277334.122",
+     "pmid": "37164484",
+     "title": "Gaps and complex structurally variant loci in phased genome assemblies",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-036",
+   "stage": "assembly",
+   "claim": "Read length converts into contiguity with a measurable but saturating return: adding 5x ultra-long coverage to a 30x nanopore dataset more than doubled NG50 from 3 Mbp to 6.4 Mbp, and switching from standard to ultra-long ONT reads raised HG002 T2T contigs from 22 to 33.",
+   "quantitative": "NG50 3 Mbp -> 6.4 Mbp on adding 5x UL to 30x; HG002 T2T contigs 22 (standard Simplex) -> 33 (ultra-long); hifiasm(ONT) resolves 9-22 chromosomes T2T from standard Simplex vs 41/46 (HG002), 44/46 (HG02818), 3/5 Arabidopsis, 21/25 zebrafish with UL",
+   "mechanism": "A small ultra-long fraction is disproportionately valuable because contiguity is limited by the longest unspanned repeats; only the tail of the read length distribution can bridge them, so the marginal value of UL coverage is far above its share of bases.",
+   "failure_mode": "ul_fraction_dominates_contiguity",
+   "detection_signal": "Fraction of bases in reads >100 kb; N50 of the UL subset; T2T contig count.",
+   "tool_coverage": "hifiasm(UL/ONT); Verkko/Verkko2; HERRO",
+   "calibrated": "no",
+   "residual_gap": "Published points are discrete data points, not a fitted NG50 = f(N50, UL fraction) curve; the functional form a predictive model needs is not available.",
+   "sources": [
+    {
+     "doi": "10.1038/nbt.4060",
+     "pmid": "29431738",
+     "title": "Nanopore sequencing and assembly of a human genome with ultra-long reads",
+     "year": 2018,
+     "venue": "Nature biotechnology"
+    },
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-037",
+   "stage": "assembly",
+   "claim": "Read length is what makes phasing long-range: ONT phase-set NG50 rose from ~600 kb at read N50 ~22 kb to 29-50 Mb at read N50 ~85 kb, a ~50-80x contiguity gain from a ~4x read-length gain.",
+   "quantitative": "phase set NG50 ~600 kb at read N50 ~22 kb -> 29-50 Mb at read N50 ~85 kb",
+   "mechanism": "A phase block extends only as far as consecutive heterozygous variants are co-observed on single reads; when read length exceeds typical inter-variant spacing, blocks chain rather than terminate, producing a super-linear gain.",
+   "failure_mode": "phase_block_length_readlength_superlinear",
+   "detection_signal": "Read N50 versus phase-set NG50; distribution of inter-variant gap relative to read length.",
+   "tool_coverage": "WhatsHap; LongPhase; Margin; PEPPER-Margin-DeepVariant",
+   "calibrated": "partial",
+   "residual_gap": "The relationship is reported at two read-length points, not as a fitted function of heterozygosity and read length together.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.05.04.722832",
+     "pmid": "42388792",
+     "title": "Determinants of haplotype phasing accuracy in long-read human genome sequencing",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-038",
+   "stage": "phasing",
+   "claim": "Phasing accuracy saturates in coverage far earlier than contiguity: ~20x long-read coverage gives near-optimal phasing accuracy, with additional depth mainly buying phase-set length rather than reducing switch errors.",
+   "quantitative": "improvement rate diminishes above 20x; ~20x sufficient for near-optimal phasing accuracy; at 10x, phased variant pairs decline sharply beyond 100-250 kb separation",
+   "mechanism": "Deciding the phase of two nearby heterozygous variants needs only a handful of spanning reads; extending phase across large gaps needs long reads, not more of them, so accuracy and contiguity have different limiting resources.",
+   "failure_mode": "phasing_coverage_saturation_20x",
+   "detection_signal": "Switch/Hamming error versus coverage curve; phased-pair count versus inter-variant distance at fixed coverage.",
+   "tool_coverage": "WhatsHap; LongPhase; PEPPER-Margin-DeepVariant; PhaseQuality tiering",
+   "calibrated": "partial",
+   "residual_gap": "The 20x figure is genome-average; the coverage needed in low-heterozygosity or difficult regions is higher and not tabulated.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.05.04.722832",
+     "pmid": "42388792",
+     "title": "Determinants of haplotype phasing accuracy in long-read human genome sequencing",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-039",
+   "stage": "phasing",
+   "claim": "Phasing error is dominated by reference representation, not by the sequencing platform: aligning to T2T rather than GRCh38 cut mean phasing error from 1.1-1.3% to <=0.37% in non-difficult regions, and reduced the number of OMIM genes with >1% error from 311-334 to 56-181 (HG002) and 308-311 to 30-45 (HG005).",
+   "quantitative": "mean phasing error 1.1-1.3% (GRCh38) -> <=0.37% (T2T) in non-difficult regions; OMIM genes with >1% error: HG002 311 (ONT) / 334 (HiFi) on GRCh38 -> 56 / 181 on T2T; HG005 308-311 -> 30-45; 11 (HG002) and 13 (HG005) OMIM genes exceeded 25% error on GRCh38; with N50 ~85 kb reads on T2T, error <=0.08% (non-difficult) and 0.11-0.65% (difficult)",
+   "mechanism": "False duplications and missing sequence in GRCh38 cause reads from one locus to align to the wrong paralog, mixing haplotypes; the resulting phase error is a property of the reference, so it recurs identically across samples and platforms.",
+   "failure_mode": "reference_induced_phasing_error",
+   "detection_signal": "Same-sample phasing error against two references; per-gene error rate change on reference swap.",
+   "tool_coverage": "PhaseQuality tiers (LowQ/MediumQ capture 82-99% of ONT and 91-99% of PacBio errors); WhatsHap/LongPhase/PMDV",
+   "calibrated": "partial",
+   "residual_gap": "Systematic across samples, which means it inflates apparent per-sample phasing quality metrics uniformly and is not caught by internal consistency checks.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.05.04.722832",
+     "pmid": "42388792",
+     "title": "Determinants of haplotype phasing accuracy in long-read human genome sequencing",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-040",
+   "stage": "phasing",
+   "claim": "Assembly-based and alignment-based phasing fail differently and assembly is worse at long range: assembly-based phasing error exceeded 30% at extended variant distances (reaching 100% beyond 50 kb at one locus) where alignment-based phasing on T2T stayed under 1%, with assembly showing 3-6-fold higher mean gene-level error in OMIM genes.",
+   "quantitative": "assembly-based error >30% at extended distances vs <1% alignment-based on T2T; 100% error beyond 50 kb at one locus; assembly 3-6-fold higher mean gene-level OMIM error; alignment better in 10-14% of OMIM genes (mean ~30% improvement) versus assembly better in at most 1.4%",
+   "mechanism": "An assembly commits to one contiguous haplotype path; a single mis-traversal at a repeat flips the phase for everything downstream, so error accumulates with distance. Read-based phasing localises the decision and cannot propagate a single mistake indefinitely.",
+   "failure_mode": "assembly_phase_switch_propagation",
+   "detection_signal": "Phasing error as a function of inter-variant distance, compared between assembly-derived and read-derived phase.",
+   "tool_coverage": "Verkko/hifiasm trio and Hi-C phasing; WhatsHap/LongPhase/PMDV; PhaseQuality",
+   "calibrated": "partial",
+   "residual_gap": "Directly contradicts the common assumption that a haplotype-resolved assembly is the phasing gold standard; the distance-dependence is not represented in assembly QC metrics.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.05.04.722832",
+     "pmid": "42388792",
+     "title": "Determinants of haplotype phasing accuracy in long-read human genome sequencing",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-041",
+   "stage": "phasing",
+   "claim": "Switch error scales inversely with local heterozygous-variant density, which is why satellite and acrocentric regions phase worst: over 75% of switch errors in 1-Mbp phased segments fall in centromeric satellite, and trio-free phasing concordance drops from 98% (metacentric/submetacentric) to 94% (acrocentric).",
+   "quantitative": ">75% of misphased blocks map to centromeric satellite; phasing concordance 98% (metacentric/submetacentric) vs 94% (acrocentric)",
+   "mechanism": "Phasing needs uniquely mappable heterozygous SNVs; satellite arrays have both low SNV density and poor unique mappability, so consecutive informative sites are separated by more than a read length and the phase link breaks.",
+   "failure_mode": "low_heterozygosity_switch_error",
+   "detection_signal": "Density of uniquely mappable heterozygous SNVs per kb at the locus; distance to nearest informative site.",
+   "tool_coverage": "Trio/Strand-seq/Hi-C phasing; Verkko Rukki; Graphasing",
+   "calibrated": "partial",
+   "residual_gap": "A quantitative switch-error-versus-heterozygosity function is not published; only the categorical satellite/acrocentric contrast is.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.277334.122",
+     "pmid": "37164484",
+     "title": "Gaps and complex structurally variant loci in phased genome assemblies",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-042",
+   "stage": "phasing",
+   "claim": "Human heterozygosity itself is the limiting signal: heterozygous sites occur at <0.1% (fewer than 1 variant per kbp), which is below the per-base error rate of uncorrected long reads (5-15%), so haplotype separation is impossible without either HiFi-level accuracy or read-level error correction.",
+   "quantitative": "heterozygosity <0.1% (<1 variant per 1 kbp); noisy long-read error rate 5-15%; HiFi error rate <1%; contig contiguity from trio binning 1.2 Mb (noisy reads) vs 17 Mb (HiFi)",
+   "mechanism": "Distinguishing two haplotypes requires the density of true differences within a read to exceed the density of errors. When error density exceeds variant density by orders of magnitude, no amount of coverage separates the haplotypes locally.",
+   "failure_mode": "heterozygosity_below_error_rate",
+   "detection_signal": "Ratio of local heterozygous variant density to per-read error rate; count of informative positions (>=2 alleles each with >=3 reads).",
+   "tool_coverage": "hifiasm (informative-position definition); HERRO/DeepConsensus read correction; HiCanu",
+   "calibrated": "yes",
+   "residual_gap": "This ratio is the cleanest available a-priori resolvability criterion and is directly computable per locus, but is not exposed as a score by any tool.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-020-01056-5",
+     "pmid": "33526886",
+     "title": "Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm",
+     "year": 2021,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1101/gr.263566.120",
+     "pmid": "32801147",
+     "title": "HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",
+     "year": 2020,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-043",
+   "stage": "phasing",
+   "claim": "Read-level error correction is what lets ONT simplex reach HiFi-class phasing behaviour, and correction-only coverage matters independently of assembly coverage: T2T contigs rose from 15 (45x) to 21 (63x) to 28 (71x) as correction coverage increased at fixed assembly input, with NG50 reaching 146 Mb at 71x.",
+   "quantitative": "correction coverage 45x -> 15, 63x -> 21, 71x -> 28 T2T contigs/scaffolds; NG50 146 Mb at 71x, 90-130 Mb at ~35x; informative position = >=2 distinct bases each seen >=3 times; overcorrection only 1.5 bases per Mb; corrected reads reach up to Q40; using only reads >90 kb raised T2T contigs from 4 to 7",
+   "mechanism": "Correction works by finding other reads covering the same haplotype at informative positions; deeper correction coverage means more true haplotype-mates per read, so residual error falls and the assembler can separate near-identical copies.",
+   "failure_mode": "correction_coverage_distinct_from_assembly_coverage",
+   "detection_signal": "Post-correction per-read QV; residual error rate in satellite/SD regions versus the rest of the genome.",
+   "tool_coverage": "HERRO; PECAT; DeepConsensus; Verkko/hifiasm downstream",
+   "calibrated": "no",
+   "residual_gap": "Even after correction, error is elevated 4.7x in centromeric satellite and SD (11.8 vs 2.5 errors per 10 kb, mostly non-homopolymer indels), so correction does not equalise resolvability across the genome.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-026-10563-y",
+     "pmid": "42045451",
+     "title": "Telomere-to-telomere assembly using HERRO-corrected Nanopore Simplex reads",
+     "year": 2026,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-044",
+   "stage": "assembly",
+   "claim": "Assembly contiguity saturates at ~35x high-accuracy long-read coverage and ~30x ultra-long coverage, and 10x UL added on top of 35x plateaued HiFi beats 45x HiFi alone \u2014 the recommended minimum being >=20x HiFi/Duplex plus 15-20x UL per haplotype plus 10x long-range data.",
+   "quantitative": "HQLR (HiFi/Duplex) contiguity plateau >35x; ULONT plateau >30x; 10x ULONT + 35x HQLR beats 45x HQLR-only; gene completeness saturates ~35x (HQLR-only) and 30-40x (with ULONT); Omni-C phasing saturates at 10x; recommended >=20x HQLR + 15-20x ULONT/haplotype + 10x long-range; Duplex reads twice as long as HiFi so half as many reads per unit coverage",
+   "mechanism": "Beyond the plateau, added coverage of the same read-length class supplies redundant information about already-resolved regions while the unresolved regions remain length-limited; only a different data type moves the limit.",
+   "failure_mode": "coverage_plateau_and_data_type_complementarity",
+   "detection_signal": "NG50 / T2T contig count versus coverage titration per data type.",
+   "tool_coverage": "hifiasm; Verkko/Verkko2; Omni-C/Hi-C scaffolding",
+   "calibrated": "partial",
+   "residual_gap": "These are the most directly usable numbers for a resolvability model but come from two samples (I002C, HG002); the plateau is genome-heterozygosity dependent.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-024-03452-y",
+     "pmid": "39696427",
+     "title": "Evaluating data requirements for high-quality haplotype-resolved genomes for creating robust pangenome references",
+     "year": 2024,
+     "venue": "Genome biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-045",
+   "stage": "assembly",
+   "claim": "ONT Duplex coverage also saturates (NG50 stops improving beyond 50x) but UL coverage keeps paying: at fixed Duplex coverage, raising UL coverage from 30x to 70x increased T2T contig count.",
+   "quantitative": "NG50 saturation at 50x Duplex; T2T contig count increases from 30x to 70x UL coverage; MBG minimum node coverage parameter tuned to depth (2 at 20x, 3 at 40x, 4 at >40x); ambiguous graph path resolved only when best path has >=2x the UL read support of the next best",
+   "mechanism": "Duplex coverage improves consensus accuracy which saturates; UL coverage improves the probability that some read spans each remaining repeat, which continues to improve because the spanning probability is exponential in coverage for a fixed length deficit.",
+   "failure_mode": "duplex_saturates_ul_does_not",
+   "detection_signal": "Separate coverage-titration curves for the accurate and ultra-long components.",
+   "tool_coverage": "Verkko; MBG; hifiasm(UL)",
+   "calibrated": "partial",
+   "residual_gap": "The UL curve's own saturation point above 70x is not established.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279334.124",
+     "pmid": "39505490",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-046",
+   "stage": "assembly",
+   "claim": "ONT-Duplex-only diploid assemblies are measurably worse than HiFi+UL at phasing despite comparable consensus: QV is 5 points lower (99.9997% vs 99.9999%) and Hamming error ~4x higher.",
+   "quantitative": "QV 99.9997% (Duplex) vs 99.9999% (HiFi+UL), a 5-point QV gap; Hamming error ~4-fold higher for Duplex",
+   "mechanism": "Duplex reads are accurate but not ultra-long, so long-range haplotype linkage is weaker; global phase assignment (Hamming error) degrades more than local consensus does.",
+   "failure_mode": "duplex_only_phasing_deficit",
+   "detection_signal": "Hamming versus switch error decomposition for matched Duplex and HiFi+UL assemblies.",
+   "tool_coverage": "Verkko; Merqury/yak hamming and switch error",
+   "calibrated": "no",
+   "residual_gap": "Whether HERRO-corrected simplex closes this gap at matched coverage is not directly benchmarked against HiFi+UL.",
+   "sources": [
+    {
+     "doi": "10.1101/2024.03.15.585294",
+     "pmid": "38529488",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "bioRxiv : the preprint server for biology"
+    },
+    {
+     "doi": "10.1101/gr.279334.124",
+     "pmid": "39505490",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-047",
+   "stage": "assembly",
+   "claim": "Variant calling has much lower coverage requirements than assembly, and the two have different plateaus: HiFi SNV precision/recall plateau at ~10x (0.99/0.98) and SNV F1 above 15x, HiFi indel F1 plateaus at ~12x (0.65) versus ONT at ~20x (0.56), while phased assembly generation needs at least 15-20x.",
+   "quantitative": "HiFi SNV precision 0.99, recall 0.98 plateau at ~10x; SNV F1 ~0.96 plateau above 15x; HiFi indel F1 0.65 plateau at ~12x; ONT indel F1 0.56 plateau at ~20x; ONT indel recall deficit vs HiFi 0.28 (<=12x) and 0.35 (>12x); assembly-based calling needs >=12x for recall comparable to read-based; performance degrades markedly at <=8x; phased assembly needs >=15-20x; at 15x assembly-based methods recover 500 Mbp (insertions) and 383 Mbp (deletions) more genome than read-based",
+   "mechanism": "Calling a variant requires enough reads at one site; assembling requires enough reads to establish overlaps across a whole repeat structure, which is a global rather than local requirement.",
+   "failure_mode": "distinct_coverage_thresholds_calling_vs_assembly",
+   "detection_signal": "Downsampling curves for read-based versus assembly-based calling at matched coverage.",
+   "tool_coverage": "DeepVariant, Clair3, PEPPER; Sniffles, pbsv, DELLY; hifiasm/Verkko assembly-based calling",
+   "calibrated": "partial",
+   "residual_gap": "Assembly-based calling produces grossly inflated indel counts at low coverage (8,105,758 ONT indel insertions at 5x versus 1,137,763 at 30x; 1,145,880 versus 444,045 for HiFi), so low-coverage assembly-based pipelines fail loudly in one metric and silently in others.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.278070.123",
+     "pmid": "38190646",
+     "title": "Whole-genome long-read sequencing downsampling and its effect on variant-calling precision and recall",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-048",
+   "stage": "assembly",
+   "claim": "Coverage-based failure detection is itself calibrated only for large events: HMM-Flagger recall for synthetic misassemblies is 96.58% (143/146) at 320 kb but 72.92% at 40 kb, and F1 drops only marginally from 78.4% to 75.1% when HiFi coverage halves from 40x to 20x.",
+   "quantitative": "recall 96.58% (143/146) at 320 kb misassembly vs 72.92% at 40 kb; F1 78.4% (40x) -> 75.1% (20x); HMM-Flagger F1 78.4% vs Flagger 58.9% vs NucFlag 57.5% on HiFi; recall by platform 82.8% (HiFi), 72.3% (ONT-R10), 69.3% (ONT-R9); window 16 kb (HiFi/ONT-R10), 8 kb (ONT-R9); Dup state allowed only if high-MAPQ coverage fraction <0.25, Col state only if >0.75",
+   "mechanism": "Detection works by finding coverage deviations relative to expectation; a short misassembly perturbs too few windows to be distinguishable from coverage noise, so detection sensitivity scales with event size.",
+   "failure_mode": "misassembly_detection_size_floor",
+   "detection_signal": "Read-depth deviation plus high-MAPQ coverage fraction, in windows sized to the platform.",
+   "tool_coverage": "HMM-Flagger; Flagger; NucFlag",
+   "calibrated": "partial",
+   "residual_gap": "Small (<40 kb) misassemblies \u2014 the size class most likely to fall inside a single gene \u2014 are the least detectable, which is exactly the wrong sensitivity profile for clinical use.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-049",
+   "stage": "assembly_qc",
+   "claim": "Assembly quality improved measurably between HPRC releases and the improvement was concentrated in the hardest sequence: HiFi-based average unreliability fell from 0.94% to 0.38%, false-duplication unreliability from 0.62% to 0.22%, with the largest gains in segmental duplications above ~99% identity.",
+   "quantitative": "HiFi average unreliability 0.94% -> 0.38%; false-duplication unreliability 0.62% -> 0.22%; ONT conservative-set unreliability 0.66% -> 0.16%; unreliability across six HG002 assemblies 1.37% to 0.03% (HiFi) and 3.28%-2.09% unfiltered / 1.07%-0.36% conservative (ONT-R10); improvement concentrated in SDs >99% identity",
+   "mechanism": "Better read accuracy and assembler graph handling reduced the rate at which near-identical duplicate copies get duplicated or collapsed; the residual is concentrated where identity is highest.",
+   "failure_mode": "false_duplication_and_collapse",
+   "detection_signal": "Read-depth-based unreliability fraction stratified by SD identity; MAPQ-weighted coverage.",
+   "tool_coverage": "Flagger / HMM-Flagger; Merqury false-duplication k-mer analysis",
+   "calibrated": "partial",
+   "residual_gap": "Unreliability is reported as a genome fraction, not a per-locus posterior, so an assembly consumer cannot ask 'is this gene reliable' without rerunning the tool.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-050",
+   "stage": "assembly_qc",
+   "claim": "Reference-free k-mer QC is the only assembly-error estimator that does not inherit the reference's own errors, and it changes the answer materially: mapping-based QV estimation gave QV 34.1 while excluding 212.2 Mbp of the assembly for coverage reasons, and Merqury detected 10.8 million artificially duplicated k-mers in a Canu assembly plus 42.7 Mbp of uncollapsed homozygous sequence.",
+   "quantitative": "mapping-based approach: 2.1 million error bases, QV 34.1, 212.2 Mbp excluded; Merqury found 10.8 million artificially duplicated k-mers and 42.7 Mbp uncollapsed homozygous sequence; unpolished Canu QV 29.3; Merqury 14.9 CPU h vs 338.3 CPU h for mapping-based; QUAST reported 349 misassemblies against T2T truth but 23,541 against GRCh38 for the same assembly",
+   "mechanism": "Mapping-based QV cannot evaluate regions where reads do not map confidently \u2014 exactly the regions most likely to be wrong \u2014 so it excludes the hard cases and reports an optimistic genome-average.",
+   "failure_mode": "reference_dependent_qc_blind_spot",
+   "detection_signal": "Fraction of assembly excluded from QV estimation; k-mer-based duplicated/missing k-mer counts.",
+   "tool_coverage": "Merqury; yak; QUAST (reference-dependent, misleading against a wrong reference)",
+   "calibrated": "partial",
+   "residual_gap": "QV is an average over the assembly and does not localise error; the 23,541-versus-349 QUAST discrepancy shows reference-based misassembly counts are dominated by reference error, not assembly error.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome biology"
+    },
+    {
+     "doi": "10.1038/s41592-020-01056-5",
+     "pmid": "33526886",
+     "title": "Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm",
+     "year": 2021,
+     "venue": "Nature methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-051",
+   "stage": "assembly_qc",
+   "claim": "Phase-block metrics are threshold-dependent and can be traded against each other, so a reported switch error rate is not comparable across studies: tightening the switch threshold on one Canu assembly cut NG50 phase blocks from 100 kbp to 33 kbp while reducing switch error from 3.4% to 0.47%.",
+   "quantitative": "phase block NG50 100 kbp -> 33 kbp with switch error 3.4% -> 0.47%; TrioCanu phase blocks NG50 3.6/5.5 Mbp at 0.3% switch; FALCON-Unzip 3.1/2.5 Mbp at 0.3%; HiCanu F1 phase block NG50 7.62 Mbp at 0.03%/0.02% switch; TrioCanu 13.9/21.39 Mbp paternal/maternal; HPRC average switch 0.67% and Hamming 0.79%; Verkko2 median switch/hamming <0.6%, HG002 Hi-C hamming 0.39% equal to trio",
+   "mechanism": "Breaking a phase block at every ambiguous junction lowers the measured switch rate by definition, because switches can only be counted within blocks. Any switch error rate must be read together with the block length it was measured over.",
+   "failure_mode": "phase_metric_threshold_gaming",
+   "detection_signal": "Joint reporting of phase block NG50 and switch/Hamming error; sensitivity of both to the switch threshold.",
+   "tool_coverage": "Merqury (hap-mer based switch/Hamming); yak; trio and Hi-C phasing evaluation",
+   "calibrated": "no",
+   "residual_gap": "There is no community convention fixing the block-length regime at which switch error is quoted, making cross-paper comparison unreliable.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome biology"
+    },
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1101/gr.280383.124",
+     "pmid": "40389285",
+     "title": "Verkko2 integrates proximity-ligation data with long-read De Bruijn graphs for efficient telomere-to-telomere genome assembly, phasing, and scaffolding",
+     "year": 2025,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-052",
+   "stage": "assembly_qc",
+   "claim": "Manual curation still finds errors that automated QC misses even in flagship assemblies: T2T-CHM13 polishing corrected 4 large and 993 small errors, and T2T-Y required 1,520 small and 10 large corrections over four rounds, with T2T-CHM13's final consensus at ~1 error per 10 Mbp (Q67-Q73).",
+   "quantitative": "T2T-CHM13: 4 large and 993 small errors corrected; ~1 error per 10 Mbp consensus accuracy, estimated Q67-Q73; 0.3% of assembly length covered by potential issues versus 8% for GRCh38; 99.86%-99.99% of assembly within 3 SD of mean coverage; 644/647 BACs resolved at >99.99% identity; T2T-Y: 1,520 small and 10 large errors over four polishing rounds, error rate <1 per 10 Mb (Q73.8)",
+   "mechanism": "Automated polishers converge to a self-consistent consensus that can still be systematically wrong where all reads share the same error; only orthogonal data (BACs, alternative platforms) or human inspection breaks the tie.",
+   "failure_mode": "residual_error_after_automated_polishing",
+   "detection_signal": "Coverage-outlier regions; orthogonal BAC/platform validation; multi-platform variant concordance.",
+   "tool_coverage": "Merqury; Flagger; manual curation; BAC validation",
+   "calibrated": "no",
+   "residual_gap": "Manual curation does not scale to population-scale assembly production, so per-assembly reliability at this level is not achievable routinely.",
+   "sources": [
+    {
+     "doi": "10.1126/science.abj6987",
+     "pmid": "35357919",
+     "title": "The complete sequence of a human genome",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    },
+    {
+     "doi": "10.1038/s41586-023-06457-y",
+     "pmid": "37612512",
+     "title": "The complete sequence of a human Y chromosome",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-053",
+   "stage": "assembly_qc",
+   "claim": "Collapsed-repeat detection depends on heterozygous-SNP clustering and is therefore blind in homozygous regions: hifiasm's criterion requires clusters >5 kb with >=10 SNPs at >=1 SNP/kb and per-allele support >=75% of average coverage, and collapse counts differ by orders of magnitude between assemblers (3-6 for HiCanu/hifiasm versus >100 for Falcon/Peregrine).",
+   "quantitative": "collapse criterion: cluster >5 kb AND >=10 heterozygous SNPs AND density >=1 SNP/kb, merged if gap <=10 kb, per-allele support >=75% of average coverage; mouse 4 (HiCanu), 6 (hifiasm), >100 (Falcon, Peregrine); maize 3 (hifiasm), 9 (HiCanu), >100 (Falcon, Peregrine); purge_dups overcompressed a strawberry assembly and cut BUSCO completeness by 5%",
+   "mechanism": "A collapsed duplication is detected by the excess heterozygosity it creates; in a homozygous or low-diversity region there is no excess heterozygosity to detect, so collapse is invisible.",
+   "failure_mode": "collapse_detection_blind_in_homozygous_regions",
+   "detection_signal": "Clusters of heterozygous SNPs with per-allele support near half of expected coverage; read depth ~2x expected.",
+   "tool_coverage": "hifiasm/HiCanu internal collapse detection; purge_dups (can overcorrect); Merqury; Flagger",
+   "calibrated": "no",
+   "residual_gap": "Inbred, low-heterozygosity, or homozygous-by-descent samples \u2014 including consanguineous clinical cases \u2014 are precisely where collapse detection fails.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-020-01056-5",
+     "pmid": "33526886",
+     "title": "Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm",
+     "year": 2021,
+     "venue": "Nature methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-054",
+   "stage": "alignment",
+   "claim": "Read-level accuracy determines paralog assignment, and this is where segmental duplications convert into variant errors: at 99.8% HiFi accuracy, ambiguous local read-to-PSV alignments occur in 1.7% of cases versus 15.6% for CLR reads, and paralog-aware realignment raised HiFi read fraction at MAPQ>=10 within SDs from 65.7% to 80.6% and variant recall in SDs from 0.833 to 0.945 (0.253 to 0.716 in the highest-identity SDs).",
+   "quantitative": "ambiguous local read-PSV alignment 1.7% (CCS) vs 15.6% (CLR); MAPQ>=10 fraction in SDs 65.7% -> 80.6%; recall in SDs 0.833 -> 0.945 at MQ10; in very-high-identity SDs recall 0.253 -> 0.716 at precision 0.994-0.998; 18,291 additional SNVs called on HG002; HiFi mappability 97.8% vs 94.8% for short reads",
+   "mechanism": "Paralogous sequence variants are the only signal distinguishing duplicate copies; each read error is a chance to misread a PSV, so misassignment probability rises steeply with per-read error rate at fixed paralog identity.",
+   "failure_mode": "paralog_misassignment_from_read_error",
+   "detection_signal": "Fraction of reads with ambiguous PSV support; MAPQ distribution within SD annotations.",
+   "tool_coverage": "DuploMap (paralog-aware realignment); minimap2/winnowmap; ctyper (pangenome copy-number genotyping)",
+   "calibrated": "partial",
+   "residual_gap": "Even after paralog-aware realignment, recall in the highest-identity SDs is 0.716, so a substantial fraction of duplicated medically relevant sequence remains inaccessible.",
+   "sources": [
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications",
+     "year": 2020,
+     "venue": "Nucleic acids research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-055",
+   "stage": "clinical",
+   "claim": "The clinical cost of unresolved paralogy is quantified: 13.8% (17,561) of pathogenic variants submitted by a clinical laboratory were challenging for short reads, and masking falsely duplicated reference sequence raised short-read sensitivity in affected genes from 8% to 100%.",
+   "quantitative": "13.8% (17,561) of clinical-lab pathogenic variants hard for short reads; masking false duplications raised Illumina-bwamem-GATK sensitivity from 8% to 100% in affected genes; hs37d5 decoy eliminated 1,272 false positives but introduced 78 false negatives; 273 of 395 candidate medically relevant genes fully resolved into the CMRG benchmark; 225/226 SD variants confirmed by long-range PCR/Sanger; homopolymers >20 bp dominate FP/FN",
+   "mechanism": "A falsely duplicated reference region splits reads between two copies, halving apparent coverage and depressing allele fraction below caller thresholds, producing a complete sensitivity failure that is invisible to standard QC.",
+   "failure_mode": "reference_false_duplication_clinical_false_negative",
+   "detection_signal": "Coverage halving at a locus with a paralogous copy elsewhere; sensitivity change on masking the duplicate.",
+   "tool_coverage": "CMRG benchmark (GIAB); reference masking; decoy sequences (trade FP for FN)",
+   "calibrated": "partial",
+   "residual_gap": "The full resolution criterion required assembly coverage of gene body plus 20 kb flanks and complete traversal of overlapping SDs in a single contig per haplotype \u2014 a demanding standard only 273 of 395 candidate genes met.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-056",
+   "stage": "clinical",
+   "claim": "Difficulty is concentrated in indel size and homopolymer length in a way that is directly clinically consequential: HiFi-DeepVariant recall for indels >15 bp fell from 99.5% (easy benchmark) to 84.9% (challenging medically relevant genes) with precision 99.9% to 94.2%, and homopolymers >20 bp dominate both false positives and false negatives.",
+   "quantitative": "recall for indels >15 bp: 99.5% -> 84.9% (17.2% decrease); precision 99.9% -> 94.2% (3.9% decrease); 11% of CMRG indels are >15 bp vs 3.5% in v4.2.1; perfect and imperfect homopolymers >20 bp account for a majority of FP and FN; QV>50 assembly gives SNV >99.7% and INDEL >97% concordance",
+   "mechanism": "Larger indels require the read to be correctly aligned across the whole event; in a homopolymer or tandem repeat there are multiple equally scoring alignments, so the indel length is systematically miscalled in the same direction across reads.",
+   "failure_mode": "large_indel_and_long_homopolymer_calling_failure",
+   "detection_signal": "Indel size distribution at the locus; presence of homopolymers >20 bp; alignment ambiguity score.",
+   "tool_coverage": "CMRG benchmark; DeepVariant/DeepPolisher; medaka",
+   "calibrated": "partial",
+   "residual_gap": "The 84.9% recall figure is for the best available platform-caller combination, so a ~15% false-negative rate for larger indels in difficult genes is the current state of the art, not a tool-selection artifact.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-057",
+   "stage": "clinical",
+   "claim": "Nanopore's residual weakness is specifically indel calling in repetitive context, and it is severe enough to matter clinically: nanopore SNP F1 in 11 bp+ homopolymers is 0.88 versus 0.998 (Illumina) and 0.984 (HiFi), and in tandem repeat/homopolymer regions ONT indel F1 collapses from 0.97 to 0.54.",
+   "quantitative": "nanopore SNP F1 0.88 in 11bp+ homopolymers vs 0.998 (Illumina) and 0.984 (HiFi); in tandem repeat and homopolymer regions ONT SNP F1 0.998 -> 0.9748 and INDEL F1 0.97 -> 0.54; in segmental duplications SNP F1 0.94 (Illumina) vs 0.99 (HiFi) vs 0.98 (ONT); at 10% allele frequency in 90x HG003 ONT there were 20x more erroneous than true variants",
+   "mechanism": "Nanopore run-length inference error is systematic in homopolymer context, so it produces the same wrong length across reads; consensus reinforces rather than removes it, whereas short reads that align uniquely at the same locus do not share the error.",
+   "failure_mode": "ont_indel_failure_in_repeats",
+   "detection_signal": "Indel F1 stratified by homopolymer length and tandem-repeat annotation.",
+   "tool_coverage": "PEPPER-Margin-DeepVariant; Clair3; DeepVariant; medaka",
+   "calibrated": "partial",
+   "residual_gap": "The 0.54 indel F1 in repeats means ONT-only clinical pipelines cannot be relied on for indel calls in repetitive medically relevant sequence, even at high coverage.",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-021-01299-w",
+     "pmid": "34725481",
+     "title": "Haplotype-aware variant calling with PEPPER-Margin-DeepVariant enables high accuracy in nanopore long-reads",
+     "year": 2021,
+     "venue": "Nature methods"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-058",
+   "stage": "clinical",
+   "claim": "Long reads dominate short reads for structural variation by a wide margin and saturate SV discovery at lower coverage: LRS deletion discovery F1 was 85.0-93.5% versus 55.9-60.9% for short reads and insertion F1 80.8-90.2% versus 25.9-32.1%, with LRS saturating at ~30-fold versus >70x for SRS; short-read SV false discovery reaches 85% with 30-70% sensitivity.",
+   "quantitative": "LRS deletion F1 85.0% and 93.5% vs SRS 55.9% and 60.9%; LRS insertion F1 80.8% and 90.2% vs SRS 25.9% and 32.1% (~3-fold); LRS SV discovery saturates ~30-fold vs >70x for SRS; Revio+DeepVariant highest overall T2T F1 at 99.3%; short-read SV FDR up to 85%, sensitivity 30-70%; heterozygous variants need 1.5-2x higher coverage than homozygous for comparable recall; only Revio exceeded short-read performance for SD/low-mappability indels (93.48%, 93.21% vs 85-89%)",
+   "mechanism": "SV detection needs a read to span or cross the breakpoint with unique anchors; short reads mostly cannot, so short-read SV calls rely on indirect signal that is easily mimicked by mapping artifacts.",
+   "failure_mode": "short_read_sv_false_discovery",
+   "detection_signal": "Concordance between platforms; SV discovery F1 versus coverage curve per platform.",
+   "tool_coverage": "Sniffles, pbsv, sawfish, cuteSV; DeepVariant/DRAGEN for small variants",
+   "calibrated": "partial",
+   "residual_gap": "The heterozygous-variant coverage penalty (1.5-2x) means clinical de novo and mosaic detection is systematically harder than the headline recall figures imply.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-026-04048-4",
+     "pmid": "41952156",
+     "title": "Benchmarking of sequencing technologies defines optimal strategies for genetic variants detection in a human genome",
+     "year": 2026,
+     "venue": "Genome biology"
+    },
+    {
+     "doi": "10.3389/fgene.2025.1610026",
+     "pmid": "40672393",
+     "title": "Get ready for short tandem repeats analysis using long reads-the challenges and the state of the art",
+     "year": 2025,
+     "venue": "Frontiers in genetics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-059",
+   "stage": "alignment",
+   "claim": "Aligner choice alone produces large apparent SV differences, which is a systematic (reproducible per aligner) rather than random error source: 26.86% of SVs were supported by only 1 of 4 mappers, and 84.79% of single-mapper singletons did not validate against PacBio, while 4-mapper-supported SVs validated at 87.13%.",
+   "quantitative": "26.86% of SVs supported by only 1 of 4 mappers; single-mapper singleton PacBio non-overlap 84.79%; validation rate by mapper support: 15.21% (1), 31.81% (2), 43.09% (3), 87.13% (4); mapper-specific insertion enrichment 13.23% vs <2%; per-center coverage 24.37x/26.33x/36.33x and insert size 321.55/318.53/399.12 bp; SV count vs insert size cor=0.26 (p=0.028) but vs coverage cor=0.12 (p=0.33)",
+   "mechanism": "Each aligner resolves ambiguous placements with a different heuristic, so within one aligner the wrong placement is reproducible across reads and samples \u2014 it behaves like a real variant rather than like noise.",
+   "failure_mode": "aligner_specific_systematic_sv_artifact",
+   "detection_signal": "Cross-aligner concordance count per SV call; validation rate as a function of mapper support.",
+   "tool_coverage": "Multi-aligner consensus (Bowtie2/BWA-MEM/Stampy/Isaac); long-read orthogonal validation",
+   "calibrated": "yes",
+   "residual_gap": "Mapper-support count is one of the few genuinely calibrated signals available \u2014 validation rate rises monotonically 15.21% -> 87.13% with support \u2014 but it requires running multiple aligners and is not part of standard pipelines.",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-021-02558-x",
+     "pmid": "34930391",
+     "title": "Hidden biases in germline structural variant detection",
+     "year": 2021,
+     "venue": "Genome biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-060",
+   "stage": "variant_representation",
+   "claim": "Reference representation error, not sequencing, drives a large share of apparent variation: switching to T2T-CHM13 cut homozygous SV calls across 17 individuals from 5,147 to 2,260, halved apparent inversions (mean 26 per genome on GRCh38 versus 13 on CHM13), reduced per-read mismatch rate by 5-40%, and cut medically relevant gene false positives 12-fold.",
+   "quantitative": "homozygous SV calls 5,147 (GRCh38) -> 2,260 (T2T-CHM13); inversions mean 26 vs 13 per genome; per-read mismatch reduced 5-40% across technology/aligner combinations (20-25% lower across continental populations); 12-fold decrease in medically relevant gene false positives with HiFi; 908 putative collapsed-duplication regions totalling 20.8 Mbp (541 supported by both technologies); coverage SD within genes reduced ~4-fold; GRCh38 contains 151 Mbp of unknown sequence; T2T-CHM13 adds/corrects 238 Mbp of non-syntenic sequence and is 9x more predictive of SGDP copy number in non-syntenic SD regions",
+   "mechanism": "Reads from a locus missing or wrongly duplicated in the reference are forced to align somewhere, producing a reproducible false variant at whatever locus absorbs them; every sample shares the artifact because the cause is the reference.",
+   "failure_mode": "reference_representation_false_variant",
+   "detection_signal": "Reference swap experiment; coverage-outlier regions in the reference; collapsed-duplication annotations.",
+   "tool_coverage": "T2T-CHM13/HG002-Q100 references; pangenome graphs (Minigraph-Cactus, Giraffe); reference masking",
+   "calibrated": "partial",
+   "residual_gap": "Because the error is shared across all samples aligned to the same reference, it survives cohort-level filtering (a false positive present in every sample looks like a common variant, not an artifact).",
+   "sources": [
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    },
+    {
+     "doi": "10.1038/s41586-020-2547-7",
+     "pmid": "32663838",
+     "title": "Telomere-to-telomere assembly of a complete human X chromosome",
+     "year": 2020,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1126/science.abj6987",
+     "pmid": "35357919",
+     "title": "The complete sequence of a human genome",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-061",
+   "stage": "variant_representation",
+   "claim": "The pangenome reduces but does not remove representation error: pangenome mapping plus DeepVariant made 21,700 errors on HG005 30x reads versus 36,144 for GRCh38-BWA-MEM, reaching SNP F1 0.985 and indel F1 0.961 in medically relevant genes, but only 97.91% recall / 96.66% precision in high-confidence regions and PanGenie SV genotyping precision 0.74 with recall 0.81 at medically relevant loci.",
+   "quantitative": "21,700 errors (Giraffe+DeepVariant) vs 36,144 (GRCh38-BWA-MEM) vs 26,852 (Dragen) on HG005 30x; 99.64% recall and precision in easy regions (75.42% of autosomes); 97.91% recall / 96.66% precision in high-confidence regions (~90% of autosomes); medically relevant genes SNP F1 0.985, indel F1 0.961; PanGenie SV precision 0.74, adjusted recall 0.81; VNTR unmapped rate 6.6-8.5-fold lower with the graph; cross-haplotype VNTR orthology established for 96.4% (94,452/98,021) of loci",
+   "mechanism": "A graph reference represents more sequence, so fewer reads are forced into wrong placements; but it also introduces new ambiguity where paths are near-identical, and SV genotyping against graph paths remains the weakest link.",
+   "failure_mode": "pangenome_residual_representation_error",
+   "detection_signal": "Comparison of error counts across linear, graph and personalised references; per-region recall/precision stratification.",
+   "tool_coverage": "Minigraph-Cactus, vg Giraffe, PanGenie, DeepVariant; ctyper",
+   "calibrated": "partial",
+   "residual_gap": "SV genotyping at medically relevant loci (precision 0.74) is far below small-variant performance, so the graph does not yet solve the clinically important representation problem.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-062",
+   "stage": "clinical",
+   "claim": "Long-read data changes de novo mutation calling in the clinically decisive direction \u2014 phasing \u2014 more than in raw sensitivity: haplotype blocks averaged 570 kb with 800 variants versus 1.2 kb and 14 variants for short reads, letting 96% of DNMs be assigned to a haplotype block versus 46% (and only 20% assignable to a parental allele) with short reads.",
+   "quantitative": "LRS haplotype blocks mean 570 kb with 800 small variants per block vs 1.2 kb and 14 variants for SRS; 96% of DNMs assigned to a haplotype block (LRS) vs 46% (SRS), 20% assignable to a parental allele with SRS; 84 small DNMs per child (LRS strict) vs 107 (SRS); LRS-unique indel Mendelian inheritance error 8.9% vs 13.0% SRS-unique; LRS mean coverage 31x with 92.6% of genome at >=10x; downsampling lost on average 8/75 validated DNMs at 20x and 37/75 at 10x",
+   "mechanism": "Assigning a de novo variant to a parental haplotype requires co-observing it with a nearby informative variant on the same molecule; read length sets how often that is possible.",
+   "failure_mode": "denovo_phasing_dependent_on_read_length",
+   "detection_signal": "Haplotype block length and informative-variant count per block; fraction of candidate DNMs phaseable.",
+   "tool_coverage": "PacBio HiFi with WhatsHap/LongPhase; DeepVariant; Mendelian inheritance error rate as a proxy",
+   "calibrated": "partial",
+   "residual_gap": "Coverage below 20x loses validated DNMs (8/75 at 20x, 37/75 at 10x), so clinical de novo detection has a hard coverage floor that is often not met in practice.",
+   "sources": [
+    {
+     "doi": "10.1186/s13073-023-01183-6",
+     "pmid": "37158973",
+     "title": "Comprehensive de novo mutation discovery with HiFi long-read sequencing",
+     "year": 2023,
+     "venue": "Genome medicine"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-063",
+   "stage": "sequencing",
+   "claim": "Coverage uniformity differs measurably between platforms in a direction relevant to which loci are representable: outlier-coverage base fraction on chromosome X was 0.44% for nanopore, 0.77% for PacBio CLR and 2.4% for HiFi, and the T2T-Y project used 60x HiFi (39.3x +/- 12.5 across ChrXY) plus 90x ONT >100 kb (78.1x +/- 13.6) specifically because ONT covers regions where HiFi is biased.",
+   "quantitative": "outlier coverage fraction 0.44% (nanopore), 0.77% (PacBio CLR), 2.4% (HiFi) on chrX; T2T-Y: 60x HiFi (mean 39.3x +/- 12.5 SD across ChrXY) and 90x ONT reads >100 kb (mean 78.1x +/- 13.6 SD); T2T-CHM13 HiFi 34.70x +/- 7.03 and ONT UL 116.16x +/- 16.96",
+   "mechanism": "HiFi requires successful library circularisation and multi-pass polymerase progression, which fails in some sequence contexts; nanopore reads the native molecule and so has a different (flatter, in this measure) dropout profile.",
+   "failure_mode": "platform_specific_coverage_dropout",
+   "detection_signal": "Fraction of bases outside 3 SD of mean coverage per platform; coverage standard deviation per region.",
+   "tool_coverage": "mosdepth/coverage QC; multi-platform assembly design (HiFi + ONT UL)",
+   "calibrated": "no",
+   "residual_gap": "The complementarity is used qualitatively in project design but there is no published per-locus model of which platform will drop out where.",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-020-2547-7",
+     "pmid": "32663838",
+     "title": "Telomere-to-telomere assembly of a complete human X chromosome",
+     "year": 2020,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1038/s41586-023-06457-y",
+     "pmid": "37612512",
+     "title": "The complete sequence of a human Y chromosome",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1126/science.abj6987",
+     "pmid": "35357919",
+     "title": "The complete sequence of a human genome",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-064",
+   "stage": "assembly",
+   "claim": "Homopolymer and microsatellite compression is a load-bearing algorithmic response to systematic basecall error, with a large measurable effect on graph tractability: compression reduced MBG graph nodes 10-fold (206,180 to 19,981) and increased N50 20-fold (28,081 to 591,485) on CHM13.",
+   "quantitative": "graph nodes 206,180 -> 19,981 (10-fold reduction); N50 28,081 -> 591,485 (20-fold increase)",
+   "mechanism": "Because homopolymer length error is the dominant systematic error, removing homopolymer length from the representation makes reads from the same locus agree exactly, collapsing spurious graph branches created purely by error.",
+   "failure_mode": "error_driven_graph_fragmentation",
+   "detection_signal": "Assembly graph node count and N50 with and without compression.",
+   "tool_coverage": "MBG/Verkko; HiCanu homopolymer-compressed overlaps; hifiasm",
+   "calibrated": "na",
+   "residual_gap": "Compression discards true homopolymer length variation, which must be recovered later by polishing \u2014 so tandem repeat and homopolymer length genotypes remain the least reliable assembly output.",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-023-01662-6",
+     "pmid": "36797493",
+     "title": "Telomere-to-telomere assembly of diploid chromosomes with Verkko",
+     "year": 2023,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-065",
+   "stage": "assembly",
+   "claim": "Tandem repeat genotyping from long reads remains the weakest quantitative output, with homopolymer accuracy varying from 89.13% to 11.34% across tools on the same data and assembly concordance from 98.67% to 72.56%.",
+   "quantitative": "homopolymer accuracy 89.13% (Medaka Tandem) to 11.34% (Straglr); R10 assembly concordance 98.67% (LongTR) to 72.56% (STRdust), rising to 94.93% for STRdust when off-by-motif deviation is allowed; LongTR best for >1000 bp expansions at 89.66%; 83.6% of R10 HPRC assembly loci invariant; >99.8% Mendelian consistency at homozygous reference loci; compound heterozygous Mendelian consistency 93.4% (Medaka Tandem)",
+   "mechanism": "Repeat length must be inferred from an alignment that has many near-equal-scoring options; different tools break the tie differently, so the genotype is a tool property as much as a sample property.",
+   "failure_mode": "tandem_repeat_genotype_tool_dependence",
+   "detection_signal": "Cross-tool genotype concordance at the same locus; Mendelian consistency at heterozygous versus homozygous loci.",
+   "tool_coverage": "LongTR, Medaka Tandem, STRdust, Straglr, vamos, TRGT; TREAT",
+   "calibrated": "no",
+   "residual_gap": "High Mendelian consistency at invariant loci (>99.8%) masks poor performance at the compound heterozygous and expanded loci that are clinically relevant.",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.28.708646",
+     "pmid": "41867861",
+     "title": "A comprehensive assessment of tandem repeat genotyping methods for Nanopore long-read genomes",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "sequencing-066",
+   "stage": "scaffolding",
+   "claim": "Some loci are unresolvable by read length in principle and require orthogonal long-range data: rDNA arrays are megabase-scale and exceed UL read length, acrocentric short arms share >99% identity across all five chromosomes, and Hi-C-based scaffolding resolved only 5 and 6 of 10 acrocentric distal short arms for two samples.",
+   "quantitative": "rDNA arrays exceed UL read length; acrocentric short arms >99% pairwise identity; Verkko2 Hi-C resolved 5/10 and 6/10 acrocentric distal short arms for HG002 and HG00733; 93 acrocentric chromosomes scaffolded across 17 HPRC samples with no detected haplotype switches (except one); HG002 Hi-C 40 T2T scaffolds vs 32 trio, QV 53.87 vs 53.89, hamming 0.39% both; HPRCv1 without UL had 2 T2T scaffolds vs 666 for Verkko2 across the same samples; T2T definition = >5 Mb with telomeres both ends",
+   "mechanism": "When the repeat array is longer than any read, no read-based method can determine copy number or order; the only remaining information is long-range contact frequency, which constrains order but not internal structure.",
+   "failure_mode": "array_longer_than_read_length",
+   "detection_signal": "Repeat array length versus maximum read length; Hi-C contact support for scaffold joins.",
+   "tool_coverage": "Verkko2 (Hi-C graph, >200 kb node threshold); Graphasing (Strand-seq); GFAse/Pore-C",
+   "calibrated": "partial",
+   "residual_gap": "Hi-C constrains order and phase but not internal array structure, so rDNA and satellite array copy number remains unresolved even in the best current assemblies.",
+   "sources": [
+    {
+     "doi": "10.1101/gr.280383.124",
+     "pmid": "40389285",
+     "title": "Verkko2 integrates proximity-ligation data with long-read De Bruijn graphs for efficient telomere-to-telomere genome assembly, phasing, and scaffolding",
+     "year": 2025,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-067",
+   "stage": "clinical",
+   "claim": "Even in the best current assemblies a substantial clinical gene set remains unresolved: over 100 genes beyond the GIAB curated set of 273 medically important genes were not assembled using hifiasm with PacBio HiFi reads.",
+   "quantitative": "273 GIAB curated medically important genes assembled with hifiasm + HiFi, with over 100 additional genes unresolved",
+   "mechanism": "The unresolved genes sit in high-identity segmental duplications where HiFi read length is insufficient to span the duplication and per-base accuracy is insufficient to distinguish copies.",
+   "failure_mode": "medically_relevant_gene_residual_unresolvability",
+   "detection_signal": "Which genes fail single-contig-per-haplotype traversal including 20 kb flanks.",
+   "tool_coverage": "CMRG benchmark; hifiasm/Verkko; ctyper for copy-number genotyping",
+   "calibrated": "no",
+   "residual_gap": "The residual set of >100 unresolved medically relevant genes is the concrete target for a per-locus resolvability model.",
+   "sources": [
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nature biotechnology"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-068",
+   "stage": "assembly",
+   "claim": "Segmental duplication content is itself variable across genomes and larger than the reference implies, so a reference-derived resolvability prior will be systematically optimistic: SDs constitute 6.1% (173.21 Mb) of the genome across 170 genomes, 47.4 Mb is newly discovered relative to T2T-CHM13, and new SD sequence accumulates at 408.3 kb per additional genome.",
+   "quantitative": "SDs 6.1% / 173.21 Mb across 170 genomes; intrachromosomal 150.12 Mb and interchromosomal 73.95 Mb (50.86 Mb overlap); 47.4 Mb newly discovered vs T2T-CHM13, accumulating at 408.3 kb per additional genome; 1,156 (s.d. 49) duplicated protein-coding genes per diploid genome; 78.4% of interchromosomal SDs fixed vs 59.7% intrachromosomal; 24.6% of interchromosomal SDs in subtelomeric/pericentromeric regions (OR 2.39); assembly copy number correlated with short-read-predicted copy number at R2=0.94",
+   "mechanism": "Duplication content is polymorphic; a sample can carry a duplication absent from the reference, so a locus that appears unique in the reference may be duplicated in the individual being sequenced.",
+   "failure_mode": "reference_derived_prior_underestimates_duplication",
+   "detection_signal": "Population SD catalogues; per-sample copy number versus reference expectation.",
+   "tool_coverage": "SD population catalogues (170 genomes); ctyper; Merqury copy-number spectra",
+   "calibrated": "partial",
+   "residual_gap": "The 408.3 kb-per-genome accumulation rate means the SD catalogue is unsaturated, so any reference-based per-locus prior needs a term for undiscovered duplication.",
+   "sources": [
+    {
+     "doi": "10.1038/s41588-024-02051-8",
+     "pmid": "39779957",
+     "title": "Structural polymorphism and diversity of human segmental duplications",
+     "year": 2025,
+     "venue": "Nature genetics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-069",
+   "stage": "assembly",
+   "claim": "Satellite arrays are the residual frontier and their scale sets the read-length requirement: peri/centromeric satellite is 6.2% (~189.9 Mb) of T2T-CHM13, individual arrays reach 27.6 Mb (chr9 HSat3), active alpha satellite HOR arrays span 4.8 Mb (chr18) to 340 kb (chr21), and 80% of sequence missing from earlier CHM13 assemblies was satellite.",
+   "quantitative": "peri/centromeric satellite 6.2% (~189.9 Mb) of T2T-CHM13; alpha satellite monomer ~171 bp; HSat2 28.7 Mb and HSat3 47.6 Mb genome-wide; chr9 HSat3 array 27.6 Mb contiguous; HSat1A 13.4 Mb; 80 HOR arrays totalling 70 Mb; active HOR arrays 4.8 Mb (chr18) to 340 kb (chr21); 80% of missing CHM13 sequence was satellite; ~21.7 Mbp collapsed repeats corresponding to >=56 Mbp unresolved; 676 gene/pseudogene annotations embedded between satellite arrays including 23 protein-coding genes",
+   "mechanism": "Arrays orders of magnitude longer than any read cannot be traversed by read length; resolution depends entirely on sequence variation within the array (HOR structure), which is what makes some arrays tractable and others not.",
+   "failure_mode": "satellite_array_scale_exceeds_readlength",
+   "detection_signal": "Array length and HOR periodicity at the locus; collapsed-repeat estimates from read depth.",
+   "tool_coverage": "Verkko/hifiasm UL; SDA/collapse detection; NTRprism HOR analysis",
+   "calibrated": "partial",
+   "residual_gap": "Genes are embedded within satellite regions (23 protein-coding among 676 annotations), so satellite unresolvability is not purely a non-functional-sequence problem.",
+   "sources": [
+    {
+     "doi": "10.1126/science.abl4178",
+     "pmid": "35357911",
+     "title": "Complete genomic and epigenetic maps of human centromeres",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    },
+    {
+     "doi": "10.1101/gr.263566.120",
+     "pmid": "32801147",
+     "title": "HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",
+     "year": 2020,
+     "venue": "Genome research"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  },
+  {
+   "id": "sequencing-070",
+   "stage": "polishing",
+   "claim": "Short-read polishing has a coverage ceiling and residual systematic-error floor: R10.4 assemblies reach near-finished quality (~Q50, one error per 100 kbp) from long reads alone at ~40x, with Illumina polishing giving only minor improvement above 40x coverage, but the Q50 ceiling is itself imposed by long homopolymers.",
+   "quantitative": "near-finished microbial genomes from R10.4 alone at ~40x; Illumina polishing gives only minor IDEEL improvement above 40x coverage; Q50 = one error per 100 kbp is the MIMAG finished standard; homopolymers >10 bp at >1 per 100 kb break the theoretical Q50 limit in 1% of genera (18/1,598); recommended ONT depth 100x minimum, 200x ideal for a perfect bacterial assembly",
+   "mechanism": "Short reads correct random long-read error efficiently but cannot correct error at loci they cannot map uniquely, and they cannot correct homopolymer length error that the long-read consensus has already converged on incorrectly.",
+   "failure_mode": "polishing_ceiling_from_systematic_error",
+   "detection_signal": "IDEEL / coding-sequence integrity score versus polishing coverage; homopolymer-length error residual after polishing.",
+   "tool_coverage": "medaka; Pilon/Polypolish; NextPolish2; DeepPolisher; GoldPolish",
+   "calibrated": "partial",
+   "residual_gap": "The Q50 ceiling is genome-composition-dependent, and short-read polishing can introduce errors in repetitive regions (Unicycler hybrid assemblies had 4.38 SNPs/100 kb versus 0.21 for the best long-read-polished configuration).",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01539-7",
+     "pmid": "35789207",
+     "title": "Oxford Nanopore R10.4 long-read sequencing enables the generation of near-finished bacterial genomes from pure cultures and metagenomes without short-read or reference polishing",
+     "year": 2022,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1371/journal.pcbi.1010905",
+     "pmid": "36862631",
+     "title": "Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing",
+     "year": 2023,
+     "venue": "PLoS computational biology"
+    },
+    {
+     "doi": "10.1099/mgen.0.000910",
+     "pmid": "36748454",
+     "title": "Comparison of R9.4.1/Kit10 and R10/Kit12 Oxford Nanopore flowcells and chemistries in bacterial genome reconstruction",
+     "year": 2023,
+     "venue": "Microbial genomics"
+    }
+   ],
+   "source_status": "verified",
+   "confidence": "high"
+  }
+ ],
+ "tools_table": [
+  {
+   "tool": "dorado (fast/hac/sup, duplex, modification-aware models)",
+   "version_or_year": "2024-2026",
+   "purpose": "ONT basecalling from raw signal, including duplex and modified-base calling",
+   "signal_used": "raw ionic current squiggle; paired forward/reverse strands for duplex",
+   "errors_detected": "reduces context-dependent miscalls; modification-aware models reduce methylation-induced errors",
+   "known_limits": "model choice sets the accuracy floor (simplex sup 99.26%/Q21 vs hac 98.31% vs fast 94.09%); hac costs ~3 assembly QV points; duplex yield only ~55% of bases; homopolymers >10 bp still unresolved at consensus level",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.7554/eLife.98300",
+     "pmid": "39388235",
+     "title": "Benchmarking reveals superiority of deep learning variant callers on bacterial nanopore sequence data",
+     "year": 2024,
+     "venue": "eLife"
+    },
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    },
+    {
+     "doi": "10.1128/jcm.01569-24",
+     "pmid": "39912668",
+     "title": "Improving Nanopore sequencing-based core genome MLST for global infection control: a strategy for GC-rich pathogens like",
+     "year": 2025,
+     "venue": "Journal of clinical microbiology"
+    }
+   ]
+  },
+  {
+   "tool": "HERRO",
+   "version_or_year": "2026",
+   "purpose": "Deep-learning error correction of ONT simplex reads before assembly",
+   "signal_used": "multiple-alignment of overlapping reads at informative positions (>=2 alleles each with >=3 reads)",
+   "errors_detected": "random and partly systematic per-read error; improves homopolymer accuracy >30%",
+   "known_limits": "residual error remains 4.7x elevated in centromeric satellite and SDs (11.8 vs 2.5 errors per 10 kb), driven by non-homopolymer indels; correction coverage is a separate requirement from assembly coverage (45x->15, 63x->21, 71x->28 T2T contigs)",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41586-026-10563-y",
+     "pmid": "42045451",
+     "title": "Telomere-to-telomere assembly using HERRO-corrected Nanopore Simplex reads",
+     "year": 2026,
+     "venue": "Nature"
+    }
+   ]
+  },
+  {
+   "tool": "DeepConsensus",
+   "version_or_year": "2022",
+   "purpose": "Gap-aware transformer improving PacBio CCS consensus accuracy at low pass count",
+   "signal_used": "subread alignments within a ZMW",
+   "errors_detected": "per-pass consensus error, particularly at low pass counts",
+   "known_limits": "cannot remove correlated polymerase slippage in homopolymers; HiFi quality still plateaus at 10-14 passes",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279334.124",
+     "pmid": "39505490",
+     "title": "Gapless assembly of complete human and plant chromosomes using only nanopore sequencing",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ]
+  },
+  {
+   "tool": "HiFiAdapterFilt",
+   "version_or_year": "2022",
+   "purpose": "Detect and remove internal PacBio adapter contamination from HiFi reads",
+   "signal_used": "BLAST+ against adapter panel (>=97% identity, 44/45 bp match)",
+   "errors_detected": "blunt-adapter contamination present in 53/55 public CCS datasets",
+   "known_limits": "read-level prevalence is low (<=0.25%) so genome-average metrics hide concentrated local misassembly effects",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-022-08375-1",
+     "pmid": "35193521",
+     "title": "HiFiAdapterFilt, a memory efficient read processing pipeline, prevents occurrence of adapter sequence in PacBio HiFi reads and their negative impacts on genome assembly",
+     "year": 2022,
+     "venue": "BMC genomics"
+    }
+   ]
+  },
+  {
+   "tool": "Barbell",
+   "version_or_year": "2026",
+   "purpose": "ONT demultiplexing and adapter/barcode trimming with residual-contamination reporting",
+   "signal_used": "expected barcode/adapter flank structure at both read ends",
+   "errors_detected": "barcode bleeding (0.056-1.5%), mis-trimming (contamination in 64,157 Dorado vs 3 Barbell reads >1000 bp)",
+   "known_limits": "assigns fewer reads to a barcode than Dorado/Flexiplex (85.6% vs 94.1%/94.5%), trading yield for purity",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1093/bioinformatics/btag349",
+     "pmid": "42233292",
+     "title": "Barbell reveals and resolves demultiplexing and trimming issues in Nanopore data",
+     "year": 2026,
+     "venue": "Bioinformatics (Oxford, England)"
+    }
+   ]
+  },
+  {
+   "tool": "Breakinator",
+   "version_or_year": "2026",
+   "purpose": "Detect foldback and chimeric artifact reads in long-read data",
+   "signal_used": "breakpoint position relative to read midpoint (10% margin), orientation inversion, recurrent breakpoint positions",
+   "errors_detected": "foldbacks (~15-18% of ONT gDNA split reads) and chimeras (~30-70% of split reads) that mimic SV breakpoints",
+   "known_limits": "adapter-based detection fails since fewer than half of artifactual reads have >11 bp unmapped sequence at the junction; most SV callers have no such filter",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1186/s12864-025-12492-y",
+     "pmid": "41495659",
+     "title": "Detecting foldback artifacts in long-reads",
+     "year": 2026,
+     "venue": "BMC genomics"
+    }
+   ]
+  },
+  {
+   "tool": "Hammerhead",
+   "version_or_year": "2024",
+   "purpose": "De novo detection of DNA modifications from strand-specific ONT mismatch imbalance",
+   "signal_used": "forward/reverse mismatch difference index (cutoff 0.35 for FDR <1e-5)",
+   "errors_detected": "strand-asymmetric systematic miscalls (forward >99.9% vs reverse <20% mapping accuracy at error-prone C sites)",
+   "known_limits": "validated on bacterial genomes; human application not established; AUC >0.99 for strong motifs but weaker motifs remain uncertain",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1101/gr.279012.124",
+     "pmid": "39358016",
+     "title": "Nanopore strand-specific mismatch enables de novo detection of bacterial DNA modifications",
+     "year": 2024,
+     "venue": "Genome research"
+    }
+   ]
+  },
+  {
+   "tool": "hifiasm / hifiasm(UL) / hifiasm(ONT)",
+   "version_or_year": "2021-2025",
+   "purpose": "Haplotype-resolved assembly from HiFi, with UL ONT or ONT-only modes",
+   "signal_used": "phased assembly string graph; informative positions requiring 2 alleles each with >=3 reads; UL read paths",
+   "errors_detected": "collapsed misassemblies via heterozygous SNP clustering (>5 kb, >=10 SNPs, >=1 SNP/kb, per-allele support >=75% of mean coverage)",
+   "known_limits": "collapse detection blind in homozygous/low-heterozygosity regions; requires read accuracy well above 99% for the UL mode; 8-15x more cost-effective than Verkko but heterozygosity-dependent",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-020-01056-5",
+     "pmid": "33526886",
+     "title": "Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm",
+     "year": 2021,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1038/s41592-024-02269-8",
+     "pmid": "38730258",
+     "title": "Scalable telomere-to-telomere assembly for diploid and polyploid genomes with double graph",
+     "year": 2024,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1101/2025.04.14.648685",
+     "pmid": "41332538",
+     "title": "Efficient near telomere-to-telomere assembly of Nanopore Simplex reads",
+     "year": 2025,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ]
+  },
+  {
+   "tool": "Verkko / Verkko2",
+   "version_or_year": "2023-2025",
+   "purpose": "T2T diploid assembly combining long-accurate and ultra-long reads, with Hi-C or trio phasing",
+   "signal_used": "multiplex de Bruijn graph with homopolymer/microsatellite compression; UL read paths; Hi-C contact graph (nodes >200 kb)",
+   "errors_detected": "repeat ambiguity resolved by combining length (UL) and variant (LA) evidence; unique-node calls from length + coverage deviation (60% for nodes >=50 kb)",
+   "known_limits": "rDNA arrays exceed UL read length and cannot be resolved; acrocentric short arms >99% identical resolved only 5/10 and 6/10; needs ~50x LA + 50x UL + parental data for full performance",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1038/s41587-023-01662-6",
+     "pmid": "36797493",
+     "title": "Telomere-to-telomere assembly of diploid chromosomes with Verkko",
+     "year": 2023,
+     "venue": "Nature biotechnology"
+    },
+    {
+     "doi": "10.1101/gr.280383.124",
+     "pmid": "40389285",
+     "title": "Verkko2 integrates proximity-ligation data with long-read De Bruijn graphs for efficient telomere-to-telomere genome assembly, phasing, and scaffolding",
+     "year": 2025,
+     "venue": "Genome research"
+    }
+   ]
+  },
+  {
+   "tool": "HiCanu",
+   "version_or_year": "2020",
+   "purpose": "Assembly of segmental duplications, satellites and allelic variants from HiFi",
+   "signal_used": "homopolymer-compressed overlaps at >=99% identity, cross-haplotype cutoff 99.97%",
+   "errors_detected": "raises resolvable repeat identity ceiling to 99.99%; resolved 337/341 challenge BACs",
+   "known_limits": "95 contig breaks still occur within SDs; 49% of contig ends map to SDs; SDs drive ~68% of misassemblies",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1101/gr.263566.120",
+     "pmid": "32801147",
+     "title": "HiCanu: accurate assembly of segmental duplications, satellites, and allelic variants from high-fidelity long reads",
+     "year": 2020,
+     "venue": "Genome research"
+    }
+   ]
+  },
+  {
+   "tool": "Merqury / yak",
+   "version_or_year": "2020-2023",
+   "purpose": "Reference-free k-mer assembly QV, completeness, false duplication and phasing assessment",
+   "signal_used": "k-mer copy number spectra from Illumina reads; parental hap-mers for switch/Hamming error",
+   "errors_detected": "artificially duplicated k-mers (10.8M in a Canu assembly), uncollapsed homozygous sequence (42.7 Mbp), switch and Hamming error",
+   "known_limits": "reports a genome-average QV that does not localise error; switch error is threshold-dependent and tradeable against phase-block length (100 kbp/3.4% vs 33 kbp/0.47%)",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1186/s13059-020-02134-9",
+     "pmid": "32928274",
+     "title": "Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies",
+     "year": 2020,
+     "venue": "Genome biology"
+    }
+   ]
+  },
+  {
+   "tool": "Flagger / HMM-Flagger",
+   "version_or_year": "2023-2026",
+   "purpose": "Read-depth-based detection of assembly unreliability: collapses, false duplications, erroneous blocks",
+   "signal_used": "windowed coverage (16 kb HiFi/ONT-R10, 8 kb ONT-R9) plus high-MAPQ coverage fraction (Dup if <0.25, Col if >0.75)",
+   "errors_detected": "0.88% (26.4 Mb) of HPRC assemblies flagged unreliable; false-duplication unreliability fell 0.62%->0.22% between HPRC releases",
+   "known_limits": "detection sensitivity scales with event size (recall 96.58% at 320 kb but 72.92% at 40 kb); F1 78.4% (HiFi) at best; reports genome fractions rather than per-locus posteriors",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.27.708355",
+     "pmid": "41847002",
+     "title": "Evaluating genome assemblies with HMM-Flagger",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    },
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    }
+   ]
+  },
+  {
+   "tool": "DuploMap",
+   "version_or_year": "2020",
+   "purpose": "Paralog-aware realignment of long reads in segmental duplications using paralogous sequence variants",
+   "signal_used": "paralogous sequence variants (PSVs) distinguishing duplicate copies",
+   "errors_detected": "paralog misassignment; raised MAPQ>=10 read fraction in SDs from 65.7% to 80.6% and variant recall from 0.833 to 0.945",
+   "known_limits": "in the highest-identity SDs recall reaches only 0.716; ambiguous PSV alignment rate depends on read accuracy (1.7% CCS vs 15.6% CLR)",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1093/nar/gkaa829",
+     "pmid": "33035301",
+     "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications",
+     "year": 2020,
+     "venue": "Nucleic acids research"
+    }
+   ]
+  },
+  {
+   "tool": "PEPPER-Margin-DeepVariant / DeepVariant / Clair3",
+   "version_or_year": "2021-2024",
+   "purpose": "Haplotype-aware small variant calling from long reads",
+   "signal_used": "read pileup with haplotag; local read haplotagging",
+   "errors_detected": "achieves ONT SNP F1 0.9969-0.9977 and duplex SNP F1 0.999",
+   "known_limits": "ONT indel F1 collapses from 0.97 to 0.54 in tandem repeat/homopolymer regions; SNP F1 0.88 in 11 bp+ homopolymers vs 0.998 Illumina; ONT indel plateau 0.56 at 20x vs HiFi 0.65 at 12x",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-021-01299-w",
+     "pmid": "34725481",
+     "title": "Haplotype-aware variant calling with PEPPER-Margin-DeepVariant enables high accuracy in nanopore long-reads",
+     "year": 2021,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1038/s41467-024-50079-5",
+     "pmid": "39003259",
+     "title": "Local read haplotagging enables accurate long-read small variant calling",
+     "year": 2024,
+     "venue": "Nature communications"
+    },
+    {
+     "doi": "10.1101/gr.278070.123",
+     "pmid": "38190646",
+     "title": "Whole-genome long-read sequencing downsampling and its effect on variant-calling precision and recall",
+     "year": 2023,
+     "venue": "Genome research"
+    }
+   ]
+  },
+  {
+   "tool": "GIAB benchmarks (v4.2.1, CMRG, T2T-HG002/Q100)",
+   "version_or_year": "2022-2026",
+   "purpose": "Truth sets defining which loci are assessable and where callers fail",
+   "signal_used": "curated assembly-derived and mapping-derived variant calls with defined confident regions",
+   "errors_detected": "exposes indel-size dependence (recall for indels >15 bp 99.5%->84.9% from v4.2.1 to CMRG) and homopolymer >20 bp as dominant FP/FN source",
+   "known_limits": "v4.2.1 covers 92.2% of the autosomal assembly but only 53.7% of SD/low-mappability bases; T2T-HG002 covers 99.9% vs 85.2%; 273 of 395 candidate medically relevant genes were resolvable enough to benchmark",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1016/j.xgen.2022.100128",
+     "pmid": "36452119",
+     "title": "Benchmarking challenging small variants with linked and long reads",
+     "year": 2022,
+     "venue": "Cell genomics"
+    },
+    {
+     "doi": "10.1038/s41587-021-01158-1",
+     "pmid": "35132260",
+     "title": "Curated variation benchmarks for challenging medically relevant autosomal genes",
+     "year": 2022,
+     "venue": "Nature biotechnology"
+    },
+    {
+     "doi": "10.1186/s13059-026-04048-4",
+     "pmid": "41952156",
+     "title": "Benchmarking of sequencing technologies defines optimal strategies for genetic variants detection in a human genome",
+     "year": 2026,
+     "venue": "Genome biology"
+    }
+   ]
+  },
+  {
+   "tool": "T2T-CHM13 / T2T-Y references and pangenome graphs (Minigraph-Cactus, vg Giraffe, PanGenie, ctyper)",
+   "version_or_year": "2022-2025",
+   "purpose": "Reference representations that reduce alignment and representation error",
+   "signal_used": "complete linear reference or graph with alternate haplotype paths; pangenome k-mer copy number",
+   "errors_detected": "cuts homozygous SV calls 5,147->2,260, per-read mismatch by 5-40%, medically relevant gene false positives 12-fold; graph reduces HG005 errors 36,144->21,700",
+   "known_limits": "graph SV genotyping at medically relevant loci still only precision 0.74 / recall 0.81; residual 97.91% recall and 96.66% precision in high-confidence regions; reference-derived priors understate duplication since SD catalogue grows 408.3 kb per genome",
+   "calibrated": "partial",
+   "sources": [
+    {
+     "doi": "10.1126/science.abl3533",
+     "pmid": "35357935",
+     "title": "A complete reference genome improves analysis of human genetic variation",
+     "year": 2022,
+     "venue": "Science (New York, N.Y.)"
+    },
+    {
+     "doi": "10.1038/s41586-023-05896-x",
+     "pmid": "37165242",
+     "title": "A draft human pangenome reference",
+     "year": 2023,
+     "venue": "Nature"
+    },
+    {
+     "doi": "10.1038/s41588-025-02346-4",
+     "pmid": "41107550",
+     "title": "Genotyping sequence-resolved copy number variation using pangenomes reveals paralog-specific global diversity and expression divergence of duplicated genes",
+     "year": 2025,
+     "venue": "Nature genetics"
+    },
+    {
+     "doi": "10.1038/s41588-024-02051-8",
+     "pmid": "39779957",
+     "title": "Structural polymorphism and diversity of human segmental duplications",
+     "year": 2025,
+     "venue": "Nature genetics"
+    }
+   ]
+  },
+  {
+   "tool": "medaka / DeepPolisher / NextPolish2 / Pilon-class short-read polishers",
+   "version_or_year": "2023-2025",
+   "purpose": "Consensus polishing of long-read assemblies",
+   "signal_used": "read pileup against draft assembly; short reads for orthogonal correction",
+   "errors_detected": "raises R10.4 bacterial assemblies to ~Q50 (one error per 100 kbp) from long reads alone at ~40x",
+   "known_limits": "Illumina polishing adds little above 40x coverage; cannot correct systematic homopolymer error the long-read consensus has converged on; hybrid polishing can introduce errors (4.38 SNPs/100 kb Unicycler vs 0.21 best long-read-polished)",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.1038/s41592-022-01539-7",
+     "pmid": "35789207",
+     "title": "Oxford Nanopore R10.4 long-read sequencing enables the generation of near-finished bacterial genomes from pure cultures and metagenomes without short-read or reference polishing",
+     "year": 2022,
+     "venue": "Nature methods"
+    },
+    {
+     "doi": "10.1371/journal.pcbi.1010905",
+     "pmid": "36862631",
+     "title": "Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing",
+     "year": 2023,
+     "venue": "PLoS computational biology"
+    },
+    {
+     "doi": "10.1099/mgen.0.000910",
+     "pmid": "36748454",
+     "title": "Comparison of R9.4.1/Kit10 and R10/Kit12 Oxford Nanopore flowcells and chemistries in bacterial genome reconstruction",
+     "year": 2023,
+     "venue": "Microbial genomics"
+    }
+   ]
+  },
+  {
+   "tool": "Tandem repeat genotypers (LongTR, Medaka Tandem, STRdust, Straglr, vamos)",
+   "version_or_year": "2026",
+   "purpose": "Genotype tandem repeat length and sequence from long reads",
+   "signal_used": "read alignment within repeat annotation; motif-aware realignment",
+   "errors_detected": "cross-tool discordance exposes alignment ambiguity at repeats",
+   "known_limits": "homopolymer accuracy ranges 89.13% (Medaka Tandem) to 11.34% (Straglr); assembly concordance 98.67% (LongTR) to 72.56% (STRdust); >99.8% Mendelian consistency at invariant loci masks 93.4% at compound heterozygous loci",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.64898/2026.02.28.708646",
+     "pmid": "41867861",
+     "title": "A comprehensive assessment of tandem repeat genotyping methods for Nanopore long-read genomes",
+     "year": 2026,
+     "venue": "bioRxiv : the preprint server for biology"
+    }
+   ]
+  },
+  {
+   "tool": "GQN / P1 / ABC controls (pre-sequencing QC)",
+   "version_or_year": "2025",
+   "purpose": "Predict sequencing yield and read length from DNA quality before a run",
+   "signal_used": "Genomic Quality Number at a length threshold; productive ZMW percentage; control library recovery",
+   "errors_detected": "identifies degraded or inhibitor-laden extracts (recovery 15% vs >30%)",
+   "known_limits": "weak predictor: a 32.77% P1 cell still yielded 19.4 Gb; HiFi yield ranged 0-38 Gb per SMRT cell against a 30 Gb expectation; yield CV 23% for the same control",
+   "calibrated": "no",
+   "sources": [
+    {
+     "doi": "10.3389/fgene.2024.1505839",
+     "pmid": "39845189",
+     "title": "Evaluation of controls, quality control assays, and protocol optimisations for PacBio HiFi sequencing on diverse and challenging samples",
+     "year": 2025,
+     "venue": "Frontiers in genetics"
+    }
+   ]
+  },
+  {
+   "tool": "MultiBridging / X-phased Multibridging (assembly feasibility theory)",
+   "version_or_year": "2013-2014",
+   "purpose": "Establishes the information-theoretic read length and coverage required for complete reconstruction",
+   "signal_used": "repeat statistics of the target sequence (longest interleaved and triple repeats)",
+   "errors_detected": "identifies loci that are informationally infeasible regardless of coverage",
+   "known_limits": "assumes uniform sampling, haploid sequence and idealised error; not operationalised on human diploid loci; predicted minimum read lengths 500-3000 bp are far below what real human repeats require",
+   "calibrated": "yes",
+   "sources": [
+    {
+     "doi": "10.1186/1471-2105-14-S5-S18",
+     "pmid": "23902516",
+     "title": "Optimal assembly for high throughput shotgun sequencing",
+     "year": 2013,
+     "venue": "BMC bioinformatics"
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  "No published functional form for NG50 or T2T-contig count as a function of read N50 and ultra-long fraction; only discrete data points exist (NG50 3->6.4 Mbp on adding 5x UL; T2T contigs 22->33 standard->UL; 15/21/28 T2T contigs at 45x/63x/71x correction coverage), so a predictive contiguity model must be fitted from raw HPRC/HERRO data rather than taken from the literature.",
+  "The informational feasibility framework (L_crit = max{longest interleaved repeat, longest triple repeat} + 1) has never been evaluated on human diploid loci with real coverage non-uniformity, error structure, or heterozygosity \u2014 the gap between this theory and per-locus human resolvability is the largest single hole for an a-priori model.",
+  "No published switch-error-versus-heterozygosity function. The available evidence is categorical (>75% of switch errors in centromeric satellite; concordance 98% metacentric vs 94% acrocentric), so the heterozygosity term in a phasing model must be fitted de novo.",
+  "The (repeat length, repeat identity) plane is not partitioned by any calibrated resolvability surface. The closest published quantity is the two-group contrast for misassembled versus correctly assembled SDs (288 kb / 98.9 identity vs 96.3 kb / 97.1), which is a difference in means, not a probability model.",
+  "Human methylation effects on assembly-level error are essentially uncharacterised. All quantitative methylation-induced basecall error evidence retrieved is from bacterial motif methylomes; there is no per-motif or per-locus 5mC/6mA error prior for human genomes.",
+  "Misassembly detection sensitivity is inverted relative to clinical need: HMM-Flagger recall is 96.58% at 320 kb but 72.92% at 40 kb, so the events most likely to sit inside a single gene are the least detectable. No tool reports a per-locus calibrated posterior of assembly correctness.",
+  "Assembly-based phasing was found to have 3-6-fold higher gene-level error than alignment-based phasing, with error exceeding 30% at extended variant distances. This contradicts the common assumption that a haplotype-resolved assembly is the phasing gold standard, and the finding rests on a single 2026 preprint that needs independent replication.",
+  "Collapse detection depends on excess heterozygosity and is therefore structurally blind in homozygous, inbred and consanguineous samples \u2014 precisely the clinical cases where a collapsed paralog would be most consequential. No alternative signal for collapse in homozygous regions has been published.",
+  "Duplex conversion efficiency (median 55%, historically 26% +/- 18%) is not predictable from library QC, so ONT-duplex coverage cannot be planned per sample; the determinants of conversion efficiency are unpublished.",
+  "The segmental duplication catalogue is unsaturated (47.4 Mb newly discovered relative to T2T-CHM13, accumulating at 408.3 kb per additional genome), so any reference-derived per-locus resolvability prior is systematically optimistic by an amount that is currently unquantified.",
+  "No published joint error model predicting which platform's error mode (HiFi correlated homopolymer indel versus ONT strand-specific and homopolymer miscall) dominates at a given locus, which is what a multi-platform resolvability model requires.",
+  "PacBio Vega and Revio SPRQ per-context error profiles are only available as vendor headline accuracy figures (99.9%, 99.95%); no independent per-context breakdown was retrievable, so the newest PacBio chemistry's systematic error structure is undocumented in the peer-reviewed literature."
+ ],
+ "notes_on_retrieval": "Retrieval used PubMed/PMC (via the pubmed connector) and arXiv (via the literature connector). OpenAlex was unavailable: host.credentials.request('openalex') raised CredentialUnavailable, so no OpenAlex call was made and no citation-graph expansion via OpenAlex was possible. bioRxiv's connector supports only date/category browsing (no keyword search), so preprints were reached through their PubMed/PMC records instead.\n\n57 primary sources were retrieved and 57 full texts pulled from PMC. Every quantitative value in this file was extracted from the retrieved full text and then machine-verified: each claim carries anchor strings that were checked as verbatim, whitespace- and unicode-normalised substrings of the cited article's full text. All 70 claims passed this check; 618 of 628 independently extracted candidate facts also passed a per-fact verbatim-quote check and the 10 that failed were discarded. Every DOI and PMID in this file came back from a connector call in this session; none was written from recall.\n\nWhat could NOT be retrieved: (1) OpenAlex, hence no forward/backward citation-graph sweep. (2) No independent peer-reviewed characterisation of PacBio Vega or Revio SPRQ per-context error; the only retrievable Vega/Revio accuracy figures (99.9%, 99.95%, 480 Gb/day) are vendor specifications quoted in a 2025 review (PMID 40672393), which is why the corresponding claim is marked confidence=medium. (3) No paper quantifying methylation-induced basecall error in human genomes \u2014 all such evidence retrieved is bacterial. (4) No published fitted functional form for contiguity or switch error as a function of read properties; the propagation claims therefore record thresholds and plateaus, which is what the sources actually state, rather than fitted curves. (5) Several key sources are preprints (PMIDs 41332538, 41847002, 41867861, 42388792, 37333171, 38529488) and are flagged with lower confidence where their findings are not corroborated by a peer-reviewed source. All claims are source_status=verified; no claim in this file is recorded as unverified."
+}

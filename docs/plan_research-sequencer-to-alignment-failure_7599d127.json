@@ -1,0 +1,189 @@
+{
+  "version": 3,
+  "created_at": "2026-07-27T17:32:33.485Z",
+  "task_summary": "Research sequencer-to-alignment failure modes and design confidence-aware alignment strategies",
+  "agents": [],
+  "phases": [
+    {
+      "name": "Evidence base: primary-literature retrieval across the whole pipeline",
+      "delegations": [
+        {
+          "name": "Sequencing",
+          "steps": [
+            {
+              "title": "Map current sequencing and basecalling error modes",
+              "description": "Retrieve primary literature and current tool documentation on ONT (R10.4.1+, dorado/duplex, methylation-aware basecalling) and PacBio HiFi/Revio error profiles: per-base accuracy distributions, systematic and context-dependent errors (homopolymers, tandem repeats, methylated motifs, GC extremes), coverage bias, and chimeric/adapter artifacts. Include how DNA extraction, fragment-length distribution, and library prep set the ceiling on downstream resolvability."
+            },
+            {
+              "title": "Quantify propagation from read properties to assembly resolvability",
+              "description": "Collect published quantitative relationships between read N50 / ultralong fraction / HiFi accuracy and assembly contiguity, phasing accuracy, and per-region resolution failure. Extract concrete numbers (e.g. repeat length vs read length spanning thresholds, coverage needed for phasing) usable in a predictive model, with citations."
+            },
+            {
+              "title": "Return structured evidence file — Sequencing",
+              "description": "Write a JSON/markdown evidence file with one record per claim: claim, quantitative value, source DOI/PMID, and confidence. Save as an artifact and report its version id."
+            }
+          ]
+        },
+        {
+          "name": "Assembly",
+          "steps": [
+            {
+              "title": "Survey current assemblers and phasing methods",
+              "description": "Retrieve primary sources on hifiasm (incl. UL and Hi-C/trio modes), verkko, Flye, HiCanu, and current T2T workflows. Document the graph model each uses, how bubbles/haplotypes are resolved, and where each is documented to fail (low heterozygosity, collapsed segmental duplications, satellite/centromeric arrays, rDNA, acrocentrics)."
+            },
+            {
+              "title": "Document phasing, scaffolding and polishing error modes",
+              "description": "Cover haplotype switch errors, hamming/switch error rates by method, Hi-C scaffolding misjoins (YaHS/SALSA/3D-DNA), and polishing tools (DeepPolisher, Racon/Medaka, PEPPER, Merfin) — including cases where polishing introduces errors or erases real heterozygosity."
+            },
+            {
+              "title": "Return structured evidence file — Assembly",
+              "description": "Write a JSON/markdown evidence file of claims with quantitative values and citations, save as an artifact, and report its version id."
+            }
+          ]
+        },
+        {
+          "name": "Assembly QC",
+          "steps": [
+            {
+              "title": "Catalogue assembly-support and error-detection methods",
+              "description": "Retrieve primary sources for Merqury/yak QV and hapmer-based phasing metrics, Flagger, NucFreq, CRAQ, Inspector, GAVISUNK, VerityMap, secphase, asmgene/compleasm, and any 2024-2026 successors. For each: what signal it uses, what error class it detects, its false-positive/negative behaviour, and whether its score is calibrated."
+            },
+            {
+              "title": "Assess what standards bodies actually require",
+              "description": "Document the QC criteria used by HPRC (release 1 and 2), VGP, and GIAB/Q100 for accepting an assembly, and identify which failure classes are checked versus assumed. Note explicitly which per-base support signals are available before any reference alignment is attempted."
+            },
+            {
+              "title": "Return structured evidence file — Assembly QC",
+              "description": "Write a JSON/markdown evidence file of claims with citations and calibration status per tool, save as an artifact, and report its version id."
+            }
+          ]
+        },
+        {
+          "name": "Alignment",
+          "steps": [
+            {
+              "title": "Survey assembly-to-reference alignment algorithms",
+              "description": "Retrieve primary sources for minimap2 (asm presets, chaining, z-drop, primary/secondary selection), wfmash/MashMap3, AnchorWave, nucmer/MUMmer4, LASTZ+chainNet, Cactus/halLiftover, unimap, and graph aligners (minigraph, minigraph-cactus, PGGB, GraphAligner, vg giraffe). Document the objective function and the approximations each makes."
+            },
+            {
+              "title": "Document alignment and variant-representation failure modes",
+              "description": "Collect evidence on paralog misplacement in segmental duplications, reference bias and known GRCh38 defects (false duplications, collapsed regions, gaps, alt/patch handling), indel and SV breakpoint ambiguity in VNTR/STR, complex/nested SV representation, contig-end and gap artifacts, inversion handling, and liftover error rates. Include benchmarking evidence from GIAB CMRG, Q100/HG002, truvari/vcfdist, and any published discordance analyses between callers (dipcall, PAV, SVIM-asm, hapdiff, syri)."
+            },
+            {
+              "title": "Document clinical consequence of alignment error",
+              "description": "Retrieve evidence on downstream health impact: false-positive de novo mutation calls in trios, false-negative SVs in medically relevant and paralog-rich genes (e.g. SMN1/2, CYP2D6, PMS2, STRC, HLA, GBA/GBAP1, NEB), and misdiagnosis or reanalysis cases attributable to alignment or reference-representation error rather than sequencing error."
+            },
+            {
+              "title": "Return structured evidence file — Alignment",
+              "description": "Write a JSON/markdown evidence file of claims with citations, save as an artifact, and report its version id."
+            }
+          ]
+        }
+      ],
+      "id": "phase-0"
+    },
+    {
+      "name": "Synthesis: end-to-end failure taxonomy",
+      "delegations": [
+        {
+          "name": "Taxonomy",
+          "steps": [
+            {
+              "title": "Merge evidence files into one taxonomy",
+              "description": "Load the four evidence artifacts and build a single failure-mode taxonomy: for each failure mode record the pipeline stage where it originates, the mechanism, the stage where it becomes visible, the observable signal that could detect it, current tool coverage, whether that coverage is calibrated, and the residual gap. Save as CSV plus a normalized JSON."
+            },
+            {
+              "title": "Render the error-propagation map",
+              "description": "Build a publication-grade figure showing the sequencer-to-callset pipeline with failure modes annotated at their origin, arrows for propagation, and shading for which are currently detectable versus silent. Load the figure-style skill before rendering."
+            },
+            {
+              "title": "Identify the highest-leverage gaps",
+              "description": "Rank failure modes by (clinical consequence x prevalence x current detectability gap) using the collected quantitative evidence, and write the ranked shortlist that the novel-methods phase must address."
+            }
+          ]
+        }
+      ],
+      "id": "phase-1"
+    },
+    {
+      "name": "Computational probes",
+      "delegations": [
+        {
+          "name": "Assemblability map",
+          "steps": [
+            {
+              "title": "Assemble the annotation inputs",
+              "description": "Pull segmental duplication, RepeatMasker, tandem-repeat and gene annotation tracks for GRCh38 (and CHM13 where available) from UCSC/NCBI/Ensembl for a defined test set: the GIAB challenging medically relevant genes plus a control set of well-behaved genes."
+            },
+            {
+              "title": "Implement a per-locus resolvability model",
+              "description": "Implement a model that, given a read-length distribution and coverage, computes the probability that each locus is spanned/resolved: repeat-unit length and identity versus read-length survival function, plus a copy-number ambiguity term for paralogous families. Produce a per-locus a-priori risk score before any assembly exists."
+            },
+            {
+              "title": "Validate against known-hard regions and export",
+              "description": "Check that the score separates known assembly-hard regions from control regions, report the separation quantitatively (AUC or effect size), and export a BED/bigWig-style risk track plus a per-gene table. Save code and outputs as artifacts."
+            }
+          ]
+        },
+        {
+          "name": "Alignment sensitivity",
+          "steps": [
+            {
+              "title": "Build the test corpus",
+              "description": "Obtain real sequence for a set of loci spanning easy, VNTR-rich, and segmental-duplication-rich classes — GRCh38 versus T2T-CHM13 regional sequence from UCSC/NCBI, and haplotype-resolved assembly sequence if reachable from the sandbox. Document exactly what was obtainable and what was blocked."
+            },
+            {
+              "title": "Run a multi-tool, multi-parameter alignment sweep",
+              "description": "Install minimap2, MUMmer4 and any other reachable aligners; align each locus under a matrix of tools and parameter settings (presets, gap penalties, chaining and z-drop settings, secondary-alignment thresholds) and derive variant calls from each alignment."
+            },
+            {
+              "title": "Quantify callset instability and its structure",
+              "description": "Measure pairwise discordance across the sweep per locus class: fraction of calls unstable, breakpoint-position spread, and whether instability concentrates in repeats and paralogs. Test whether an ensemble-agreement score would have flagged the unstable calls. Save the results table, figure and code as artifacts."
+            }
+          ]
+        }
+      ],
+      "id": "phase-2"
+    },
+    {
+      "name": "Novel strategies and roadmap",
+      "delegations": [
+        {
+          "name": "Proposals",
+          "steps": [
+            {
+              "title": "Specify the novel methods",
+              "description": "Write concrete specifications for the candidate strategies: calibrated per-base alignment confidence via posterior decoding/marginalization rather than single best path; support-aware alignment that carries read-level and k-mer-level assembly support into the alignment objective and gates calls on it; copy-number-constrained global assignment for paralogous families instead of greedy chaining; ensemble/bootstrap reliability scoring over tools and parameters; and pangenome-native coordinates with explicit uncertainty. Each needs an algorithm sketch, inputs, computational cost estimate, failure modes it addresses from the ranked shortlist, and what it does not fix."
+            },
+            {
+              "title": "Define an up-front assembly-confidence framework",
+              "description": "Combine the a-priori resolvability model with post-assembly support signals into a single proposed confidence framework, including the concrete file-format/tag proposal for carrying per-base confidence through alignment into variant calls, and the gating rule for clinical reporting."
+            },
+            {
+              "title": "Design the validation and truth-data plan",
+              "description": "Specify how each proposal would be validated: truth sets (Q100/HG002, CMRG, T2T assemblies, simulated rearrangements), metrics, baselines, sample sizes, and the calibration test (reliability diagrams) that a confidence score must pass."
+            },
+            {
+              "title": "Write the report and roadmap",
+              "description": "Produce the final cited report (markdown plus PDF) with the end-to-end review, failure taxonomy, prototype results embedded as figures, novel-method specifications, and a prioritized roadmap with milestones and go/no-go criteria. Verify every citation resolves to a real retrieved source."
+            }
+          ]
+        }
+      ],
+      "id": "phase-3"
+    }
+  ],
+  "desired_outputs": [
+    "Cited end-to-end review report (PDF + markdown) covering sequencer → basecalling → assembly → phasing → polishing → QC → reference alignment, with failure-mode taxonomy",
+    "Machine-readable failure-mode taxonomy table (CSV) mapping each failure to its upstream cause, detection signal, current tool coverage, and residual gap",
+    "Figures: end-to-end error-propagation map, and quantitative panels from the prototypes",
+    "Prototype 1: a-priori per-locus assemblability/alignability risk map for medically relevant genes, with code and output BED/table",
+    "Prototype 2: alignment-representation sensitivity experiment quantifying how tool/parameter choice changes the variant callset from identical sequence",
+    "Novel-methods specification: 3-5 concrete proposals (calibrated per-base alignment confidence, support-aware alignment, copy-number-constrained assignment, ensemble/bootstrap reliability scoring) each with algorithm sketch, required truth data, and evaluation design",
+    "Prioritized research roadmap with milestones and go/no-go criteria"
+  ],
+  "feasibility": {
+    "rationale": "Literature synthesis and the failure-mode taxonomy are well within reach — the primary-source connectors cover this field densely. The two prototypes are deliberately scoped to data reachable from the sandbox (UCSC/NCBI/Ensembl annotation and sequence); bulk HPRC/GIAB assembly downloads may be blocked by the network allowlist, in which case the sensitivity experiment runs on reference-vs-CHM13 regional sequence rather than full haplotype assemblies. Novel-method proposals will be specified and justified, not validated at scale in this session.",
+    "confidence": "medium"
+  }
+}
