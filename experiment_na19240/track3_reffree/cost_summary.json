@@ -1,0 +1,13 @@
+{
+ "anchor_one_default_minimap2_s": 542.2726590633392,
+ "kmer_only_predictor_s": 1162.1446912288666,
+ "kmer_only_x": 2.143100286922495,
+ "full_reffree_predictor_s": 1679.937882065773,
+ "full_reffree_x": 3.097957925755484,
+ "within_minimap2_4member_ensemble_x": 4.0,
+ "cross_tool_3member_ensemble_x": 3.0,
+ "hapcon_x": 0.9522090255005783,
+ "kmer_x": 2.1394822065488692,
+ "annotation_only_x": 0.0036180803736257008,
+ "train_predict_x": 0.37451412450321764
+}

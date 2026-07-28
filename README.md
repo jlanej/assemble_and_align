@@ -43,6 +43,7 @@ prototype2_sensitivity/       Alignment-representation sensitivity experiment
   src/                        Corpus build, 32-setting sweep, analysis, figures
   results/                    Instability tables, ensemble eval, regressions
     large/                    Per-variant parquet
+experiment_na19240/           Real-assembly follow-up (see section below)
 tools/                        Markdown→PDF renderer used for the report
 docs/                         Approved research plan
 ```
@@ -54,6 +55,72 @@ docs/                         Approved research plan
 - **[`taxonomy/failure_mode_taxonomy.csv`](taxonomy/failure_mode_taxonomy.csv)** — machine-readable: each mode's origin, visibility stage, detection signal, tool coverage, calibration status, residual gap, and citations.
 - **[`prototype2_sensitivity/results/instability_by_class.csv`](prototype2_sensitivity/results/instability_by_class.csv)** — instability per locus class × caller × variant type with Wilson CIs.
 - **[`spec/novel_methods_spec.json`](spec/novel_methods_spec.json)** — five method specs (PosteriorPath, SupportGate, FamilyFlow, EnsembleTriage, ChainConf), each with algorithm sketch, cost, truth data, evaluation design, scope limits, and principal risk.
+
+---
+
+## Follow-up experiment: a real assembly (NA19240 → T2T-CHM13)
+
+The two prototypes above share one structural weakness: **no assembly was ever built.** A follow-up
+experiment closes that gap using a real de novo assembly — NA19240 (Yoruban, 1000G YRI trio child),
+HPRC release2 v1.0.1, both haplotypes — aligned to T2T-CHM13v2.0 across 305,492 × 10 kb windows with
+a minimap2 sweep plus MUMmer4, and two *independently produced* HPRC alignments (winnowmap,
+minigraph-cactus) as external arbiters.
+
+Start with **[`experiment_na19240/na19240_alignment_experiment.pdf`](experiment_na19240/na19240_alignment_experiment.pdf)**.
+
+| | Result |
+|---|---|
+| **The trichotomy** | Alignment is CONFIDENT over **86.43%** [86.31–86.55] of the reference, UNCLEAR over **8.10%** [8.01–8.20], FAILED over **5.46%** [5.38–5.54]. Roughly **1 bp in 7** of the human reference is not confidently alignable from a high-quality assembly of a healthy individual. |
+| **Unclear ≠ milder failed** | FAILED is 85.45% satellite; UNCLEAR is 44.61% unique and 21.62% segdup. Segdup odds ratio **8.72** [7.94–9.57] of being UNCLEAR rather than FAILED. Different regimes, different remedies. |
+| **Attribution limit** | **56.96%** [56.21–57.71] of failed windows (95.1 Mb) cannot be attributed between genuine biological divergence and aligner failure. Only 1.41% is confidently biological. |
+| **Haplotype control** | Two haplotypes of the same individual reproduce CONFIDENT 97.47% of the time but UNCLEAR only **50.46%** — a coin flip on the class that most needs a reliable flag. κ=0.670. |
+| **Prospective validation** | Prototype 1's a-priori score, computed with no knowledge of this assembly, reaches AUC **0.955** [0.925–0.981] against a minimap2 label but **0.882** [0.812–0.959] against an independent minigraph-cactus label (n=3,385 loci). The honest external number is 0.882; top-decile OR falls from 297 to 14.6–40.8. |
+| **Calibration is the failure point** | Restricted ECE **0.026** against a same-method label vs **0.343** against an independent one. The ranking transfers across alignment methods; the probability does not. Overall ECE (0.003 / 0.023) conceals this ~15×. |
+| **Reference-free prediction works** | 21-mer multiplicity computed on the assembly alone reaches AUC **0.991** [0.990–0.992] on held-out chromosomes, but costs **2.14×** one alignment run — more than aligning twice, so not viable as triage. The deployable tier is the annotation HPRC already ships: AUC **0.971** at **0.004×** — ~600× cheaper for 0.020 less AUC, and a consumer builds nothing. |
+| **Hypotheses that partly failed** | A real assembly did **not** destabilise SNV calling (lower in all four classes) but **did** modestly destabilise small-indel calling at easy-control (+3.1 pp) and hard-curated (+2.8 pp) loci. Contig fragmentation was **not** the mechanism (0/3,385 loci unplaced). minimap2 presets govern **segmentation, not alignability** (asm5→asm20: block length 5.11×, union coverage +0.48 pp). |
+
+### Layout
+
+```
+experiment_na19240/
+  na19240_alignment_experiment.pdf/.md   Synthesis report across all three tracks
+  fig_na19240_synthesis.png              Six-panel headline figure
+  track1_trichotomy/                     Confident/unclear/failed classification, genome-wide
+    TRICHOTOMY_SPEC.md                     Pre-registered class definitions
+  track2_clinical/                       Prospective test of the a-priori score
+    PREREGISTRATION.md                     Outcome definitions written before computing them
+  track3_reffree/                        Reference-free prediction + exchangeability test
+  */large/                               Genome-wide parquet/BED outputs
+```
+
+### Method findings worth knowing before you build on this
+
+- **s2/s1 does not transfer between alignment geometries.** minimap2 emits `s2` per *chain*, so with
+  whole-contig queries the median per-record ratio saturates at 1.000 and carries no per-locus
+  information. Re-running with 10 kb windows as queries recovers it (median 0.0061). The two
+  geometries differ **164×** in median ambiguity.
+- **A more permissive parameter is not monotonically more permissive**: widening chaining bandwidth
+  (`-r 100000,1000000`) *lost* 120 Mb of union coverage relative to the asm10 default.
+- **Two sweep settings were no-ops**: `-x asm10 -z 200,100` ≡ `-x asm10`, and `-x asm5 -k 19 -w 19`
+  ≡ `-x asm5` — the presets already set those values.
+- **No tool is an oracle.** The two externally produced aligners agree with each other (κ=0.698) no
+  better than either agrees with our minimap2 consensus (0.646, 0.608).
+- **Exchangeability is outcome-dependent.** Agreement within a parameter family measures
+  *reproducibility*; cross-tool agreement is better for detecting *placement error*. The two tracks
+  reached apparently opposite conclusions and §5 of the report reconciles them rather than
+  choosing one.
+
+### Additional limitations for this experiment
+
+- One sample, one assembler: nothing separates properties of this assembly from properties of the
+  HPRC pipeline, and n=1 gives no population variance.
+- The placement labels measure *contested placement*, not demonstrated error. No orthogonal truth
+  set says these loci are wrong.
+- NA19240 is female, so 17 chrY panel genes (including the *CDY1*/*DAZ*/*BPY2* ampliconic set) were
+  dropped by name rather than reported as passing.
+- Trichotomy thresholds are descriptive, not validated.
+- **There is still no per-locus ground truth for assembly correctness.** That needs orthogonal
+  experimental validation and remains Phase 1 of the roadmap.
 
 ## Reproducing
 
@@ -69,7 +136,9 @@ python prototype2_sensitivity/src/analyze.py
 ```
 
 Reference data (~4 GB) is **not** committed — `scripts/fetch_data.sh` retrieves it from UCSC and
-NCBI. Prototype 2's sweep takes ~3.2 h wall on 10 cores.
+NCBI. Prototype 2's sweep takes ~3.2 h wall on 10 cores. The NA19240 experiment additionally needs
+the HPRC release2 assemblies (~1.8 GB, both haplotypes); `scripts/fetch_na19240.sh` retrieves those
+plus the shipped annotation and the two external alignments.
 
 ## Scope and limitations — read before citing
 

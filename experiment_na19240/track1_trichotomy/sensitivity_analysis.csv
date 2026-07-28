@@ -1,0 +1,8 @@
+axis,setting,n_settings,frac_confident,frac_unclear,frac_failed
+stability_tolerance_bp,10000,8,0.3707,0.5747,0.0546
+stability_tolerance_bp,50000,8,0.7679,0.1775,0.0546
+stability_tolerance_bp,100000,8,0.8643,0.081,0.0546
+stability_tolerance_bp,500000,8,0.9012,0.0442,0.0546
+stability_tolerance_bp,1000000,8,0.9012,0.0441,0.0546
+n_settings,3_presets,3,0.8675,0.0849,0.0476
+n_settings,8_settings,8,0.8643,0.081,0.0546

@@ -1,0 +1,167 @@
+{
+ "y_unreliable__full21": {
+  "auc": 0.9830149126759689,
+  "auc_lo": 0.9824412262574557,
+  "auc_hi": 0.9837457549608323,
+  "pr_auc": 0.3597545331317067,
+  "n_test": 140710,
+  "n_pos": 2800,
+  "base_rate": 0.019899083220808755
+ },
+ "y_unreliable__kmer_only": {
+  "auc": 0.9791162572381574,
+  "auc_lo": 0.9782047612711535,
+  "auc_hi": 0.9801340520033544,
+  "pr_auc": 0.3217382761737237,
+  "n_test": 140710,
+  "n_pos": 2800,
+  "base_rate": 0.019899083220808755
+ },
+ "y_unreliable__annotation_only": {
+  "auc": 0.9690227995483599,
+  "auc_lo": 0.9678207699809501,
+  "auc_hi": 0.9699731801187222,
+  "pr_auc": 0.2264329467092969,
+  "n_test": 140710,
+  "n_pos": 2800,
+  "base_rate": 0.019899083220808755
+ },
+ "y_unreliable__hapcon_only": {
+  "auc": 0.9343601857318956,
+  "auc_lo": 0.9296749089338316,
+  "auc_hi": 0.9382706364222577,
+  "pr_auc": 0.4613746911651648,
+  "n_test": 140710,
+  "n_pos": 2800,
+  "base_rate": 0.019899083220808755
+ },
+ "y_unreliable__segdup_only": {
+  "auc": 0.5822427851497353,
+  "auc_lo": 0.5757150334215004,
+  "auc_hi": 0.589654748370293,
+  "pr_auc": 0.03185201860583736,
+  "n_test": 140710,
+  "n_pos": 2800,
+  "base_rate": 0.019899083220808755
+ },
+ "y_p1mode__full21": {
+  "auc": 0.7745703373855859,
+  "auc_lo": 0.7705414320113579,
+  "auc_hi": 0.7777367733172663,
+  "pr_auc": 0.462249399467279,
+  "n_test": 140710,
+  "n_pos": 19329,
+  "base_rate": 0.13736763556250445
+ },
+ "y_p1mode__kmer_only": {
+  "auc": 0.6774889918843758,
+  "auc_lo": 0.6732569853961073,
+  "auc_hi": 0.6827395460951221,
+  "pr_auc": 0.4582457252838388,
+  "n_test": 140710,
+  "n_pos": 19329,
+  "base_rate": 0.13736763556250445
+ },
+ "y_p1mode__annotation_only": {
+  "auc": 0.7152159211574097,
+  "auc_lo": 0.7115777115445225,
+  "auc_hi": 0.7191412368256312,
+  "pr_auc": 0.289983524214953,
+  "n_test": 140710,
+  "n_pos": 19329,
+  "base_rate": 0.13736763556250445
+ },
+ "y_p1mode__hapcon_only": {
+  "auc": 0.5867936084461931,
+  "auc_lo": 0.5824663052168105,
+  "auc_hi": 0.591300558061565,
+  "pr_auc": 0.35818310255698127,
+  "n_test": 140710,
+  "n_pos": 19329,
+  "base_rate": 0.13736763556250445
+ },
+ "y_p1mode__segdup_only": {
+  "auc": 0.5344606034905565,
+  "auc_lo": 0.5319992190414747,
+  "auc_hi": 0.5368117953084359,
+  "pr_auc": 0.15746765994445167,
+  "n_test": 140710,
+  "n_pos": 19329,
+  "base_rate": 0.13736763556250445
+ },
+ "_label_agreement": 0.8414742598504105,
+ "_base_default": 0.030342648942453827,
+ "_base_p1mode": 0.18704331725057904,
+ "_controlled_400kb_windows": {
+  "n_windows": 389,
+  "window_bp": 400000,
+  "note": "389 randomly placed 400 kb windows from the maternal haplotype (Prototype 1's probe scale), aligned to CHM13 under both flag sets; one representative record per query. Isolates FLAG SET from query length.",
+  "default": {
+   "frac_s2_gt_s1": 0.0,
+   "median_ratio": 0.0022,
+   "frac_ge_0p5": 0.0848,
+   "frac_mapq0": 0.018,
+   "mean_ratio": 0.0956
+  },
+  "p1_flags": {
+   "frac_s2_gt_s1": 0.0386,
+   "median_ratio": 0.0023,
+   "frac_ge_0p5": 0.0977,
+   "frac_mapq0": 0.0026,
+   "mean_ratio": 0.1178
+  },
+  "p1_published_realised": {
+   "xr_chain_ratio_mean": 0.0455,
+   "xr_hard_rate": 0.0374,
+   "note": "xr_hard 0.0374 is a FIVE-term disjunction and therefore an UPPER BOUND on P1's s2/s1>=0.5 rate alone."
+  },
+  "conclusion": "SUPPORTED: at 400 kb the alignment mode barely changes the ratio (median 0.0022 vs 0.0023), so the whole-contig divergence is NOT a query-length effect; the earlier query-length explanation is withdrawn. NOT SUPPORTED: agreement with Prototype 1's realised values. Our means (0.0956 default / 0.1178 P1-flags) are 2.1-2.6x P1's 0.0455, and our frac>=0.5 (0.0848/0.0977) is 2.3-2.6x P1's 0.0374 hard rate. Matching probe LENGTH is not sufficient to reproduce P1's ratio distribution; an earlier draft wrongly claimed it was.",
+  "untested_hypothesis_query_placement": {
+   "note": "P1's probes were gene bodies; ours were uniformly placed. Direction is consistent with a placement effect but this was NOT tested - P1's gene-probe selection was not replicated.",
+   "our_windows": {
+    "segdup_cov": 0.0728,
+    "censat_cov": 0.1206,
+    "km_frac_multi": 0.32
+   },
+   "genome_wide_mat_bins": {
+    "segdup_cov": 0.0612,
+    "censat_cov": 0.0789,
+    "km_frac_multi": 0.2937
+   },
+   "supporting_observation": "only 25 of 105,203 genic test bins are positive under Outcome A"
+  }
+ },
+ "_wholecontig_per_bin_ratio": {
+  "default": {
+   "n_bins": 302371,
+   "frac_gt_1": 0.0,
+   "median": 0.0043,
+   "frac_ge_0p5": 0.0333
+  },
+  "c_only": {
+   "n_bins": 297265,
+   "frac_gt_1": 0.0854,
+   "median": 0.1271,
+   "frac_ge_0p5": 0.176
+  },
+  "p1_flags": {
+   "n_bins": 297360,
+   "frac_gt_1": 0.0841,
+   "median": 0.1271,
+   "frac_ge_0p5": 0.1758
+  }
+ },
+ "_flipped_bins": {
+  "n_flipped_0_to_1": 44331,
+  "frac_with_mapq60": 0.9958,
+  "median_default_ratio": 0.0136,
+  "median_p1flag_ratio": 0.9173,
+  "note": "Bins the mode change turns from reliable to unreliable are overwhelmingly MAPQ-60 placements."
+ },
+ "_span_stratification_caveat": {
+  "note": "An earlier draft stratified the whole-haplotype -c run by primary-alignment SPAN and read it as a query-length effect. That was invalid: span is not query length, 90.8% of 14,614 whole-contig primaries have spans <=400 kb (though only 8.35% of aligned bp), and the strata ran opposite to the claim.",
+  "frac_primaries_span_le_400kb": 0.908,
+  "bp_weighted_share_span_le_400kb": 0.0835
+ },
+ "_base_rate_coincidence_caveat": "Our default-mode base rate 3.695% vs P1's xr_hard 3.74% is a coincidence of AGGREGATE rates and is NOT evidence the two labels identify the same loci."
+}

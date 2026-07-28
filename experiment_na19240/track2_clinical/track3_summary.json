@@ -1,0 +1,23 @@
+{
+ "n_genes_lifted": 19369,
+ "lift_ok": 19229,
+ "lift_partial": 124,
+ "lift_fail": 16,
+ "n_loci_measured": 3385,
+ "n_nonzero_risk": 1353,
+ "auc_asm_hard": 0.9545628394955462,
+ "auc_asm_hard_lo": 0.925075454914841,
+ "auc_asm_hard_hi": 0.9813601717602585,
+ "auc_cactus": 0.8816700569054937,
+ "auc_cactus_lo": 0.8121137418094858,
+ "auc_cactus_hi": 0.9592093560140316,
+ "ece_asm_restricted": 0.026389747413639694,
+ "ece_cactus_restricted": 0.343432658456596,
+ "ece_asm_overall": 0.003020990375092824,
+ "ece_cactus_overall": 0.023361186315637356,
+ "n_consensus_variants": 819386,
+ "n_raw_calls": 4507353,
+ "jaccard_within_mm2": 0.9562739348248412,
+ "jaccard_across": 0.6457284617405395,
+ "median_divergence": 0.0013
+}
