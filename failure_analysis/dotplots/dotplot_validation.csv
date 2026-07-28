@@ -1,0 +1,9 @@
+test,expected,observed,passed
+T1 self-vs-self diagonal,"all 1,970 k-mers on the main diagonal, 0 reverse","1970/1970 on diagonal, reverse=0",True
+T2 sequence vs its reverse complement,"all matches in the reverse channel on the antidiagonal, 0 forward","reverse=1970, all on antidiagonal=1970, forward=0",True
+T3 synthetic inverted repeat,reverse matches lie on x+y = len-k,"reverse=1140, on expected antidiagonal=1140",True
+"T4 palindrome channel, odd vs even k",an odd-length DNA k-mer can never equal its own reverse complement,k=31 palindromes=0; k=30 palindromes=313; explicit even-k self-RC 30mer -> 1,True
+T5 extract_sequence coordinate convention,samtools 1-based inclusive: chr1:1000000-1000200 -> 201 bp,"201 bp, alphabet ACGT",True
+T5b docstring claim that non-ACGT is removed,docstring states non-ACGT characters are stripped,"code only calls .upper(); N is retained. compute_dotplot instead skips N-containing k-mers, so results are unaffected. Docstring is inaccurate, behaviour is safe.",False
+Strand handling of the derived assembly interval,a PAF strand '-' interval must be reverse-complemented before plotting,"cell D raw interval gives forward=0 reverse=9,729; after reverse-complementing, forward=9,729 reverse=0",True
+MAX_MATCHES truncation is scan-order dependent,the truncated flag is set and only part of the x-range is scanned,"4 of 8 150 kb self panels truncated at k=31, reaching only 20.9-96.9% of the x-axis; resolved by raising k to 101/201 or narrowing to 80 kb. No delivered panel is truncated.",True

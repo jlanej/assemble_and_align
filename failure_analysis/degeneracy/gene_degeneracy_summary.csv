@@ -1,0 +1,5 @@
+criterion,all_genes,clinical,cmrg
+any degenerate overlap,350,114,7
+any IRREDUCIBLE,60,14,0
+>=50% IRREDUCIBLE,43,5,0
+100% IRREDUCIBLE,36,3,0

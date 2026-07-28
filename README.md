@@ -163,3 +163,53 @@ per-claim citations in [`taxonomy/claims_merged.csv`](taxonomy/claims_merged.csv
 
 Data sources: UCSC golden-path GRCh38 (hg38) and T2T-CHM13v2.0 (hs1) sequence and annotation;
 GIAB HG002 CMRG v1.00 truth sets.
+
+---
+
+## Failure analysis: the good, the unclear and the failed
+
+A focused analysis of *where* and *why* alignment fails, and whether the failing regions have a
+single true alignment at all. Three tracks: a reimplementation-grade methods specification plus an
+interactive karyogram; dot-plot exemplars showing the mechanism; and a formal test of alignment
+degeneracy.
+
+| Result | Number |
+|---|---|
+| **No single best placement** | 4.67% of the reference (14,280 windows, 142.8 Mb) has best and second-best placements with indistinguishable chaining scores (s2/s1 ≥ 0.99); **zero** are CONFIDENT. |
+| **Degeneracy is sequence-intrinsic** | An alignment-free measure (canonical 31-mer multiplicity, **no aligner anywhere**) predicts the tied set at held-out AUC **0.9881** on chromosomes never used for fitting (n = 141,837), against a pre-registered falsification threshold of ≤ 0.60. A better aligner cannot fix this. |
+| **Irreducible fraction** | 3.738% [[3.671-3.805]] = 114.2 Mb at the p95 k-mer cut; **31–148 Mb across p90–p99**. Report the range, not a point. |
+| **How many answers** | Of 10,664 enumerated tied windows, 41.5% have ≥ 2 near-optimal loci (max 22), 68.8% have ≥ 2 offsets (max 67), 3% are **byte-identical in score** — the winner is minimap2's tie-break, not the data. |
+| **Acrocentric interchromosomal degeneracy** | The competitor is on a *different chromosome* in 39.58% [[37.93-41.25]] of tied acrocentric windows vs 1.10% elsewhere, odds ratio **58.7** [[46.68-73.91]]. |
+| **UNCLEAR is two populations** | Ambiguity-driven windows reproduce between haplotypes 78.5% of the time; instability-driven ones 17.9%. Ambiguity is a property of the *reference locus*; instability of the *individual assembly*. Different fixes. |
+| **Clinical** | 114 clinically reported genes overlap the degenerate class, 14 the irreducible class. ***SMN2*** **is 100% degenerate and 100% irreducible; *SMN1* is 100% degenerate** — the spinal muscular atrophy locus, reached without any curated hardness list. |
+| **Objective decides the answer** | Changing only the minimap2 preset moves the chosen placement in 17.09% of tied windows (median shift 800 kb, max 102 Mb). |
+| **Honesty number** | 44.69% of the tied set (63.8 Mb) is a **shared blind spot** where every external arbiter is silent. Tool-independence is untestable there and is not claimed. |
+| **Negative results** | Representational non-uniqueness is essentially absent (p95 shift 5 bp) — degeneracy lives in *placement*, not CIGAR representation. And the four FAILED criteria have **no** visually distinct dot-plot signatures (context η² = 0.642 > criterion η² = 0.466, n = 320). |
+
+### Layout
+
+```
+failure_analysis/
+  failure_analysis_report.pdf/.md   the synthesis
+  fig_degeneracy_synthesis.png      6-panel headline figure
+  methods/     METHODS_trichotomy.md   reimplementation-grade class definitions
+               DEGENERACY_SPEC.md      four degeneracy types, pre-registered
+               DOTPLOT_SELECTION_RULE.md
+  karyogram/   karyogram_na19240.html  INTERACTIVE, offline, no dependencies (4.5 MB)
+               fig_karyogram_static.png
+               failure_anatomy.csv     criterion co-occurrence by context/chromosome
+  dotplots/    fig1_triptych.png       good/unclear/failed, best vs runner-up
+               fig2_mechanism_gallery.png, fig3_degeneracy.png
+               dotplot_regions.csv     exemplar coordinates + interval provenance
+  degeneracy/  degeneracy_windows.parquet  every window classified
+               large/degeneracy_windows.bed.gz
+               clinical_genes_degenerate.csv, tool_independence.csv, + 14 tables
+```
+
+**Open `failure_analysis/karyogram/karyogram_na19240.html` in any browser** — it is fully
+self-contained (canvas-rendered, zero external references, works from a `file://` URL offline).
+Toggle class / cause / the s2/s1 degeneracy view; click any region for its evidence row.
+
+Dot plots use the exact-k-mer implementation from `long_read_visualization`
+(forward / reverse-complement / palindrome classification following wotplot, Fedarko 2023,
+*JOSS* 8(92):6012), validated on five behavioural tests before use and left unmodified.

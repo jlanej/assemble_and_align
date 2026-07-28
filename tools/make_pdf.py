@@ -241,8 +241,7 @@ def render(md_path, out_path, img_resolver, title="Report"):
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(colors.HexColor("#777777"))
         canvas.drawRightString(PAGE_W - MARGIN, MARGIN * 0.55, f"{d.page}")
-        canvas.drawString(MARGIN, MARGIN * 0.55,
-                          "Assembly-to-reference alignment: failure modes and a calibrated-confidence programme")
+        canvas.drawString(MARGIN, MARGIN * 0.55, title)
         canvas.restoreState()
 
     doc.addPageTemplates([PageTemplate(id="main", frames=[frame], onPage=footer)])
