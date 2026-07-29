@@ -1,0 +1,5 @@
+chrom,samp_start,samp_end,samp_len,n_frac,p_small,rho_small,p_big,rho_big,modelled,label
+chr13,7260000,7860000,600000,0.0,24,0.37739842927050415,46970,1.0,True,rDNA_modelled_positive_control
+chr15,3350000,3950000,600000,0.0,24,0.36221115511287116,43949,0.9897653272811306,True,rDNA_modelled_positive_control
+chr14,2175000,2775000,600000,0.0,24,0.36697467898715946,44272,0.9396701263927677,False,rDNA_modelled_positive_control
+chr21,4075000,4675000,600000,0.0,24,0.3665046601864075,44385,0.9999999999999998,True,rDNA_modelled_positive_control

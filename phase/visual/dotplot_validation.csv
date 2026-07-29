@@ -1,0 +1,28 @@
+check,detail,period_bp,injected_offset_bp,expected_shift_bp,recovered_shift_bp,residual_mod_period_bp,I_exact,I_best,note,outcome
+synthetic_phase_recovery_SIMULATED,period 170 bp,170,57,-57,113,0,0.2536,0.9773,"SIMULATED sequence, point divergence 0.03",PASS
+synthetic_phase_recovery_SIMULATED,period 170 bp,170,123,-123,47,0,0.2651,0.9778,"SIMULATED sequence, point divergence 0.03",PASS
+synthetic_phase_recovery_SIMULATED,period 2034 bp,2034,1949,-1949,85,0,0.2496,0.9606,"SIMULATED sequence, point divergence 0.05",PASS
+synthetic_phase_recovery_SIMULATED,period 211 bp,211,146,-146,-146,0,0.2399,0.9781,"SIMULATED sequence, point divergence 0.03",PASS
+synthetic_phase_recovery_SIMULATED,period 172 bp,172,82,-82,-82,0,0.2835,0.9756,"SIMULATED sequence, point divergence 0.03",PASS
+synthetic_phase_recovery_SIMULATED,period 42 bp,42,38,-38,-38,0,0.3319,0.9851,"SIMULATED sequence, point divergence 0.02",PASS
+synthetic_phase_recovery_SIMULATED,period 26 bp,26,7,-7,-7,0,0.3066,0.9871,"SIMULATED sequence, point divergence 0.02",PASS
+synthetic_phase_recovery_SIMULATED,period 5 bp,5,2,-2,-2,0,0.3962,0.9853,"SIMULATED sequence, point divergence 0.02",PASS
+synthetic_phase_recovery_SIMULATED,period 1973 bp,1973,542,-542,-542,0,0.2592,0.9605,"SIMULATED sequence, point divergence 0.05",PASS
+fft_vs_naive_loop,7 shifts on random 3 kb sequence,,,,,,,,max |FFT - direct loop| = 1.11e-16,PASS
+identical_sequence_estimator,identity of a sequence with itself,,,,,,0.9999999999999997,1.0,estimator returns 1.0 on identical input (required check; the biased fixed-cardinality Jaccard returned 0.1298),PASS
+offset_profile_equals_2D_grid,J(sep+shift) vs pair_measure grid,170,,,,,,,max abs difference 5.55e-16; the 2-D phase surface is exactly a 1-D offset profile,PASS
+full_overlap_design,"min comparable bases across all 1,552 measured pairs",,,,,,,,min = 2000.0 of W=2000 (pilot design would give ~51 at |shift|~1949),PASS
+modelled_array_screen,POSITIVE_rDNA_chr13,46970,,,,,1.0,,"200 kb tiles, n_tiles=18, small-period max 0.427 at 4 bp",PASS
+modelled_array_screen,POSITIVE_rDNA_chr21,44385,,,,,1.0,,"200 kb tiles, n_tiles=13, small-period max 0.412 at 4 bp",PASS
+modelled_array_screen,POSITIVE_rDNA_chr15,42527,,,,,1.0,,"200 kb tiles, n_tiles=11, small-period max 0.413 at 4 bp",PASS
+modelled_array_screen,POSITIVE_rDNA_chr22,43376,,,,,1.0,,"200 kb tiles, n_tiles=5, small-period max 0.416 at 4 bp",PASS
+modelled_array_screen,POSITIVE_rDNA_chr14,44272,,,,,1.0,,"200 kb tiles, n_tiles=4, small-period max 0.410 at 4 bp",PASS
+modelled_array_screen,NEGATIVE_chr19_real_HOR,10200,,,,,0.763983,,"200 kb tiles, n_tiles=20, small-period max 0.965 at 340 bp",PASS
+modelled_array_screen,NEGATIVE_hsat3_chr9,41129,,,,,0.410799,,"200 kb tiles, n_tiles=139, small-period max 0.740 at 5 bp",PASS
+modelled_array_screen,NEGATIVE_mon_chr10,45673,,,,,0.283638,,"200 kb tiles, n_tiles=3, small-period max 0.520 at 171 bp",PASS
+modelled_array_screen,NEGATIVE_hsat1A_chr13,42337,,,,,0.477036,,"200 kb tiles, n_tiles=25, small-period max 0.803 at 42 bp",PASS
+modelled_array_screen,NEGATIVE_bsat_chr22,15244,,,,,0.381703,,"200 kb tiles, n_tiles=10, small-period max 0.688 at 1906 bp",PASS
+modelled_array_screen,NEGATIVE_hsat2_chr1,10656,,,,,0.677222,,"200 kb tiles, n_tiles=67, small-period max 0.923 at 1776 bp",PASS
+modelled_array_screen,NEGATIVE_gsat_chr12,11621,,,,,0.272042,,"200 kb tiles, n_tiles=1, small-period max 0.349 at 188 bp",PASS
+modelled_degenerate_case,"chr13 rDNA probes one modelled unit (46,970 bp) apart",46970,,0,0,0,1.0,1.0,"identity 1.000000 at shift 0; 83.6% of k=31 matches on the main diagonal — degenerate, needs no rescue",PASS
+period_misspecification_artefact,chr18 HOR accumulation rate vs snap period,2035.9,,,,,,,"rate 967.5 bp/Mb at integer 2034 (p=0.005) collapses to 45.0 bp/Mb (p=0.23) at refined period; n=467 independent cells, 200 permutations, identical rate grid",PASS

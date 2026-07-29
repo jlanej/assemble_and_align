@@ -1,0 +1,41 @@
+figure,panel,region,family,method,k,tile_bp,n,measurement,truncated,n_fraction
+fig1_teaching.png,a,chr18:16582226-16584225 vs chr18:17082836-17084835,hor,"exact k-mer dot plot (user dot_plot.compute_dotplot, unmodified)",31,,1944,"forward k=31 matches, as-extracted; displaced diagonal at +1,298 bp",False,0.0
+fig1_teaching.png,b,chr18:16582226-16584225 vs chr18:17084134-17086133,hor,"exact k-mer dot plot (user dot_plot.compute_dotplot, unmodified)",31,,2395,"forward k=31 matches after +1,298 bp register correction",False,0.0
+fig1_teaching.png,c,chr18:16582226-16584225 vs chr18:17080802-17086869,hor,"FFT one-hot shift-identity, 1 bp resolution, full-overlap (W=2000)",,,4069,"base identity at every shift in ±2,034 bp; null = 20 within-window shuffles",False,0.0
+fig2_phase_surface.png,a,chr18:15971634-20740248,hor,"offset-identity profile J(sep+shift), row-max pooled to 170 rows for display",,,180,"identity vs (separation, phase shift); anchor chr18:16688960-16690959",False,0.0
+fig2_phase_surface.png,b,chr18:15971634-20740248,hor,"argmax shift per separation; accumulation tested at refined period 2,035.90 bp",,,180,"best shift vs separation (rate 45 bp/Mb, p=0.23 on n=467 independent cells)",False,0.0
+fig2_phase_surface.png,c,chr10:39068403-39617055,mon,"offset-identity profile J(sep+shift), row-max pooled to 170 rows",,,180,"identity vs (separation, phase shift) — no ridge",False,0.0
+fig3_family_gallery.png,row 1 col 1,chr18:18636980-18638979 vs chr18:18736695-18738694,hor,"exact k-mer dot plot (user dot_plot, unmodified)",31,,2417,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 1 col 2,chr18:18636980-18638979 vs regionB shifted -1014 bp,hor,"exact k-mer dot plot (user dot_plot, unmodified)",31,,2457,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 1 col 3,chr18:18636980-18638979 vs chr18:18736695-18738694,hor,"FFT shift-identity, 1 bp, full-overlap W=2000",,,4071,identity vs shift; excess +0.702 over matched null,False,0.0
+fig3_family_gallery.png,row 2 col 1,chr22:1540369-1542368 vs chr22:1589925-1591924,bsat,"exact k-mer dot plot (user dot_plot, unmodified)",31,,1433,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 2 col 2,chr22:1540369-1542368 vs regionB shifted -13 bp,bsat,"exact k-mer dot plot (user dot_plot, unmodified)",31,,1420,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 2 col 3,chr22:1540369-1542368 vs chr22:1589925-1591924,bsat,"FFT shift-identity, 1 bp, full-overlap W=2000",,,3813,identity vs shift; excess +0.697 over matched null,False,0.0
+fig3_family_gallery.png,row 3 col 1,chr13:2855121-2857120 vs chr13:3855141-3857140,hsat1A,"exact k-mer dot plot (user dot_plot, unmodified)",31,,3439,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 3 col 2,chr13:2855121-2857120 vs regionB shifted -34 bp,hsat1A,"exact k-mer dot plot (user dot_plot, unmodified)",31,,3427,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 3 col 3,chr13:2855121-2857120 vs chr13:3855141-3857140,hsat1A,"FFT shift-identity, 1 bp, full-overlap W=2000",,,85,identity vs shift; excess +0.459 over matched null,False,0.0
+fig3_family_gallery.png,row 4 col 1,chr9:49055557-49057556 vs chr9:54055557-54057556,hsat3,"exact k-mer dot plot (user dot_plot, unmodified)",31,,2330,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 4 col 2,chr9:49055557-49057556 vs regionB shifted +4 bp,hsat3,"exact k-mer dot plot (user dot_plot, unmodified)",31,,2329,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 4 col 3,chr9:49055557-49057556 vs chr9:54055557-54057556,hsat3,"FFT shift-identity, 1 bp, full-overlap W=2000",,,11,identity vs shift; excess +0.397 over matched null,False,0.0
+fig3_family_gallery.png,row 5 col 1,chr10:39259805-39261804 vs chr10:39359737-39361736,mon,"exact k-mer dot plot (user dot_plot, unmodified)",31,,0,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 5 col 2,chr10:39259805-39261804 vs regionB shifted -116 bp,mon,"exact k-mer dot plot (user dot_plot, unmodified)",31,,0,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 5 col 3,chr10:39259805-39261804 vs chr10:39359737-39361736,mon,"FFT shift-identity, 1 bp, full-overlap W=2000",,,345,identity vs shift; excess +0.156 over matched null,False,0.0
+fig3_family_gallery.png,row 6 col 1,chr8:46589803-46591802 vs chr8:46639713-46641712,gsat,"exact k-mer dot plot (user dot_plot, unmodified)",31,,0,as-extracted forward matches,False,0.0
+fig3_family_gallery.png,row 6 col 2,chr8:46589803-46591802 vs regionB shifted +164 bp,gsat,"exact k-mer dot plot (user dot_plot, unmodified)",31,,0,register-corrected forward matches,False,0.0
+fig3_family_gallery.png,row 6 col 3,chr8:46589803-46591802 vs chr8:46639713-46641712,gsat,"FFT shift-identity, 1 bp, full-overlap W=2000",,,435,identity vs shift; excess +0.102 over matched null,False,0.0
+fig4_boundary.png,a,"8 intervals, CHM13 primary chromosomes",hor,best-of-shift identity minus matched within-window-shuffle null,,,384,"excess +0.5578 [+0.5414,+0.5736] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"6 intervals, CHM13 primary chromosomes",bsat,best-of-shift identity minus matched within-window-shuffle null,,,192,"excess +0.2113 [+0.1786,+0.2468] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"6 intervals, CHM13 primary chromosomes",hsat3,best-of-shift identity minus matched within-window-shuffle null,,,240,"excess +0.1819 [+0.1690,+0.1947] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"6 intervals, CHM13 primary chromosomes",hsat1A,best-of-shift identity minus matched within-window-shuffle null,,,288,"excess +0.1798 [+0.1701,+0.1899] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"4 intervals, CHM13 primary chromosomes",hsat2,best-of-shift identity minus matched within-window-shuffle null,,,200,"excess +0.1596 [+0.1321,+0.1896] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"8 intervals, CHM13 primary chromosomes",mon,best-of-shift identity minus matched within-window-shuffle null,,,216,"excess +0.0605 [+0.0522,+0.0688] 95% bootstrap CI",False,0.0
+fig4_boundary.png,a,"2 intervals, CHM13 primary chromosomes",gsat,best-of-shift identity minus matched within-window-shuffle null,,,32,"excess +0.0293 [+0.0184,+0.0405] 95% bootstrap CI",False,0.0
+fig4_boundary.png,b,40 intervals across 7 families,all,Spearman + OLS of excess on unit homogeneity,,,40,"rho=+0.811 p=2.2e-10; OLS R2=0.594 (homogeneity alone), 0.854 with log period",False,0.0
+fig4_boundary.png,c,6 bSat intervals,bsat,"Mann-Whitney U, one-sided",,,6,"long-unit 0.3085 (n=3) vs short-unit 0.0318 (n=3), p=0.05",False,0.0
+fig5_polar_phase.png,αSat HOR,chr18 largest hor interval,hor,phase mod refined period 2036.017 bp; Rayleigh test,,,327,"circular concentration R=0.3779, Rayleigh p=5.25e-21",False,0.0
+fig5_polar_phase.png,βSat,chr22 largest bsat interval,bsat,phase mod refined period 1901.902 bp; Rayleigh test,,,211,"circular concentration R=0.1711, Rayleigh p=0.00201",False,0.0
+fig5_polar_phase.png,HSat1A,chr13 largest hsat1A interval,hsat1A,phase mod refined period 42.000 bp; Rayleigh test,,,953,"circular concentration R=0.0999, Rayleigh p=7.24e-05",False,0.0
+fig5_polar_phase.png,αSat monomeric,chr10 largest mon interval,mon,phase mod refined period 171.484 bp; Rayleigh test,,,193,"circular concentration R=0.2039, Rayleigh p=0.000306",False,0.0
+fig6_validation.png,a,synthetic (simulated) tandem arrays,simulated,FFT shift-identity on simulated sequence with injected phase offset,,,9,"9/9 injected offsets recovered, residual mod period = 0 bp",False,0.0
+fig6_validation.png,b,chr13:6100001-6102000 vs chr13:6146971-6148970,rDNA (modelled),"exact k-mer dot plot (user dot_plot, unmodified)",31,,2356,"identity 1.000000 at shift 0 — degenerate perfect tandem, no rescue needed",False,0.0
+fig6_validation.png,c,5 annotated rDNA + 7 real satellite intervals,controls,"tiled shift-identity screen, 200 kb tiles, threshold 0.95 at period>10 kb",,200000,12,"sensitivity 5/5 Wilson [0.566,1.000]; false positive 0/7 Wilson [0.000,0.354]",False,0.0
