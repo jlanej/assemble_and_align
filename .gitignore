@@ -27,3 +27,8 @@ venv/
 # os
 .DS_Store
 Thumbs.db
+
+# phase-5 bulk matrices — regenerable from structure/geometry/structure_engine.py and
+# structure/prediction/extract_structural.py; excluded to keep the repo clonable
+structure/geometry/large/
+structure/prediction/large/

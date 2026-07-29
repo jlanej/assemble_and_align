@@ -213,3 +213,41 @@ Toggle class / cause / the s2/s1 degeneracy view; click any region for its evide
 Dot plots use the exact-k-mer implementation from `long_read_visualization`
 (forward / reverse-complement / palindrome classification following wotplot, Fedarko 2023,
 *JOSS* 8(92):6012), validated on five behavioural tests before use and left unmodified.
+
+---
+
+## Structural geometry: describing the hard regions without alignment
+
+The prior phases described the genome's irreducible regions *extrinsically* — by how aligners fail
+on them. This phase describes them *intrinsically*, using self-comparison only, with **no aligner
+anywhere**. Four tracks: scaling laws and fractality; the visual geometry and a motif taxonomy;
+comparative structure and mechanism against NA19240; and whether structure predicts anything.
+
+| Result | Number |
+|---|---|
+| **Not fractal** | A discrete repeat hierarchy beats a power law by median ΔBIC = 677,312, winning 36/48 sub-windows vs 0/48. D_box = 1.128 [1.106, 1.152] but R² = 0.957 < the pre-registered 0.99 floor, and D_box moves with fit range (0.998 (narrow) / 1.128 (prereg) / 1.282 (upper)). |
+| **An integer lattice instead** | Monomer 170.008 bp [169.857, 170.189], n = 42 periods — **excludes the canonical 171 bp**. HOR = exactly n monomers, n ∈ {2, 4, 5, 6, 8, 15, 16, 16}, max deviation 21 bp. |
+| **Flat at high similarity** | Decay exponent median -0.0157 over 1.9 decades; plateau 0.542 vs 0.00084 in unique controls (646×). Segdups decay 8.61× faster — a clean dissociation. |
+| **Register drift, not divergence** | At ≥ 500 kb separation, identity at an exact unit multiple is 0.2622; after a sub-unit phase shift (median 1,280 bp) it is 0.9669. |
+| **Six motifs, no aligner** | All 179 surveyed regions classified; Cramér's V = 0.694 against the alignment-derived degeneracy class, specificity 1.000. |
+| **Cytogenetics from geometry** | Acrocentric pairs 13–21 and 14–22 give mean r = 0.6083 vs 0.0216 for other pairs (p = 1.7e-06) — the classical pairing, recovered unprompted. |
+| **Candidate new: centre-high homogeneity** | Interior − edge = +0.3001 [0.2339, 0.3672], n = 42, quadratic wins 34/42. Edge dilution excluded. |
+| **Prediction: a pre-registered null** | Within-window structure adds ΔAUC +0.00053 [-0.00032, +0.00143] over k-mer multiplicity at 39.6× the cost. **Except** interchromosomality: +0.06328 [+0.05373, +0.07307]. |
+
+**The reference artefact everyone should know about.** 9.35% of IRREDUCIBLE windows
+[8.83–9.90%] are **modelled, not assembled** — bit-identical sequence recurring within
+±250 kb, from CHM13's rDNA models. The largest contiguous irreducible satellite run
+(chr13:5.78–9.34 Mb) is 94.7% modelled. Two intuitive screens fail to detect this; see
+`structure/structure_report.md` §1.1 for the one that works.
+
+```
+structure/
+  structure_report.pdf/.md    the synthesis
+  scaling/                    SCALING_SPEC.md (pre-registration), fractality verdict, DFA, spectra
+  geometry/                   motif taxonomy, acrocentric cross-comparison, scale ladder
+  biology/                    KNOWN_BASELINE.md (verified citations), novelty_assessment.csv
+  prediction/                 PREDICTION_SPEC.md (pre-registration), the null and the exception
+```
+
+Two bulk matrices (`structure/geometry/large/`, `structure/prediction/large/`, ~160 MB) are
+gitignored and regenerable from `structure_engine.py` and `extract_structural.py`.

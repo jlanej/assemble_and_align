@@ -1,0 +1,13 @@
+{
+ "anchor_minimap2_s": 542.2726590633392,
+ "struct_cpu_s": 18847.8291079998,
+ "struct_wall_s": 2105.323162794113,
+ "sketch31_cpu_s": 572.2561433315277,
+ "bitident_cpu_s": 914.7875497341156,
+ "shift_identity_cpu_s": 1129.190482378006,
+ "total_cpu_s": 21464.06328344345,
+ "total_wall_s": 2407.847282409668,
+ "structural_x_anchor_cpu": 39.58168077387132,
+ "structural_x_anchor_wall": 4.440288925074541,
+ "ms_per_window_cpu": 70.26063950428637
+}

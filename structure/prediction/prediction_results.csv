@@ -1,0 +1,589 @@
+task,model,metric,value,ci_lo,ci_hi,n,note
+IRREDUCIBLE,A_annotation,AUC,0.9805701437687036,0.9790647223006876,0.9818837861935072,141837,C=10.0 cv_auc=0.9761 
+IRREDUCIBLE,A_annotation,AP,0.4966675884359987,,,141837,
+IRREDUCIBLE,A_annotation,AUC_chrX,0.9882839870703948,,,15426,
+IRREDUCIBLE,A_annotation_gb,AUC,0.9850251273213672,,,141837,gradient boosting 
+IRREDUCIBLE,B_kmer,AUC,0.9926309551405488,0.9912950197625016,0.993756112759314,141837,C=0.01 cv_auc=0.9867 
+IRREDUCIBLE,B_kmer,AP,0.8027547266211689,,,141837,
+IRREDUCIBLE,B_kmer,AUC_chrX,0.9939351025516072,,,15426,
+IRREDUCIBLE,B_kmer_gb,AUC,0.992582898938519,,,141837,gradient boosting 
+IRREDUCIBLE,C_structural,AUC,0.9676694954039634,0.9636689032293838,0.9714014333922656,141837,C=0.01 cv_auc=0.8739 
+IRREDUCIBLE,C_structural,AP,0.6859184476547433,,,141837,
+IRREDUCIBLE,C_structural,AUC_chrX,0.9659494926485216,,,15426,
+IRREDUCIBLE,C_structural_gb,AUC,0.9743896893379234,,,141837,gradient boosting 
+IRREDUCIBLE,C_nocard,AUC,0.9688882720359758,0.9649892761699268,0.9725668954289962,141837,C=0.01 cv_auc=0.8751 
+IRREDUCIBLE,C_nocard,AP,0.6871376082768443,,,141837,
+IRREDUCIBLE,C_nocard,AUC_chrX,0.9778824888048188,,,15426,
+IRREDUCIBLE,C_nocard_gb,AUC,0.9744014578311336,,,141837,gradient boosting 
+IRREDUCIBLE,C1_separation,AUC,0.9324191931366236,0.9279125780377382,0.9366781445899915,141837,C=0.01 cv_auc=0.9233 
+IRREDUCIBLE,C1_separation,AP,0.3688303211106435,,,141837,
+IRREDUCIBLE,C1_separation,AUC_chrX,0.9164324425246756,,,15426,
+IRREDUCIBLE,C1_separation_gb,AUC,0.9263969917116944,,,141837,gradient boosting 
+IRREDUCIBLE,D_combined,AUC,0.9931651088998596,0.9918200432882592,0.9942297604342744,141837,C=0.01 cv_auc=0.9909 
+IRREDUCIBLE,D_combined,AP,0.8252087784245993,,,141837,
+IRREDUCIBLE,D_combined,AUC_chrX,0.991638576590033,,,15426,
+IRREDUCIBLE,D_combined_gb,AUC,0.9927850318466452,,,141837,gradient boosting 
+IRREDUCIBLE,C2_location,AUC,0.9761829285529118,0.972731819121506,0.9794082192589773,141837,C=0.01 cv_auc=0.9770 
+IRREDUCIBLE,C2_location,AP,0.7225329225708716,,,141837,
+IRREDUCIBLE,C2_location,AUC_chrX,0.9913686090870556,,,15426,
+IRREDUCIBLE,C2_location_gb,AUC,0.987498505478042,,,141837,gradient boosting 
+IRREDUCIBLE,D2_all,AUC,0.9919391882849224,0.9903255263551228,0.9933351286436424,141837,C=0.01 cv_auc=0.9902 
+IRREDUCIBLE,D2_all,AP,0.8091591629235206,,,141837,
+IRREDUCIBLE,D2_all,AUC_chrX,0.9937950726785678,,,15426,
+IRREDUCIBLE,D2_all_gb,AUC,0.9927201161735406,,,141837,gradient boosting 
+IRREDUCIBLE,B_plus_C2,AUC,0.9916048889541338,0.9900079127274852,0.9929753069252232,141837,C=10.0 cv_auc=0.9909 
+IRREDUCIBLE,B_plus_C2,AP,0.7694752616139768,,,141837,
+IRREDUCIBLE,B_plus_C2,AUC_chrX,0.9935085250619232,,,15426,
+IRREDUCIBLE,B_plus_C2_gb,AUC,0.9908965994699702,,,141837,gradient boosting 
+IRREDUCIBLE,D_combined_minus_B_kmer,dAUC,0.0005254732183137,-0.0003178308185747,0.0014337926129491,141837,paired bootstrap n=2000; DeLong z=1.183 p=2.366e-01 
+IRREDUCIBLE,C_structural_minus_B_kmer,dAUC,-0.0249505979414522,-0.0285630958250082,-0.0214087707649258,141837,paired bootstrap n=2000; DeLong z=-13.437 p=3.673e-41 
+IRREDUCIBLE,C_nocard_minus_B_kmer,dAUC,-0.0237436189340424,-0.0271807851004966,-0.0203000562624574,141837,paired bootstrap n=2000; DeLong z=-13.194 p=9.518e-40 
+IRREDUCIBLE,C_structural_minus_A_annotation,dAUC,-0.0128737827523491,-0.0165284693525514,-0.0093365197445246,141837,paired bootstrap n=2000; DeLong z=-7.074 p=1.501e-12 
+IRREDUCIBLE,D2_all_minus_B_kmer,dAUC,-0.0007133683786267,-0.0018808296284777,0.0004350854969631,141837,paired bootstrap n=2000; DeLong z=-1.196 p=2.317e-01 
+IRREDUCIBLE,B_plus_C2_minus_B_kmer,dAUC,-0.0010319015561761,-0.0018763169473412,-0.0002821394082835,141837,paired bootstrap n=2000; DeLong z=-2.618 p=8.838e-03 
+IRREDUCIBLE,C2_location_minus_B_kmer,dAUC,-0.0165148834056599,-0.0196961351958606,-0.0135641647491755,141837,paired bootstrap n=2000; DeLong z=-10.587 p=3.412e-26 
+IRREDUCIBLE,D2_all_minus_D_combined,dAUC,-0.0012388415969405,-0.0020302183671533,-0.000577821768447,141837,paired bootstrap n=2000; DeLong z=-3.436 p=5.909e-04 
+IRREDUCIBLE_no_modelled,A_annotation,AUC,0.9834483686908828,0.98204968330402,0.984870138208638,141568,C=1.0 cv_auc=0.9779 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,A_annotation,AP,0.5733134679042646,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,A_annotation,AUC_chrX,0.9804995967590324,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,A_annotation_gb,AUC,0.985167779300093,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_kmer,AUC,0.9925043048638746,0.99122921909483,0.993722098384,141568,C=0.01 cv_auc=0.9878 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_kmer,AP,0.7991291053772269,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_kmer,AUC_chrX,0.9939619365081558,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_kmer_gb,AUC,0.9920377898960872,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural,AUC,0.9692244112067112,0.965321302213341,0.973103020784958,141568,C=0.01 cv_auc=0.9033 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural,AP,0.6994630207329109,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural,AUC_chrX,0.9384368830048704,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural_gb,AUC,0.97377050165849,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_nocard,AUC,0.970533015715976,0.9667623666088486,0.9742115764761708,141568,C=0.01 cv_auc=0.8889 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_nocard,AP,0.6979758749191367,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_nocard,AUC_chrX,0.9738384473189272,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_nocard_gb,AUC,0.9729858781706152,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C1_separation,AUC,0.938577316984037,0.9338239750045628,0.943075575149196,141568,C=0.01 cv_auc=0.9329 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C1_separation,AP,0.383237251824132,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C1_separation,AUC_chrX,0.916091923593702,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C1_separation_gb,AUC,0.9387764019814188,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D_combined,AUC,0.9926778754468134,0.9912863657411392,0.9939730146610636,141568,C=0.01 cv_auc=0.9900 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D_combined,AP,0.79656107702128,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D_combined,AUC_chrX,0.991259147738129,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D_combined_gb,AUC,0.9924456374394468,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C2_location,AUC,0.9755040064221326,0.9720316678121318,0.9790894819608412,141568,C=0.01 cv_auc=0.9732 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C2_location,AP,0.7382947098176446,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C2_location,AUC_chrX,0.9903567473992684,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C2_location_gb,AUC,0.9879725102424342,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all,AUC,0.991730546786031,0.9901902030357876,0.9931551606435712,141568,C=0.01 cv_auc=0.9878 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all,AP,0.787079188376146,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all,AUC_chrX,0.993725401725457,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all_gb,AUC,0.9927446542954612,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_plus_C2,AUC,0.9914807716594904,0.9898585490530069,0.9928386383158272,141568,C=1.0 cv_auc=0.9904 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_plus_C2,AP,0.7584398538654675,,,141568,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_plus_C2,AUC_chrX,0.9932680627782112,,,15413,modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_plus_C2_gb,AUC,0.9904971451955356,,,141568,gradient boosting modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D_combined_minus_B_kmer,dAUC,0.000153287350773,-0.0007173302139316,0.0011713731717724,141568,paired bootstrap n=2000; DeLong z=0.363 p=7.167e-01 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural_minus_B_kmer,dAUC,-0.0233410738185473,-0.0271265486806829,-0.0198626424604497,141568,paired bootstrap n=2000; DeLong z=-12.534 p=4.838e-36 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_nocard_minus_B_kmer,dAUC,-0.0220140685502253,-0.025545995060792,-0.0186152068413965,141568,paired bootstrap n=2000; DeLong z=-12.332 p=6.089e-35 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C_structural_minus_A_annotation,dAUC,-0.0142780521999046,-0.0176232390009354,-0.0111609226332787,141568,paired bootstrap n=2000; DeLong z=-8.601 p=7.907e-18 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all_minus_B_kmer,dAUC,-0.0007826630905761,-0.0018336776033959,0.0003004242545413,141568,paired bootstrap n=2000; DeLong z=-1.421 p=1.553e-01 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,B_plus_C2_minus_B_kmer,dAUC,-0.0010140250865841,-0.0018061427350675,-0.0002452046290738,141568,paired bootstrap n=2000; DeLong z=-2.555 p=1.063e-02 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,C2_location_minus_B_kmer,dAUC,-0.0170218740843619,-0.0201662509548764,-0.0139485570408232,141568,paired bootstrap n=2000; DeLong z=-10.571 p=4.041e-26 modelled-array windows excluded from fit and test
+IRREDUCIBLE_no_modelled,D2_all_minus_D_combined,dAUC,-0.0009359504413492,-0.0014851538710468,-0.0004250332430738,141568,paired bootstrap n=2000; DeLong z=-3.509 p=4.495e-04 modelled-array windows excluded from fit and test
+score_degenerate,A_annotation,AUC,0.9766092365354724,0.9749926397581838,0.9781046832727648,141837,C=10.0 cv_auc=0.9732 
+score_degenerate,A_annotation,AP,0.5430113517427962,,,141837,
+score_degenerate,A_annotation,AUC_chrX,0.9578295356335592,,,15426,
+score_degenerate,A_annotation_gb,AUC,0.97865514904731,,,141837,gradient boosting 
+score_degenerate,B_kmer,AUC,0.9882244981205336,0.9868447122078028,0.9894995536782304,141837,C=0.01 cv_auc=0.9853 
+score_degenerate,B_kmer,AP,0.7736643415355461,,,141837,
+score_degenerate,B_kmer,AUC_chrX,0.9803392514847316,,,15426,
+score_degenerate,B_kmer_gb,AUC,0.987061517132554,,,141837,gradient boosting 
+score_degenerate,C_structural,AUC,0.9168788426860645,0.9117227758821618,0.922201116653427,141837,C=0.01 cv_auc=0.9194 
+score_degenerate,C_structural,AP,0.6347135192949122,,,141837,
+score_degenerate,C_structural,AUC_chrX,0.8430225230465808,,,15426,
+score_degenerate,C_structural_gb,AUC,0.9251752304222548,,,141837,gradient boosting 
+score_degenerate,C_nocard,AUC,0.9180091678173484,0.9128028680245632,0.9232593691682646,141837,C=0.01 cv_auc=0.9180 
+score_degenerate,C_nocard,AP,0.633021970233197,,,141837,
+score_degenerate,C_nocard,AUC_chrX,0.8398974191707663,,,15426,
+score_degenerate,C_nocard_gb,AUC,0.9265940786952196,,,141837,gradient boosting 
+score_degenerate,C1_separation,AUC,0.8694424677235497,0.8638838050648661,0.8749718927078641,141837,C=0.01 cv_auc=0.8843 
+score_degenerate,C1_separation,AP,0.3789692262625127,,,141837,
+score_degenerate,C1_separation,AUC_chrX,0.7158760159054647,,,15426,
+score_degenerate,C1_separation_gb,AUC,0.870860296950411,,,141837,gradient boosting 
+score_degenerate,D_combined,AUC,0.9890522062185468,0.9878264455457856,0.9901731186957146,141837,C=0.01 cv_auc=0.9866 
+score_degenerate,D_combined,AP,0.7841455715498034,,,141837,
+score_degenerate,D_combined,AUC_chrX,0.9767638459535524,,,15426,
+score_degenerate,D_combined_gb,AUC,0.9879748869451028,,,141837,gradient boosting 
+score_degenerate,C2_location,AUC,0.956937154466909,0.953114402090574,0.9606398819266924,141837,C=0.1 cv_auc=0.9598 
+score_degenerate,C2_location,AP,0.6953990353356541,,,141837,
+score_degenerate,C2_location,AUC_chrX,0.8949666627886363,,,15426,
+score_degenerate,C2_location_gb,AUC,0.978785291855382,,,141837,gradient boosting 
+score_degenerate,D2_all,AUC,0.98898277261155,0.98772456161327,0.990139774566956,141837,C=0.01 cv_auc=0.9861 
+score_degenerate,D2_all,AP,0.7859640250539293,,,141837,
+score_degenerate,D2_all,AUC_chrX,0.9800534198688118,,,15426,
+score_degenerate,D2_all_gb,AUC,0.9878766511696104,,,141837,gradient boosting 
+score_degenerate,B_plus_C2,AUC,0.9875711369802014,0.9859488323312312,0.9890111795150648,141837,C=0.01 cv_auc=0.9864 
+score_degenerate,B_plus_C2,AP,0.7555130927539844,,,141837,
+score_degenerate,B_plus_C2,AUC_chrX,0.9814216374706378,,,15426,
+score_degenerate,B_plus_C2_gb,AUC,0.9877606439291562,,,141837,gradient boosting 
+score_degenerate,D_combined_minus_B_kmer,dAUC,0.0008268715095648,-5.381981957400249e-05,0.0017075921220393,141837,paired bootstrap n=2000; DeLong z=1.853 p=6.393e-02 
+score_degenerate,C_structural_minus_B_kmer,dAUC,-0.0713817112444064,-0.0766191819413419,-0.0664189089103687,141837,paired bootstrap n=2000; DeLong z=-27.122 p=5.359e-162 
+score_degenerate,C_nocard_minus_B_kmer,dAUC,-0.0702423930889878,-0.0753575942736829,-0.0652292390807496,141837,paired bootstrap n=2000; DeLong z=-26.882 p=3.554e-159 
+score_degenerate,C_structural_minus_A_annotation,dAUC,-0.0597479970313091,-0.0648010368637689,-0.0548688538639786,141837,paired bootstrap n=2000; DeLong z=-23.339 p=1.770e-120 
+score_degenerate,D2_all_minus_B_kmer,dAUC,0.0007575735441984,-0.0001157214278623,0.0016423454749293,141837,paired bootstrap n=2000; DeLong z=1.659 p=9.717e-02 
+score_degenerate,B_plus_C2_minus_B_kmer,dAUC,-0.0006545912483918,-0.0011293241679976,-0.0001747302554276,141837,paired bootstrap n=2000; DeLong z=-2.708 p=6.775e-03 
+score_degenerate,C2_location_minus_B_kmer,dAUC,-0.0313285285088553,-0.0349370732209049,-0.0278059977938014,141837,paired bootstrap n=2000; DeLong z=-17.564 p=4.618e-69 
+score_degenerate,D2_all_minus_D_combined,dAUC,-6.92979653664545e-05,-0.0003747554514322,0.000213874545024,141837,paired bootstrap n=2000; DeLong z=-0.456 p=6.486e-01 
+not_CONFIDENT,A_annotation,AUC,0.8622668776871488,0.8587542212372561,0.8657308183707323,141837,C=1.0 cv_auc=0.8489 
+not_CONFIDENT,A_annotation,AP,0.6762133665330174,,,141837,
+not_CONFIDENT,A_annotation,AUC_chrX,0.9472674430241168,,,15426,
+not_CONFIDENT,A_annotation_gb,AUC,0.8630624380790005,,,141837,gradient boosting 
+not_CONFIDENT,B_kmer,AUC,0.8560724672190023,0.8515978841926957,0.8607098098328817,141837,C=10.0 cv_auc=0.8600 
+not_CONFIDENT,B_kmer,AP,0.77622906610993,,,141837,
+not_CONFIDENT,B_kmer,AUC_chrX,0.9725514089728724,,,15426,
+not_CONFIDENT,B_kmer_gb,AUC,0.8572410487840223,,,141837,gradient boosting 
+not_CONFIDENT,C_structural,AUC,0.719952055320697,0.7146352465088808,0.7254357463517852,141837,C=0.01 cv_auc=0.7543 
+not_CONFIDENT,C_structural,AP,0.548945689114385,,,141837,
+not_CONFIDENT,C_structural,AUC_chrX,0.8064343428090275,,,15426,
+not_CONFIDENT,C_structural_gb,AUC,0.7350968357710274,,,141837,gradient boosting 
+not_CONFIDENT,C_nocard,AUC,0.7195422075806854,0.7143230623081533,0.7249992510822575,141837,C=0.01 cv_auc=0.7530 
+not_CONFIDENT,C_nocard,AP,0.5419035232796419,,,141837,
+not_CONFIDENT,C_nocard,AUC_chrX,0.7946984023991708,,,15426,
+not_CONFIDENT,C_nocard_gb,AUC,0.7358576093623681,,,141837,gradient boosting 
+not_CONFIDENT,C1_separation,AUC,0.7008433182308258,0.6958925879154552,0.7063573036344831,141837,C=0.01 cv_auc=0.7327 
+not_CONFIDENT,C1_separation,AP,0.3864724424757594,,,141837,
+not_CONFIDENT,C1_separation,AUC_chrX,0.7314648188496696,,,15426,
+not_CONFIDENT,C1_separation_gb,AUC,0.7063917559802322,,,141837,gradient boosting 
+not_CONFIDENT,D_combined,AUC,0.8566794921993935,0.8525047424701893,0.8612537226058706,141837,C=1.0 cv_auc=0.8622 
+not_CONFIDENT,D_combined,AP,0.7787510121510228,,,141837,
+not_CONFIDENT,D_combined,AUC_chrX,0.9745793282377796,,,15426,
+not_CONFIDENT,D_combined_gb,AUC,0.856485122149431,,,141837,gradient boosting 
+not_CONFIDENT,C2_location,AUC,0.8726821909498765,0.8693492352803691,0.8760693288960837,141837,C=0.01 cv_auc=0.8072 
+not_CONFIDENT,C2_location,AP,0.7170737399568351,,,141837,
+not_CONFIDENT,C2_location,AUC_chrX,0.885142121448942,,,15426,
+not_CONFIDENT,C2_location_gb,AUC,0.8848673747846441,,,141837,gradient boosting 
+not_CONFIDENT,D2_all,AUC,0.8842144720641228,0.8805636766591587,0.8879537811540547,141837,C=0.01 cv_auc=0.8333 
+not_CONFIDENT,D2_all,AP,0.7929433184833329,,,141837,
+not_CONFIDENT,D2_all,AUC_chrX,0.9752594594418476,,,15426,
+not_CONFIDENT,D2_all_gb,AUC,0.9272370777366314,,,141837,gradient boosting 
+not_CONFIDENT,B_plus_C2,AUC,0.8833450431755314,0.879772986608996,0.887058682297787,141837,C=0.01 cv_auc=0.8370 
+not_CONFIDENT,B_plus_C2,AP,0.7923344653469083,,,141837,
+not_CONFIDENT,B_plus_C2,AUC_chrX,0.9754279562224883,,,15426,
+not_CONFIDENT,B_plus_C2_gb,AUC,0.915931173331629,,,141837,gradient boosting 
+not_CONFIDENT,D_combined_minus_B_kmer,dAUC,0.0006237264946123,-0.0010463320867373,0.0022921608460586,141837,paired bootstrap n=2000; DeLong z=0.696 p=4.863e-01 
+not_CONFIDENT,C_structural_minus_B_kmer,dAUC,-0.1361250145185067,-0.1405205706540694,-0.131803507021205,141837,paired bootstrap n=2000; DeLong z=-58.390 p=0.000e+00 
+not_CONFIDENT,C_nocard_minus_B_kmer,dAUC,-0.1365360517590173,-0.1410829312946443,-0.1321531274086414,141837,paired bootstrap n=2000; DeLong z=-58.356 p=0.000e+00 
+not_CONFIDENT,C_structural_minus_A_annotation,dAUC,-0.1423440243248225,-0.146679574385938,-0.1380614888183163,141837,paired bootstrap n=2000; DeLong z=-63.366 p=0.000e+00 
+not_CONFIDENT,D2_all_minus_B_kmer,dAUC,0.0281726764865203,0.0260099815887724,0.0303919817608913,141837,paired bootstrap n=2000; DeLong z=24.990 p=7.938e-138 
+not_CONFIDENT,B_plus_C2_minus_B_kmer,dAUC,0.0273020763320728,0.0251901089472239,0.0293962829259335,141837,paired bootstrap n=2000; DeLong z=25.156 p=1.215e-139 
+not_CONFIDENT,C2_location_minus_B_kmer,dAUC,0.016591861743841,0.012732651114199,0.0203125137497008,141837,paired bootstrap n=2000; DeLong z=8.741 p=2.307e-18 
+not_CONFIDENT,D2_all_minus_D_combined,dAUC,0.027548949991908,0.02612961404945,0.0290433440382749,141837,paired bootstrap n=2000; DeLong z=36.274 p=4.100e-288 
+interchromosomal,A_annotation,AUC,0.8448218252284413,0.8295279309924763,0.8605303394027944,12487,C=10.0 cv_auc=0.7301 CONDITIONAL ON ENUMERATION
+interchromosomal,A_annotation,AP,0.1528681965520048,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,A_annotation,AUC_chrX,0.7707701637355973,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,A_annotation_gb,AUC,0.8405441017562365,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,B_kmer,AUC,0.8421581798222633,0.8265026359227939,0.8568244811758746,12487,C=1.0 cv_auc=0.8454 CONDITIONAL ON ENUMERATION
+interchromosomal,B_kmer,AP,0.2695248934575583,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,B_kmer,AUC_chrX,0.88659793814433,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,B_kmer_gb,AUC,0.8839086097334294,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural,AUC,0.6935873230750201,0.6687761525277501,0.7187934577191506,12487,C=10.0 cv_auc=0.7086 CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural,AP,0.2387293362037407,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural,AUC_chrX,0.8526379624014554,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural_gb,AUC,0.8058296984866784,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,C_nocard,AUC,0.668304938867577,0.6423246470361376,0.6949714813987283,12487,C=10.0 cv_auc=0.6880 CONDITIONAL ON ENUMERATION
+interchromosomal,C_nocard,AP,0.2260515831946704,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,C_nocard,AUC_chrX,0.8308065494238932,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,C_nocard_gb,AUC,0.8023009051755978,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,C1_separation,AUC,0.590608008630864,0.5690955249313036,0.6149255307333198,12487,C=0.01 cv_auc=0.4615 CONDITIONAL ON ENUMERATION
+interchromosomal,C1_separation,AP,0.0515495128864222,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,C1_separation,AUC_chrX,0.3720436628259551,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,C1_separation_gb,AUC,0.712284378720385,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,D_combined,AUC,0.8846735166132105,0.8699441768745516,0.8996615482947841,12487,C=0.1 cv_auc=0.7803 CONDITIONAL ON ENUMERATION
+interchromosomal,D_combined,AP,0.3587984427926963,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,D_combined,AUC_chrX,0.9866585809581564,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,D_combined_gb,AUC,0.9233111491727324,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,C2_location,AUC,0.7499042255843957,0.7237814585225232,0.774924929142418,12487,C=10.0 cv_auc=0.7486 CONDITIONAL ON ENUMERATION
+interchromosomal,C2_location,AP,0.1801914076652007,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,C2_location,AUC_chrX,0.2935112189205578,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,C2_location_gb,AUC,0.8429651759071083,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all,AUC,0.9108471612119629,0.8970089457413006,0.9246581021475386,12487,C=0.1 cv_auc=0.8458 CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all,AP,0.4048652787479855,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all,AUC_chrX,0.9569436021831412,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all_gb,AUC,0.9361680269783216,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,AUC,0.9054611173051914,0.8927830408718931,0.9172212195057784,12487,C=1.0 cv_auc=0.8957 CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,AP,0.4347525261893195,,,12487,CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,AUC_chrX,0.897513644633111,,,1650,CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2_gb,AUC,0.927116786377528,,,12487,gradient boosting CONDITIONAL ON ENUMERATION
+interchromosomal,D_combined_minus_B_kmer,dAUC,0.0425058753377698,0.0300918340401937,0.055634859125965,12487,paired bootstrap n=2000; DeLong z=6.332 p=2.415e-10 CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural_minus_B_kmer,dAUC,-0.1482359251344419,-0.172282158175849,-0.1249395042374281,12487,paired bootstrap n=2000; DeLong z=-11.656 p=2.136e-31 CONDITIONAL ON ENUMERATION
+interchromosomal,C_nocard_minus_B_kmer,dAUC,-0.1735583206252768,-0.1983796640945303,-0.1497014107830223,12487,paired bootstrap n=2000; DeLong z=-13.474 p=2.212e-41 CONDITIONAL ON ENUMERATION
+interchromosomal,C_structural_minus_A_annotation,dAUC,-0.1507473534099859,-0.1725343776966625,-0.1293016361449284,12487,paired bootstrap n=2000; DeLong z=-13.302 p=2.258e-40 CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all_minus_B_kmer,dAUC,0.0686962290817706,0.0563019521298819,0.0817632552965201,12487,paired bootstrap n=2000; DeLong z=10.335 p=4.882e-25 CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2_minus_B_kmer,dAUC,0.0632833302649036,0.0537311031801589,0.0730746448653639,12487,paired bootstrap n=2000; DeLong z=12.793 p=1.799e-37 CONDITIONAL ON ENUMERATION
+interchromosomal,C2_location_minus_B_kmer,dAUC,-0.0923618004254955,-0.1161097678715231,-0.0686114015214033,12487,paired bootstrap n=2000; DeLong z=-7.461 p=8.605e-14 CONDITIONAL ON ENUMERATION
+interchromosomal,D2_all_minus_D_combined,dAUC,0.0261903537440008,0.0219420744930192,0.0305627996142684,12487,paired bootstrap n=2000; DeLong z=11.473 p=1.799e-30 CONDITIONAL ON ENUMERATION
+IRR_vs_TIED,A_annotation,AUC,0.8580753475561662,0.8456943968727739,0.8692228966905559,5454,C=1.0 cv_auc=0.8303 restricted to score-tied windows
+IRR_vs_TIED,A_annotation,AP,0.9095089945311312,,,5454,restricted to score-tied windows
+IRR_vs_TIED,A_annotation,AUC_chrX,0.9387988249374388,,,384,restricted to score-tied windows
+IRR_vs_TIED,A_annotation_gb,AUC,0.8561119766390728,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,B_kmer,AUC,0.9646660365978118,0.9601156151630688,0.9690185383783846,5454,C=10.0 cv_auc=0.9754 restricted to score-tied windows
+IRR_vs_TIED,B_kmer,AP,0.9889186640087816,,,5454,restricted to score-tied windows
+IRR_vs_TIED,B_kmer,AUC_chrX,0.9094358611685344,,,384,restricted to score-tied windows
+IRR_vs_TIED,B_kmer_gb,AUC,0.9699267319769688,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,C_structural,AUC,0.8031629093953396,0.7902064910468156,0.815560427048549,5454,C=10.0 cv_auc=0.7919 restricted to score-tied windows
+IRR_vs_TIED,C_structural,AP,0.9081656269732442,,,5454,restricted to score-tied windows
+IRR_vs_TIED,C_structural,AUC_chrX,0.7414862365357415,,,384,restricted to score-tied windows
+IRR_vs_TIED,C_structural_gb,AUC,0.8275676821244277,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,C_nocard,AUC,0.861765771081743,0.8496777246466336,0.8731936557825999,5454,C=0.01 cv_auc=0.7681 restricted to score-tied windows
+IRR_vs_TIED,C_nocard,AP,0.933511305383621,,,5454,restricted to score-tied windows
+IRR_vs_TIED,C_nocard,AUC_chrX,0.8122619954303124,,,384,restricted to score-tied windows
+IRR_vs_TIED,C_nocard_gb,AUC,0.7883214228112684,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,C1_separation,AUC,0.7611389539757984,0.7430347059926621,0.7762897031248998,5454,C=10.0 cv_auc=0.7413 restricted to score-tied windows
+IRR_vs_TIED,C1_separation,AP,0.8336855673815569,,,5454,restricted to score-tied windows
+IRR_vs_TIED,C1_separation,AUC_chrX,0.9036149494070286,,,384,restricted to score-tied windows
+IRR_vs_TIED,C1_separation_gb,AUC,0.7769397348374315,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,D_combined,AUC,0.9690666896895028,0.9646333091023966,0.9735114011761464,5454,C=1.0 cv_auc=0.9756 restricted to score-tied windows
+IRR_vs_TIED,D_combined,AP,0.9884730213286372,,,5454,restricted to score-tied windows
+IRR_vs_TIED,D_combined,AUC_chrX,0.9613752584049614,,,384,restricted to score-tied windows
+IRR_vs_TIED,D_combined_gb,AUC,0.9728538159246078,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,C2_location,AUC,0.918013947283937,0.9105498189716644,0.9250763603669728,5454,C=0.01 cv_auc=0.9375 restricted to score-tied windows
+IRR_vs_TIED,C2_location,AP,0.9702988014739948,,,5454,restricted to score-tied windows
+IRR_vs_TIED,C2_location,AUC_chrX,0.9036013491459036,,,384,restricted to score-tied windows
+IRR_vs_TIED,C2_location_gb,AUC,0.9474468360284044,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,D2_all,AUC,0.969649965083354,0.9652773727661312,0.9740867958505498,5454,C=10.0 cv_auc=0.9703 restricted to score-tied windows
+IRR_vs_TIED,D2_all,AP,0.9886704809183072,,,5454,restricted to score-tied windows
+IRR_vs_TIED,D2_all,AUC_chrX,0.9566151670112066,,,384,restricted to score-tied windows
+IRR_vs_TIED,D2_all_gb,AUC,0.9734364964863266,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,B_plus_C2,AUC,0.9774300294713828,0.9737444083359736,0.9806409146341208,5454,C=10.0 cv_auc=0.9753 restricted to score-tied windows
+IRR_vs_TIED,B_plus_C2,AP,0.9927654692056468,,,5454,restricted to score-tied windows
+IRR_vs_TIED,B_plus_C2,AUC_chrX,0.982918072026983,,,384,restricted to score-tied windows
+IRR_vs_TIED,B_plus_C2_gb,AUC,0.9729857836819872,,,5454,gradient boosting restricted to score-tied windows
+IRR_vs_TIED,D_combined_minus_B_kmer,dAUC,0.0044091660676017,0.0008921249339268,0.0078623744666933,5454,paired bootstrap n=2000; DeLong z=2.479 p=1.318e-02 restricted to score-tied windows
+IRR_vs_TIED,C_structural_minus_B_kmer,dAUC,-0.1616876652256226,-0.174000596726177,-0.1490631795392905,5454,paired bootstrap n=2000; DeLong z=-24.734 p=4.571e-135 restricted to score-tied windows
+IRR_vs_TIED,C_nocard_minus_B_kmer,dAUC,-0.1028684948550112,-0.1151340727770275,-0.0911356066311814,5454,paired bootstrap n=2000; DeLong z=-16.975 p=1.256e-64 restricted to score-tied windows
+IRR_vs_TIED,C_structural_minus_A_annotation,dAUC,-0.0550766026221352,-0.0674594080445601,-0.0438076038489618,5454,paired bootstrap n=2000; DeLong z=-9.128 p=7.005e-20 restricted to score-tied windows
+IRR_vs_TIED,D2_all_minus_B_kmer,dAUC,0.0050186069133812,0.0016051852279945,0.0085309174906291,5454,paired bootstrap n=2000; DeLong z=2.783 p=5.385e-03 restricted to score-tied windows
+IRR_vs_TIED,B_plus_C2_minus_B_kmer,dAUC,0.0127539064143357,0.0096870494444647,0.0159358725929513,5454,paired bootstrap n=2000; DeLong z=8.079 p=6.534e-16 restricted to score-tied windows
+IRR_vs_TIED,C2_location_minus_B_kmer,dAUC,-0.0466172864252291,-0.0533603460835729,-0.0399574676832991,5454,paired bootstrap n=2000; DeLong z=-12.869 p=6.753e-38 restricted to score-tied windows
+IRR_vs_TIED,D2_all_minus_D_combined,dAUC,0.0006094408457795,-0.0008246215406366,0.0020114389487203,5454,paired bootstrap n=2000; DeLong z=0.827 p=4.084e-01 restricted to score-tied windows
+nloc99_count,A_annotation,spearman_rho,0.2299183993698288,,,12487,p=1.78e-149; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,A_annotation,poisson_pseudo_R2,-0.0923143180707204,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,A_annotation,calib_top_decile_obs,1.823293172690763,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,A_annotation,calib_top_decile_pred,3.282400115163964,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_kmer,spearman_rho,0.4549863220841565,,,12487,p=0.00e+00; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_kmer,poisson_pseudo_R2,0.3371647652192168,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_kmer,calib_top_decile_obs,3.3931144915932747,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_kmer,calib_top_decile_pred,2.928029762685418,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_structural,spearman_rho,0.1324940960965323,,,12487,p=5.18e-50; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_structural,poisson_pseudo_R2,0.0375736518994411,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_structural,calib_top_decile_obs,1.829463570856685,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_structural,calib_top_decile_pred,2.7498648829525356,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_nocard,spearman_rho,0.1465054619236217,,,12487,p=7.29e-61; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_nocard,poisson_pseudo_R2,0.0574068956570495,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_nocard,calib_top_decile_obs,1.854283426741393,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C_nocard,calib_top_decile_pred,2.7457156319756164,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C1_separation,spearman_rho,0.001660478472239,,,12487,p=8.53e-01; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C1_separation,poisson_pseudo_R2,0.0177521635752616,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C1_separation,calib_top_decile_obs,1.2586068855084067,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C1_separation,calib_top_decile_pred,1.5214578612600071,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D_combined,spearman_rho,0.3693974241044891,,,12487,p=0.00e+00; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D_combined,poisson_pseudo_R2,0.3257102524655498,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D_combined,calib_top_decile_obs,3.1273018414731784,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D_combined,calib_top_decile_pred,2.452082206190367,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C2_location,spearman_rho,0.2853989463794219,,,12487,p=1.15e-232; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C2_location,poisson_pseudo_R2,0.1542618982149882,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C2_location,calib_top_decile_obs,2.3819055244195355,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,C2_location,calib_top_decile_pred,2.911107263087304,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D2_all,spearman_rho,0.3922878534184611,,,12487,p=0.00e+00; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D2_all,poisson_pseudo_R2,0.3780322004888593,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D2_all,calib_top_decile_obs,3.3402722177742192,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,D2_all,calib_top_decile_pred,2.5863469928109217,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_plus_C2,spearman_rho,0.390137488320625,,,12487,p=0.00e+00; CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_plus_C2,poisson_pseudo_R2,0.2842171035917673,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_plus_C2,calib_top_decile_obs,2.6052842273819055,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+nloc99_count,B_plus_C2,calib_top_decile_pred,2.831070654074042,,,12487,CONDITIONAL ON ENUMERATION (enumerated windows only; enriched for degeneracy)
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0108526342342524,,,141837,feature=k31_distinct_frac; sd=0.00032; 5 repeats; cardinality_proxy=True
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0102519317088834,,,141837,feature=k31_offdiag_dens; sd=0.00009; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0102306790443221,,,141837,feature=k16_mono_amp; sd=0.00014; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0093832880152016,,,141837,feature=k31_kmer_entropy; sd=0.00014; 5 repeats; cardinality_proxy=True
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0053190511172372,,,141837,feature=shid_hor_max; sd=0.00024; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0050867535490861,,,141837,feature=spec_beta; sd=0.00020; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0036777797367184,,,141837,feature=gc; sd=0.00058; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.001689231915616,,,141837,feature=k16_distinct_frac; sd=0.00014; 5 repeats; cardinality_proxy=True
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0014517285327676,,,141837,feature=k16_amp1; sd=0.00009; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0014267952473076,,,141837,feature=k16_Dbox_full_r2; sd=0.00020; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0013379805505183,,,141837,feature=k31_selfrep_frac; sd=0.00012; 5 repeats; cardinality_proxy=True
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0009031239547382,,,141837,feature=shid_kb_period; sd=0.00009; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.000885006025337,,,141837,feature=shid_kb_max; sd=0.00010; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0008605043364944,,,141837,feature=k31_Dbox_full; sd=0.00027; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0007856486135473,,,141837,feature=offslope_near_r2; sd=0.00020; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0007231916171113,,,141837,feature=k16_hor_period; sd=0.00047; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0006505687311478,,,141837,feature=k16_max_mult; sd=0.00006; 5 repeats; cardinality_proxy=True
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0006401264299121,,,141837,feature=k16_hor_prom; sd=0.00031; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0005549007036397,,,141837,feature=k16_Dbox_off; sd=0.00010; 5 repeats; cardinality_proxy=False
+IRREDUCIBLE,C_structural,perm_importance_AUCdrop,0.0005492121725903,,,141837,feature=k31_amp1; sd=0.00004; 5 repeats; cardinality_proxy=False
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.27909259109736,,,12487,feature=kmer_frac_ge2_sketch; sd=0.01188; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.2129548511674171,,,12487,feature=c2_frac_offchrom; sd=0.01021; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0859373265967699,,,12487,feature=c2_jac_200kb_1Mb; sd=0.00313; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0506036966347533,,,12487,feature=c2_chrom_entropy; sd=0.00206; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0429738342578642,,,12487,feature=self_kmer_frac_exact; sd=0.00236; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0370441696143426,,,12487,feature=kmer_p95_exceed; sd=0.00138; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.029787200415051,,,12487,feature=c2_jac_10_50kb; sd=0.00338; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0153891877127007,,,12487,feature=c2_n_partner_win; sd=0.00118; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0137477430737489,,,12487,feature=c2_plateau_height; sd=0.00169; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0130682343320786,,,12487,feature=c2_sep_slope; sd=0.00046; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0091388892229302,,,12487,feature=c2_max_offchrom_share; sd=0.00081; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0036863271928905,,,12487,feature=c2_jac_50_200kb; sd=0.00097; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0024590059732312,,,12487,feature=c2_partner_sep_median; sd=0.00055; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0023562739543409,,,12487,feature=longest_nonuniq_run_exact; sd=0.00048; CONDITIONAL ON ENUMERATION
+interchromosomal,B_plus_C2,perm_importance_AUCdrop,0.0011435894704834,,,12487,feature=c2_partner_sep_iqr; sd=0.00022; CONDITIONAL ON ENUMERATION
+artefact_audit,k31_distinct_frac,AUC_detects_modelled_array,0.1547019920546419,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_distinct_frac,AUC_irreducible_nonmodelled,0.0308255659979006,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_selfrep_frac,AUC_detects_modelled_array,0.8449514393697662,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_selfrep_frac,AUC_irreducible_nonmodelled,0.9687172585050124,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_mult_median,AUC_detects_modelled_array,0.5834893779816751,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_mult_median,AUC_irreducible_nonmodelled,0.941615016755922,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_max_mult,AUC_detects_modelled_array,0.8512188823091369,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_max_mult,AUC_irreducible_nonmodelled,0.9247984057440178,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_kmer_entropy,AUC_detects_modelled_array,0.1556510677185171,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_kmer_entropy,AUC_irreducible_nonmodelled,0.0380386829073491,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_full,AUC_detects_modelled_array,0.1640925459665654,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_full,AUC_irreducible_nonmodelled,0.0505960002296234,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_full_r2,AUC_detects_modelled_array,0.1869936277400527,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_full_r2,AUC_irreducible_nonmodelled,0.0839495546263135,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_off,AUC_detects_modelled_array,0.7229767928794313,,,138806,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_off,AUC_irreducible_nonmodelled,0.8122577805354281,,,137769,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_off_r2,AUC_detects_modelled_array,0.8336045516577639,,,138806,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_off_r2,AUC_irreducible_nonmodelled,0.9411329172108248,,,137769,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_offdiag_dens,AUC_detects_modelled_array,0.83834954051531,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_offdiag_dens,AUC_irreducible_nonmodelled,0.9643711169588508,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_rc_dens,AUC_detects_modelled_array,0.6448201864976043,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_rc_dens,AUC_irreducible_nonmodelled,0.3783162498710093,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_lacunarity,AUC_detects_modelled_array,0.7135996552083165,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_lacunarity,AUC_irreducible_nonmodelled,0.8120155478020662,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_offrate_mean,AUC_detects_modelled_array,0.8410473844763883,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_offrate_mean,AUC_irreducible_nonmodelled,0.9420916946337416,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_period1,AUC_detects_modelled_array,0.5660607834529162,,,167687,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_period1,AUC_irreducible_nonmodelled,0.7958836083850731,,,166604,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_amp1,AUC_detects_modelled_array,0.8070458952399897,,,167687,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_amp1,AUC_irreducible_nonmodelled,0.9445949477962684,,,166604,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_peak_prom,AUC_detects_modelled_array,0.8166535132445256,,,167687,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_peak_prom,AUC_irreducible_nonmodelled,0.9367016329279636,,,166604,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_n_harmonics,AUC_detects_modelled_array,0.4686534352983204,,,167687,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_n_harmonics,AUC_irreducible_nonmodelled,0.3770560729282397,,,166604,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_offset_entropy,AUC_detects_modelled_array,0.7849928054943118,,,167687,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_offset_entropy,AUC_irreducible_nonmodelled,0.6582475922889758,,,166604,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_mono_period,AUC_detects_modelled_array,0.4944951048495804,,,53607,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_mono_period,AUC_irreducible_nonmodelled,0.752460529843917,,,52823,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_mono_amp,AUC_detects_modelled_array,0.7482642101455971,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_mono_amp,AUC_irreducible_nonmodelled,0.8477918141934082,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_mono_prom,AUC_detects_modelled_array,0.7504951411012459,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_mono_prom,AUC_irreducible_nonmodelled,0.8383713018146054,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_hor_period,AUC_detects_modelled_array,0.3541359879459249,,,86838,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_hor_period,AUC_irreducible_nonmodelled,0.5521867176883889,,,85858,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_hor_amp,AUC_detects_modelled_array,0.8054652495564188,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_hor_amp,AUC_irreducible_nonmodelled,0.9525306243353562,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_hor_prom,AUC_detects_modelled_array,0.8082121010793379,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_hor_prom,AUC_irreducible_nonmodelled,0.9513680371088068,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_hier_ratio,AUC_detects_modelled_array,0.6177000747007623,,,53607,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_hier_ratio,AUC_irreducible_nonmodelled,0.8351134488248184,,,52823,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_offdecay,AUC_detects_modelled_array,0.5562860900341697,,,118425,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_offdecay,AUC_irreducible_nonmodelled,0.7665969659346012,,,117414,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_offdecay_r2,AUC_detects_modelled_array,0.2903474297419984,,,118425,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_offdecay_r2,AUC_irreducible_nonmodelled,0.1537301156612075,,,117414,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_distinct_frac,AUC_detects_modelled_array,0.1448664605919627,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_distinct_frac,AUC_irreducible_nonmodelled,0.0310992927015848,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_selfrep_frac,AUC_detects_modelled_array,0.8489743641683086,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_selfrep_frac,AUC_irreducible_nonmodelled,0.9684344684788152,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_mult_median,AUC_detects_modelled_array,0.6186579799004792,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_mult_median,AUC_irreducible_nonmodelled,0.9553361478147898,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_max_mult,AUC_detects_modelled_array,0.8596398982452496,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_max_mult,AUC_irreducible_nonmodelled,0.9323776818361948,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_kmer_entropy,AUC_detects_modelled_array,0.1289028543373237,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_kmer_entropy,AUC_irreducible_nonmodelled,0.0434719071103776,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_full,AUC_detects_modelled_array,0.2753622493232395,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_full,AUC_irreducible_nonmodelled,0.2356761770580893,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_full_r2,AUC_detects_modelled_array,0.1773253712207072,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_full_r2,AUC_irreducible_nonmodelled,0.0651659835566138,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_off,AUC_detects_modelled_array,0.7784777757434246,,,273319,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_off,AUC_irreducible_nonmodelled,0.8190324998883908,,,272136,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_off_r2,AUC_detects_modelled_array,0.6097923345149563,,,273319,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_off_r2,AUC_irreducible_nonmodelled,0.6378492195589116,,,272136,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_offdiag_dens,AUC_detects_modelled_array,0.8619315210233872,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_offdiag_dens,AUC_irreducible_nonmodelled,0.961071665739512,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_rc_dens,AUC_detects_modelled_array,0.6348451003262856,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_rc_dens,AUC_irreducible_nonmodelled,0.1812293461534612,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_lacunarity,AUC_detects_modelled_array,0.7049128959305001,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_lacunarity,AUC_irreducible_nonmodelled,0.7246170111043121,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_offrate_mean,AUC_detects_modelled_array,0.8764944200462433,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_offrate_mean,AUC_irreducible_nonmodelled,0.9539717517792818,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_period1,AUC_detects_modelled_array,0.529909324705536,,,294346,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_period1,AUC_irreducible_nonmodelled,0.8027050380509038,,,293162,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_amp1,AUC_detects_modelled_array,0.8594039135404703,,,294346,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_amp1,AUC_irreducible_nonmodelled,0.9601477068678616,,,293162,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_peak_prom,AUC_detects_modelled_array,0.8356906876688601,,,294346,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_peak_prom,AUC_irreducible_nonmodelled,0.887853460533837,,,293162,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_n_harmonics,AUC_detects_modelled_array,0.5701686741506449,,,294346,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_n_harmonics,AUC_irreducible_nonmodelled,0.3990513151256042,,,293162,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_offset_entropy,AUC_detects_modelled_array,0.8274780739368898,,,294346,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_offset_entropy,AUC_irreducible_nonmodelled,0.6816086020226878,,,293162,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_mono_period,AUC_detects_modelled_array,0.4694085894407344,,,175236,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_mono_period,AUC_irreducible_nonmodelled,0.6453122209115444,,,174174,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_mono_amp,AUC_detects_modelled_array,0.8024597951500775,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_mono_amp,AUC_irreducible_nonmodelled,0.948826292996404,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_mono_prom,AUC_detects_modelled_array,0.7646897834602061,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_mono_prom,AUC_irreducible_nonmodelled,0.8897297265227727,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_hor_period,AUC_detects_modelled_array,0.3895417787314204,,,208627,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_hor_period,AUC_irreducible_nonmodelled,0.5167567688947893,,,207456,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_hor_amp,AUC_detects_modelled_array,0.8292437578084684,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_hor_amp,AUC_irreducible_nonmodelled,0.9615442902013156,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_hor_prom,AUC_detects_modelled_array,0.7892316601834152,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_hor_prom,AUC_irreducible_nonmodelled,0.9189933992789148,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_hier_ratio,AUC_detects_modelled_array,0.5830377060651754,,,175236,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_hier_ratio,AUC_irreducible_nonmodelled,0.6971667843750685,,,174174,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_offdecay,AUC_detects_modelled_array,0.4702851607338055,,,270620,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_offdecay,AUC_irreducible_nonmodelled,0.688491947782441,,,269442,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_offdecay_r2,AUC_detects_modelled_array,0.3447792276962403,,,270620,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_offdecay_r2,AUC_irreducible_nonmodelled,0.1173848590349254,,,269442,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,offslope_near,AUC_detects_modelled_array,0.4123875215883334,,,217692,single-feature AUC for bit-identical modelled-array status
+artefact_audit,offslope_near,AUC_irreducible_nonmodelled,0.5376208006228491,,,216663,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,offslope_near_r2,AUC_detects_modelled_array,0.4425950971576657,,,217692,single-feature AUC for bit-identical modelled-array status
+artefact_audit,offslope_near_r2,AUC_irreducible_nonmodelled,0.2437528874446076,,,216663,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,offslope_far,AUC_detects_modelled_array,0.4002753499049176,,,161536,single-feature AUC for bit-identical modelled-array status
+artefact_audit,offslope_far,AUC_irreducible_nonmodelled,0.3890387331164868,,,160404,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,offslope_far_r2,AUC_detects_modelled_array,0.3726797461189648,,,161536,single-feature AUC for bit-identical modelled-array status
+artefact_audit,offslope_far_r2,AUC_irreducible_nonmodelled,0.2199670278836968,,,160404,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,offslope_ratio,AUC_detects_modelled_array,0.6060247975863199,,,135297,single-feature AUC for bit-identical modelled-array status
+artefact_audit,offslope_ratio,AUC_irreducible_nonmodelled,0.5508087957274612,,,134313,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,far_flatness,AUC_detects_modelled_array,0.5104310627370836,,,161536,single-feature AUC for bit-identical modelled-array status
+artefact_audit,far_flatness,AUC_irreducible_nonmodelled,0.4238801557281085,,,160404,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,corr_len_e,AUC_detects_modelled_array,0.6427781513061868,,,272914,single-feature AUC for bit-identical modelled-array status
+artefact_audit,corr_len_e,AUC_irreducible_nonmodelled,0.7589342301859355,,,271889,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,plateau_rate,AUC_detects_modelled_array,0.8882709846889634,,,272914,single-feature AUC for bit-identical modelled-array status
+artefact_audit,plateau_rate,AUC_irreducible_nonmodelled,0.752564161481714,,,271889,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,corr_len_censored,AUC_detects_modelled_array,0.5,,,272914,single-feature AUC for bit-identical modelled-array status
+artefact_audit,corr_len_censored,AUC_irreducible_nonmodelled,0.5,,,271889,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,dfa_alpha,AUC_detects_modelled_array,0.7685122820760669,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,dfa_alpha,AUC_irreducible_nonmodelled,0.0476954500783212,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,dfa_r2,AUC_detects_modelled_array,0.1875719758402048,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,dfa_r2,AUC_irreducible_nonmodelled,0.0694470973907646,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,spec_beta,AUC_detects_modelled_array,0.7525041512568128,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,spec_beta,AUC_irreducible_nonmodelled,0.0553847174810616,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,spec_beta_r2,AUC_detects_modelled_array,0.8361559978117998,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,spec_beta_r2,AUC_irreducible_nonmodelled,0.5523616287376283,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,spec_period,AUC_detects_modelled_array,0.5102661562362508,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,spec_period,AUC_irreducible_nonmodelled,0.1267066583225198,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,spec_prom,AUC_detects_modelled_array,0.8587945395689747,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,spec_prom,AUC_irreducible_nonmodelled,0.947899707798732,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_rc,AUC_detects_modelled_array,0.655822010422601,,,235225,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_rc,AUC_irreducible_nonmodelled,0.3251696118969357,,,234255,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k16_Dbox_rc_r2,AUC_detects_modelled_array,0.5425569981747734,,,186330,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k16_Dbox_rc_r2,AUC_irreducible_nonmodelled,0.389122107930417,,,185427,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_rc,AUC_detects_modelled_array,0.685093962948691,,,80416,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_rc,AUC_irreducible_nonmodelled,0.6262221565768302,,,79812,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,k31_Dbox_rc_r2,AUC_detects_modelled_array,0.512084172302657,,,58804,single-feature AUC for bit-identical modelled-array status
+artefact_audit,k31_Dbox_rc_r2,AUC_irreducible_nonmodelled,0.6684388589647671,,,58217,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,shid_hor_max,AUC_detects_modelled_array,0.9011941164585986,,,305489,single-feature AUC for bit-identical modelled-array status
+artefact_audit,shid_hor_max,AUC_irreducible_nonmodelled,0.9647750322321405,,,304300,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,shid_hor_period,AUC_detects_modelled_array,0.5540324842107532,,,305489,single-feature AUC for bit-identical modelled-array status
+artefact_audit,shid_hor_period,AUC_irreducible_nonmodelled,0.5066298111759452,,,304300,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,shid_kb_max,AUC_detects_modelled_array,0.8225956069706141,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,shid_kb_max,AUC_irreducible_nonmodelled,0.9636524077108712,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,shid_kb_period,AUC_detects_modelled_array,0.3786945338508038,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,shid_kb_period,AUC_irreducible_nonmodelled,0.3246088008989958,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,shid_alpha_ladder_max,AUC_detects_modelled_array,0.8861458483906176,,,305489,single-feature AUC for bit-identical modelled-array status
+artefact_audit,shid_alpha_ladder_max,AUC_irreducible_nonmodelled,0.956657139758068,,,304300,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,gc,AUC_detects_modelled_array,0.8472496816166802,,,305488,single-feature AUC for bit-identical modelled-array status
+artefact_audit,gc,AUC_irreducible_nonmodelled,0.4035572272116677,,,304299,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+artefact_audit,n_frac,AUC_detects_modelled_array,0.5,,,305492,single-feature AUC for bit-identical modelled-array status
+artefact_audit,n_frac,AUC_irreducible_nonmodelled,0.5,,,304303,"single-feature AUC for IRREDUCIBLE, modelled windows excluded"
+cardinality_audit,k31_selfrep_frac,spearman_vs_cardinality,-0.9973886917999772,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_selfrep_frac,spearman_vs_cardinality,-0.9959404011638806,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_kmer_entropy,spearman_vs_cardinality,0.9879030136306636,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_kmer_entropy,spearman_vs_cardinality,0.9627037015615966,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_offdiag_dens,spearman_vs_cardinality,-0.9282349375182816,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_offrate_mean,spearman_vs_cardinality,-0.8960276038545618,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_max_mult,spearman_vs_cardinality,-0.8940721568238045,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_offrate_mean,spearman_vs_cardinality,-0.8637854734152356,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_offdiag_dens,spearman_vs_cardinality,-0.8522182083110683,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_full_r2,spearman_vs_cardinality,0.850142453489079,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_distinct_frac,spearman_vs_cardinality,0.8492250310178905,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_distinct_frac,spearman_vs_cardinality,0.8492250310178904,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_full_r2,spearman_vs_cardinality,0.8430203171058809,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_amp1,spearman_vs_cardinality,-0.8266748925231876,,,294346,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_amp1,spearman_vs_cardinality,-0.7940594914992084,,,167687,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_peak_prom,spearman_vs_cardinality,-0.7925541442409378,,,294346,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_peak_prom,spearman_vs_cardinality,-0.7913469607982813,,,167687,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_off_r2,spearman_vs_cardinality,-0.7824023696406553,,,138806,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_offset_entropy,spearman_vs_cardinality,-0.7766006676984172,,,294346,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_off,spearman_vs_cardinality,-0.7750414686620763,,,138806,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_lacunarity,spearman_vs_cardinality,-0.7614391425636622,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_hor_amp,spearman_vs_cardinality,-0.7606202302756607,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_hor_prom,spearman_vs_cardinality,-0.7394784818311053,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_hier_ratio,spearman_vs_cardinality,-0.7394198471987375,,,53607,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_mono_amp,spearman_vs_cardinality,-0.7317399920509642,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_mono_prom,spearman_vs_cardinality,-0.7163338749805774,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_max_mult,spearman_vs_cardinality,-0.6849375026700585,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_off_r2,spearman_vs_cardinality,-0.6660537957320889,,,273319,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_hor_amp,spearman_vs_cardinality,-0.6653364723991447,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_hor_prom,spearman_vs_cardinality,-0.6647918636036099,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_offdecay_r2,spearman_vs_cardinality,0.6323408884991161,,,118425,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_rc_r2,spearman_vs_cardinality,-0.6216648944843717,,,186330,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_full,spearman_vs_cardinality,0.6171391559621299,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,plateau_rate,spearman_vs_cardinality,-0.5890923781978361,,,272914,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_offset_entropy,spearman_vs_cardinality,-0.5821698274713442,,,167687,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_mono_amp,spearman_vs_cardinality,-0.579786499893158,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_mono_prom,spearman_vs_cardinality,-0.5780414442527807,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,offslope_far_r2,spearman_vs_cardinality,0.5489819634488826,,,161536,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_full,spearman_vs_cardinality,0.5477656278770282,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_off,spearman_vs_cardinality,-0.531307390229758,,,273319,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_rc_dens,spearman_vs_cardinality,-0.4911099108057253,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_rc_dens,spearman_vs_cardinality,-0.4637267721862857,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_period1,spearman_vs_cardinality,-0.4584135782429065,,,167687,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_rc_r2,spearman_vs_cardinality,-0.435014365921115,,,58804,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_offdecay,spearman_vs_cardinality,-0.4336052076579224,,,118425,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_offdecay_r2,spearman_vs_cardinality,0.4061293315471646,,,270620,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_mult_median,spearman_vs_cardinality,-0.4027218798655331,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_Dbox_rc,spearman_vs_cardinality,-0.3925044051962101,,,235225,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_mult_median,spearman_vs_cardinality,-0.3840604945975347,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,spec_prom,spearman_vs_cardinality,-0.3758322322652016,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,corr_len_e,spearman_vs_cardinality,-0.3752625070749361,,,272914,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_lacunarity,spearman_vs_cardinality,-0.3663220390419934,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_mono_period,spearman_vs_cardinality,-0.3447431630255758,,,53607,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_Dbox_rc,spearman_vs_cardinality,-0.3434037907815686,,,80416,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_hier_ratio,spearman_vs_cardinality,-0.3334668632825023,,,175236,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,gc,spearman_vs_cardinality,-0.3261980141428592,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,dfa_r2,spearman_vs_cardinality,0.3170031422430348,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_period1,spearman_vs_cardinality,-0.3044490832054633,,,294346,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,offslope_near_r2,spearman_vs_cardinality,0.2939559610114147,,,217692,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,spec_beta_r2,spearman_vs_cardinality,-0.2572631604922847,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_n_harmonics,spearman_vs_cardinality,0.2159195920120857,,,167687,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,offslope_far,spearman_vs_cardinality,0.2005025324431915,,,161536,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,offslope_near,spearman_vs_cardinality,-0.1839007335342393,,,217692,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,shid_hor_period,spearman_vs_cardinality,0.1784662552191758,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,far_flatness,spearman_vs_cardinality,0.1608277100926252,,,161536,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,shid_hor_max,spearman_vs_cardinality,-0.150845606207978,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,spec_beta,spearman_vs_cardinality,-0.1092795558800104,,,305488,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_n_harmonics,spearman_vs_cardinality,-0.1012503608965218,,,294346,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,shid_kb_max,spearman_vs_cardinality,-0.0946552247685409,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_mono_period,spearman_vs_cardinality,-0.0913968269194043,,,175236,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_hor_period,spearman_vs_cardinality,0.0894680330029594,,,208627,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,shid_kb_period,spearman_vs_cardinality,0.0828280753190331,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,spec_period,spearman_vs_cardinality,0.0779426799914539,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,dfa_alpha,spearman_vs_cardinality,0.0619769703639332,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k31_hor_period,spearman_vs_cardinality,0.0588712374565668,,,86838,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,k16_offdecay,spearman_vs_cardinality,-0.0565528961783384,,,270620,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,shid_alpha_ladder_max,spearman_vs_cardinality,-0.0559149982932936,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,offslope_ratio,spearman_vs_cardinality,-0.0516487487916208,,,135297,vs k16_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,corr_len_censored,spearman_vs_cardinality,,,,272914,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cardinality_audit,n_frac,spearman_vs_cardinality,,,,305488,vs k31_distinct_frac; |rho|>0.8 means the feature is a cardinality proxy
+cost,structural_pipeline,anchor_minimap2_s,542.2726590633392,,,305492,"measured, not estimated"
+cost,structural_pipeline,struct_cpu_s,18847.8291079998,,,305492,"measured, not estimated"
+cost,structural_pipeline,struct_wall_s,2105.323162794113,,,305492,"measured, not estimated"
+cost,structural_pipeline,sketch31_cpu_s,572.2561433315277,,,305492,"measured, not estimated"
+cost,structural_pipeline,bitident_cpu_s,914.7875497341156,,,305492,"measured, not estimated"
+cost,structural_pipeline,shift_identity_cpu_s,1129.190482378006,,,305492,"measured, not estimated"
+cost,structural_pipeline,total_cpu_s,21464.06328344345,,,305492,"measured, not estimated"
+cost,structural_pipeline,total_wall_s,2407.847282409668,,,305492,"measured, not estimated"
+cost,structural_pipeline,structural_x_anchor_cpu,39.58168077387132,,,305492,"measured, not estimated"
+cost,structural_pipeline,structural_x_anchor_wall,4.440288925074541,,,305492,"measured, not estimated"
+cost,structural_pipeline,ms_per_window_cpu,70.26063950428637,,,305492,"measured, not estimated"
+modelled_screen,bit_identity,n_windows_modelled,1189.0,,,305492,>=1 bit-identical 10-kb copy within +/-250 kb
+modelled_screen,bit_identity,mb_modelled,11.89,,,305492,Mb

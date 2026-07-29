@@ -1,0 +1,3 @@
+region,parent_verdict,parent_period_bp,parent_identity,true_period_bp,identity_at_true_period,longest_perfect_run_bp,rdnaModel_overlap,corrected_verdict,note
+chr15p_acro,assembled,44730,0.2933,42527,1.0,391028,0.9755,MODELLED,parent period sweep missed true unit by ~2.2 kb; identity at wrong period is uninformative
+chr13p_acro,MODELLED,46970,0.9556,46970,1.0,215452,0.8873,MODELLED,agrees

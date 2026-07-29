@@ -1,0 +1,22 @@
+stratum,region,family,modelled_frac,n_peaks,monomer_found,monomer_bp,monomer_ratio,hor_candidates
+MODELLED,chr13_rDNA,rDNA_13_1 (rdna-model13),0.887,2,False,,,5041bp=29mer(29x); 7282bp=43mer(15x)
+MODELLED,chr15_rDNA,rDNA_15 (rdna-model15a/b/c),0.976,4,False,,,3855bp=23mer(23x); 4681bp=27mer(19x); 8192bp=48mer(14x); 5958bp=35mer(11x)
+SAT_HOR,chr6_hor,hor_6_1 (S01C6H1L),0.0,112,True,169.78,996.6,2979bp=17mer(108x); 508bp=3mer(35x); 340bp=2mer(31x)
+SAT_HOR,chr7_hor,hor_7_2 (S1C7H1L),0.0,66,True,170.22,8356.7,341bp=2mer(6989x); 1024bp=6mer(426x); 512bp=3mer(278x)
+SAT_HOR,chr20_hor,hor_20_2 (S2C20H1L),0.0,99,True,169.78,2456.1,340bp=2mer(451x); 1365bp=8mer(33x); 2731bp=16mer(27x); 683bp=4mer(18x)
+SAT_HOR,chr17_hor,hor_17_2 (S3C17H1L),0.0,135,True,169.78,6947.0,676bp=4mer(295x); 2731bp=16mer(248x); 1365bp=8mer(218x); 340bp=2mer(60x)
+SAT_HOR,chr19_hor,hor_19_13 (S1C1/5/19H1L),0.0,20,True,170.22,1088.0,340bp=2mer(768x)
+SAT_HOR,chr11_hor,hor_11_3 (S3C11H1L),0.0,42,True,169.78,3417.5,851bp=5mer(932x)
+SAT_HOR,chr5_hor,hor_5_6 (S1C1/5/19H1L),0.0,28,True,169.78,891.8,340bp=2mer(1157x); 683bp=4mer(14x)
+SAT_HOR,chr22_hor,hor_22_9 (S2C14/22H1L),0.0,74,True,170.67,10316.6,341bp=2mer(1348x); 683bp=4mer(1108x); 1365bp=8mer(346x)
+CEN,chr1_ct,ct_1_* (q_arm),0.0,0,False,,,
+CEN,chr16_ct,ct_16_69 (q_arm),0.0,0,False,,,
+CEN,chr20_ct,ct/centromeric,0.0,0,False,,,
+SEGDUP,chrX_sd,segdup,0.0,6,False,,,32768bp=192mer(19x); 8192bp=48mer(13x); 5958bp=35mer(11x)
+SEGDUP,chr5_sd,segdup,0.0,0,False,,,
+SEGDUP,chr8_sd,segdup,0.0,1,False,,,7282bp=43mer(13x)
+SEGDUP,chr1_sd,segdup,0.0,0,False,,,
+CONTROL,chr5_uniq,unique,0.0,0,False,,,
+CONTROL,chr2_uniq,unique,0.0,0,False,,,
+CONTROL,chr4_uniq,unique,0.0,1,False,,,32768bp=192mer(11x)
+CONTROL,chr12_uniq,unique,0.0,2,False,,,32768bp=192mer(17x); 16384bp=96mer(15x)

@@ -1,0 +1,7 @@
+chrom,family,CHM13_period_bp,NA19240_period_bp,CHM13_nmer,NA19240_nmer,diff_bp,same_nmer
+chr6,active_hor(S01C6H1L),2551,3057,15,18,506,False
+chr20,active_hor(S2C20H1L),2719,2718,16,16,1,True
+chr17,active_hor(S3C17H1L),2715,2203,16,13,512,False
+chr19,active_hor(S1C1/5/19H1L),340,340,2,2,0,True
+chr11,active_hor(S3C11H1L),850,850,5,5,0,True
+chr5,active_hor(S1C1/5/19H1L),680,680,4,4,0,True

@@ -1,0 +1,7 @@
+chrom,family,array_span_Mb,n_frac,period_bp,n_monomers,acf,longest_perfect_run_bp,run_in_units,verdict
+chr6,active_hor(S01C6H1L),2.43,0.0,3057,17.88,0.904,6011,1.97,assembled
+chr20,active_hor(S2C20H1L),2.45,0.0,2718,15.89,0.633,1753,0.64,assembled
+chr17,active_hor(S3C17H1L),3.52,0.0,2203,12.88,0.879,4363,1.98,assembled
+chr19,active_hor(S1C1/5/19H1L),2.29,0.0,340,1.99,0.932,307,0.9,assembled
+chr11,active_hor(S3C11H1L),1.35,0.0,850,4.97,0.955,578,0.68,assembled
+chr5,active_hor(S1C1/5/19H1L),5.1,0.0,680,3.98,0.817,483,0.71,assembled

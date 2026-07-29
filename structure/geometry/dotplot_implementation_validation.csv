@@ -1,0 +1,6 @@
+ref_truncated,ref_n_fwd,mine_n_fwd,ref_n_rev,mine_n_rev,ref_n_palindrome,fwd_identical,rev_identical,fwd_only_ref,fwd_only_mine,rev_only_ref,rev_only_mine,case,region,seqlen
+False,137094,137094,0,0,0,True,True,0,0,0,0,sat_chr6_20kb,chr6:59600001-59620000,20000
+False,356368,356368,0,0,0,True,True,0,0,0,0,sat_chr7_20kb,chr7:61500001-61520000,20000
+False,30744,30744,344,344,0,True,True,0,0,0,0,rDNA_chr13_20kb,chr13:5780001-5800000,20000
+False,49984,49984,0,0,0,True,True,0,0,0,0,unique_chr5_50kb,chr5:115000001-115050000,50000
+False,43804,43804,106,106,0,True,True,0,0,0,0,segdup_chrX_20kb,chrX:1000001-1020000,20000

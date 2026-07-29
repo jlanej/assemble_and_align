@@ -1,0 +1,6 @@
+stratum,n_sub,D_box,D_box_ci,D2,r2_box,F1_noninteger,F2_r2_ge_099,F3_estimators_agree,F4_powerlaw_wins,H1_hierarchy_wins,H2_discrete_peaks,frac_hier_win,frac_power_win,VERDICT
+SAT_HOR,48,1.128,"[1.106, 1.152]",1.235,0.9566,True,False,True,False,True,True,0.75,0.0,HIERARCHICAL
+MODELLED,12,0.779,"[0.770, 0.790]",0.935,0.994,True,True,False,False,False,False,0.333,0.083,indeterminate
+CEN,18,0.421,"[0.315, 0.534]",0.562,0.9301,True,False,True,False,False,False,0.111,0.222,indeterminate
+SEGDUP,24,0.479,"[0.380, 0.599]",0.744,0.9406,True,False,False,False,False,False,0.208,0.042,indeterminate
+CONTROL,24,0.316,"[0.266, 0.368]",0.322,0.8792,True,False,True,False,False,False,0.15,0.1,indeterminate
