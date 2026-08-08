@@ -177,9 +177,9 @@ degeneracy.
 |---|---|
 | **No single best placement** | 4.67% of the reference (14,280 windows, 142.8 Mb) has best and second-best placements with indistinguishable chaining scores (s2/s1 ≥ 0.99); **zero** are CONFIDENT. |
 | **Degeneracy is sequence-intrinsic** | An alignment-free measure (canonical 31-mer multiplicity, **no aligner anywhere**) predicts the tied set at held-out AUC **0.9881** on chromosomes never used for fitting (n = 141,837), against a pre-registered falsification threshold of ≤ 0.60. A better aligner cannot fix this. |
-| **Irreducible fraction** | 3.738% [[3.671-3.805]] = 114.2 Mb at the p95 k-mer cut; **31–148 Mb across p90–p99**. Report the range, not a point. |
+| **Irreducible fraction** | 3.738% [3.671-3.805] = 114.2 Mb at the p95 k-mer cut; **31–148 Mb across p90–p99**. Report the range, not a point. |
 | **How many answers** | Of 10,664 enumerated tied windows, 41.5% have ≥ 2 near-optimal loci (max 22), 68.8% have ≥ 2 offsets (max 67), 3% are **byte-identical in score** — the winner is minimap2's tie-break, not the data. |
-| **Acrocentric interchromosomal degeneracy** | The competitor is on a *different chromosome* in 39.58% [[37.93-41.25]] of tied acrocentric windows vs 1.10% elsewhere, odds ratio **58.7** [[46.68-73.91]]. |
+| **Acrocentric interchromosomal degeneracy** | The competitor is on a *different chromosome* in 39.58% [37.93-41.25] of tied acrocentric windows vs 1.10% elsewhere, odds ratio **58.7** [46.68-73.91]. |
 | **UNCLEAR is two populations** | Ambiguity-driven windows reproduce between haplotypes 78.5% of the time; instability-driven ones 17.9%. Ambiguity is a property of the *reference locus*; instability of the *individual assembly*. Different fixes. |
 | **Clinical** | 114 clinically reported genes overlap the degenerate class, 14 the irreducible class. ***SMN2*** **is 100% degenerate and 100% irreducible; *SMN1* is 100% degenerate** — the spinal muscular atrophy locus, reached without any curated hardness list. |
 | **Objective decides the answer** | Changing only the minimap2 preset moves the chosen placement in 17.09% of tied windows (median shift 800 kb, max 102 Mb). |
@@ -251,3 +251,43 @@ structure/
 
 Two bulk matrices (`structure/geometry/large/`, `structure/prediction/large/`, ~160 MB) are
 gitignored and regenerable from `structure_engine.py` and `extract_structural.py`.
+
+---
+
+## Phase indeterminacy: does register drift generalise across satellite families?
+
+The structural phase found that in one alpha-satellite array, apparent divergence between distant
+copies was a reading-frame offset rather than real divergence. This phase asked whether that
+generalises, and whether a phase parameter belongs in how these loci are represented. Four tracks:
+a family-resolved survey, a visual/dot-plot track, mechanism plus literature positioning, and an
+operational test.
+
+| Result | Number |
+|---|---|
+| **It does not generalise** | Of 10 cenSat families (98 screened N-free intervals, 2,203 probe pairs), exactly **one** — alpha-satellite HOR — passes the pre-registered rule: excess over a composition-matched null **0.6345** [0.3330, 0.6925], rescued identity 0.9305. The non-satellite control gives **0.0000** [−0.0015, +0.0020]. |
+| **The family label is the wrong variable** | A single binary structural fact — does the profile resolve a multi-monomer unit (period ≥ 500 bp)? — beats the 10-level family label with one tenth the parameters: R² **0.824** (AIC -181.2) vs 0.481 (AIC -57.2). The 17 qualifying intervals span 5 families. |
+| **It is not "drift"** | 10 of 11 families show no accumulation with separation — CI on the rate contains zero, including HOR itself (-139.5 bp/Mb [-680.9, 389.6]). **One exception, reported as such:** HSat1B's family-level CI excludes zero (822.8 bp/Mb [23.5, 1244.7]) on n=3 intervals with **0 of 3 individually significant**, so it reflects between-interval spread, not demonstrated within-array accumulation — and HSat1B fails the rescue rule anyway. Correct name: **phase indeterminacy**. |
+| **Mechanism: a whole-monomer walk on a circle** | Local register increments are on the monomer lattice (**1.0000** [1.0000, 1.0000], n = 8 informative intervals / 388 increments, shuffled null 0.1859) while the global marginal is uniform (sd ratio 0.9652 [0.8768, 1.032]). Pooled MSD exponent 1.2124 (95% bootstrap CI 1.1127 to 1.2801) excludes both 1.0 and 2.0, but only 3 of 12 HOR intervals have a genuine bootstrap CI (9 have a single run), so this is the phase's weakest claim. |
+| **Period rounding manufactures drift** | An apparent 967.5 bp/Mb accumulation on chr18 collapsed to 45 bp/Mb on refining the period by **1.13 bp** to 2035.077 bp. Across 10 arrays: 542.5 → 27.5 bp/Mb (Wilcoxon p = 0.00195). |
+| **Operational verdict: NULL** | All three pre-registered adoption criteria fail. Breakpoint concentration at unit multiples ≤ +0.0133 vs a +0.05 bar; coordinate stability +0.0296 [+0.0003, +0.0503]; compactness loses to 2-bit+xz on **0/64** sequences. |
+| **Clinical reach is zero** | **0 of 8,781** clinically reported genes overlap a phase-operating family (Wilson 95% [0, 0.000437]); only 9 of 19,369 genes overlap *any* cenSat family. |
+| **Novelty, honestly positioned** | HOR is defined in the literature as a **cyclic** order of monomers — defined only up to rotation — so arbitrary phase is already implicit in the standard definition. Of 6 assessed findings: 1 confirms-known, 1 extends-known, 3 candidate-new, **1 rejected by our own test** (discrete founder-phase classes). |
+
+Two corrections to the parent's own pilot are recorded in the report: a bSat result that was a
+period **aliasing** error (fundamental 68 bp, not 1,973 bp), and an "arbitrary register" conclusion
+that was an artefact of the bounded search. Both were caught by the sub-agent tracks.
+
+```
+phase/
+  phase_report.pdf / .md        the full report, methods and all
+  fig_phase_synthesis.png       6-panel synthesis
+  survey/                       PHASE_SPEC.md (pre-registration), per-family excess, period calls
+  visual/                       phase-surface, family gallery, polar phase, validation figures
+  mechanism/                    KNOWN_BASELINE_PHASE.md, lattice/alias/MSD tests, novelty assessment
+  representation/               REPR_SPEC.md, the three-criterion null, clinical intersection
+```
+
+**Practical takeaway:** do not build a phase-aware representation. But the phase statistic is a good
+**artefact detector** — identity of exactly 1.000000 at a period > 10 kb found all five model-filled
+rDNA arrays with no false positives on real satellite, at 0.0086× one alignment run. Any survey
+computing statistics over reference satellite should run it first.
