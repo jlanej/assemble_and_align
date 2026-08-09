@@ -11,7 +11,8 @@
 Reading a person's genome means taking DNA fragments and working out where in the human reference
 each one belongs. For most of the genome this is easy. For about **one base in seven it is not** — the
 sequence is either repeated so faithfully that several positions fit equally well, or it is perfectly
-ordinary sequence whose placement nonetheless changes depending on which software settings you use.
+ordinary sequence whose position is nonetheless pinned down less precisely than the measurement
+assumed.
 This document shows what both look like, using a single picture type you can learn in two minutes.
 
 ---
@@ -81,7 +82,9 @@ configurations of the same standard tool, not deliberately broken ones.
 
 ## 3. The eight patterns
 
-Sorting those 1,341 regions by what their dot plots look like gives eight recurring shapes. One
+Sorting those 1,341 regions gives eight recurring types. Six are defined by what their dot plots look
+like; the remaining two — the ones whose sequence shows nothing — are defined instead by *which* of the
+four questions they fail. One
 typical example of each is below. Each is the region closest to its class's median on the four failure
 percentages, the sequence-shape measures, **and region size**, so no panel is an unusually large or
 unusually clean member of its class.
@@ -101,21 +104,21 @@ sequence. A dot plot is the right tool for the top row and the wrong tool for th
 
 Reading them in order of how much of the genome they cover:
 
-**Instability, no sequence signal** (116 Mb) — blank. The DNA is unremarkable, the assembly covers it, and the placement is unambiguous. Essentially all of it fails the last question: change the settings, get a different answer. Continuity is the one caveat — 94 Mb of the 116 places in one continuous piece, but 11 small regions totalling 0.2 Mb do not, so the class is not perfectly clean on that question. This is the largest surprise in the whole analysis and §4 is about it.
+**Instability, no sequence signal** (116 Mb) — blank. The DNA is unremarkable, the assembly covers it, and the placement is unambiguous. Essentially all of it fails the last question: change the settings and the reported position moves. Section 4 shows what that movement turns out to be. Continuity is the one caveat, and it is not a clean split: 94 Mb of the 116 places in one continuous piece throughout, a further 21 Mb does so for most but not all of its windows, and 11 small regions totalling 0.2 Mb largely fail. Weighted by sequence, 0.4% of the class lands out of order ("non-colinear"). This is the largest surprise in the whole analysis and §4 is about it.
 
 **Mosaic transition** (111 Mb) — also near-blank, but for the opposite reason. There is no internal repetition *within* the region, yet its placement is contested, because its close relatives live elsewhere in the genome. A dot plot of a region against *itself* cannot show you that.
 
-**Homogenised HOR array** (97 Mb) — the dense lattice. Centromeric satellite where copies are so alike that essentially every position matches many others. Maximum ambiguity.
+**Homogenised HOR array** (97 Mb) — the dense lattice. *Satellite* is DNA made of a short unit repeated thousands of times; a *higher-order repeat* (HOR) is the centromeric version, where a block of several such units is itself the repeating thing. Copies here are so alike that essentially every position matches many others. Maximum ambiguity.
 
 **Heterogeneous satellite** (30 Mb) — the same lattice, degraded. Copies have drifted apart, so the pattern is patchy rather than uniform.
 
-**HSat3, uncovered** (28 Mb) — structure interrupted by blank bands. Distinctive because it is the only repeat class that also fails the *first* question heavily: 59% of the median region's windows were never placed at all, alongside 82% ambiguous.
+**HSat3, uncovered** (28 Mb) — a different satellite family, with structure interrupted by blank bands. Distinctive because coverage failure dominates it: 87% of this class's sequence was never placed at all, the highest of any class. (The panel in Figure 2 shows 61%, because that is one typical region rather than the class total.) Satellite suffers this generally — 57% for the HOR arrays, 49% for heterogeneous satellite — but nowhere as heavily.
 
-**Dispersed paralogy** (28 Mb) — many small regions, faint scattered specks. Segmental duplications whose copies are elsewhere, so the self-comparison is nearly empty.
+**Dispersed paralogy** (28 Mb) — many small regions, faint scattered specks. *Paralogues* are near-copies of a stretch of DNA sitting at different places in the genome; these are the duplicated blocks whose copies are elsewhere, so the self-comparison is nearly empty.
 
 **Mixed / unattributed** (3.4 Mb) — ordinary-looking sequence that is simply **absent from the assembly**: the median region here has 100% of its windows never placed, with no ambiguity and no instability. It fits neither of the two branches in §4, so it is kept as its own category rather than forced into a neighbour.
 
-**Graded decay, short period** (0.4 Mb) — smallest class. A short repeating unit whose similarity falls off steeply with distance: nearby copies are alike, distant ones are not. ---
+**Graded decay, short period** (0.4 Mb) — smallest class. A short repeating unit whose similarity falls off steeply with distance: nearby copies are alike, distant ones are not.
 
 ---
 
@@ -123,7 +126,7 @@ Reading them in order of how much of the genome they cover:
 
 Two of those classes cover most of the difficulty, and they fail for different reasons.
 
-![Two mechanisms]({{artifact:471d8f6c-e463-45a8-b1b5-f22cab716cf9}})
+![Two mechanisms]({{artifact:4ef4a715-8a05-4c5a-a76c-540c6f9c3c4f}})
 
 *Figure 3. Left to right: ordinary confidently-aligned sequence; an ambiguity-driven region; an
 instability-driven region; and the failure profile of the two groups, **weighted by megabases rather
@@ -138,25 +141,45 @@ with settings.
 
 **116 Mb is instability-driven, and it looks like nothing at all.** Mean off-diagonal similarity
 **0.011**, against **0.008** for ordinary sequence that aligns perfectly well. Side by side they are
-indistinguishable. **99%** of this sequence changes its call when aligner settings change, while only
+indistinguishable. **99%** of this sequence gets a different answer when aligner settings change, while only
 3% is ambiguous, 0.1% is uncovered and 0.4% is non-colinear.
 
 The two groups are not clean opposites — ambiguous sequence fails several questions at once. What
-separates them is that the instability group fails *only* the reproducibility question, and fails it
-almost universally.
+separates them is that the instability group fails essentially nothing else — 3% ambiguous, 0.1%
+uncovered, 0.4% out of order — while failing reproducibility almost universally. That last failure
+turns out to be a matter of precision rather than of conflicting answers; the rest of this section
+shows why.
 
 That difference matters practically. Ambiguity-driven difficulty is a property of the genome, and no
 amount of better software removes it — the information genuinely is not there. Instability-driven
-difficulty is not visibly a property of the sequence at all, which points at the measurement rather
-than the DNA. **Calling both "hard to align" hides that they need opposite fixes.**
+difficulty is not visibly a property of the sequence at all, and testing it directly (below) showed it
+is mostly a property of the measurement rather than the DNA. **Calling both "hard to align" hides that they need opposite fixes.**
 
-Honesty about the second one: its cause is not settled. The candidates are a systematic disagreement
-between particular aligner settings, a large structural difference between this person's genome and
-the reference where the interior aligns cleanly either way, or a sequence property that none of the
-measurements used here captures. Distinguishing them is the single most valuable next experiment, and
-one piece of evidence already leans away from the third: these regions reproduce poorly when the same
-analysis is run on the person's *other* chromosome copy, which suggests something specific to the
-individual assembly rather than to the reference locus.
+Honesty about the second one: **it has since been tested directly, and it is largely a measurement
+artefact.** Re-running the alignment under all eight settings across 99.3% of this sequence
+(11,497 windows in the 12 largest regions) showed that the settings never disagree about *which*
+piece of the person's genome a window came from — not once, in any window. They disagree only about
+where along that piece it sits, by a median of 151 kb and never by more than 0.9 Mb.
+
+Two answers were counted as "the same place" only if they fell within 100 kb of each other. That
+threshold decides the result: at a 1 kb threshold agreement is 1.5%, but ordinary confidently-aligned
+sequence only reaches 5.8% — no setting reproduces a position to the kilobase anywhere in the genome.
+At 1 Mb both reach 100%. The 100 kb choice sits in the range where the two groups differ most.
+
+The reason is that the two settings cut the genome into alignment blocks at different places, so the
+same window is measured against a different stretch of sequence and lands at a different offset. That
+happens almost everywhere — for 99.1% of windows here and 97.0% of ordinary confidently-aligned
+windows — so it explains the effect but not why these regions are worse. Only one parameter does this:
+the long-join bandwidth, which controls how far apart two alignment segments can be and still be
+joined. Narrowing it alone reproduces the whole effect; narrowing the other bandwidth parameter
+changes nothing. Separately, six of eighteen settings tested turned out to produce identical output,
+so a score counting "how many settings agree" was counting the same answer more than once.
+
+So this 116 Mb is not sequence that aligners place in two different spots. It is sequence where the reported position
+varies by more than the 100 kb the measurement allowed for. What remains unexplained is *why* the positions move further here than in ordinary sequence: the
+blocks are cut differently almost everywhere, so that alone does not single these regions out. A
+companion report documents the experiment in full.
+
 
 ---
 
@@ -169,15 +192,21 @@ repeat unit, off-diagonal squares mean duplicated blocks, red means inverted.
 assembly of a healthy person.
 
 **That difficulty is two different phenomena.** 295 Mb is genuinely ambiguous repetitive sequence;
-116 Mb looks entirely ordinary and fails almost entirely on reproducibility.
+116 Mb looks entirely ordinary and fails almost entirely on reproducibility — which turned out to be
+mostly a measurement artefact, not competing placements.
 
 **A region can be hard without looking hard.** The largest single class by sequence has dot plots
 indistinguishable from sequence that aligns fine. Visual inspection alone would miss it entirely.
 
 **"Hard" means contested, not wrong.** Nothing here shows an assembly is incorrect — only that tools
-disagree about where its sequence belongs.
+disagree about where its sequence belongs. For the instability class, even that turns out to overstate
+it: the tools agree on which piece of DNA is involved and differ only on the position estimate.
 
 ---
 
-*Every number in this document is measured from the analysis it summarises; the full report gives the
-methods, thresholds, uncertainty intervals and limitations behind each one.*
+*Every number here is measured, not estimated. The measurements come from one assembly (NA19240, a
+Yoruban individual sequenced by the Human Pangenome Reference Consortium; the classification shown
+here uses the maternal copy) aligned to the finished human reference T2T-CHM13v2.0 with minimap2
+under eight settings, of which five turn out to be genuinely distinct. A companion
+technical report documents every threshold, uncertainty interval and limitation; nothing in this
+document depends on having read it.*
